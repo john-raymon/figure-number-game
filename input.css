@@ -62,16 +62,21 @@
 
 .operation-symbol {
   @apply flex items-center justify-center;
-  text-box: trim-both cap alphabetic;
-  padding: calc(0.5rem * var(--scale));
-  font-size: calc(1.25rem * var(--scale));
+  padding: calc(0.25rem * var(--scale));
   line-height: 1;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.operation-icon {
+  width: calc(0.75rem * var(--scale));
+  height: calc(0.75rem * var(--scale));
+  color: currentColor;
 }
 
 .operation-button.active .operation-symbol {
   @apply bg-green-700 text-white rounded-full;
-  width: calc(1.8rem * var(--scale));
-  height: calc(1.8rem * var(--scale));
+  /* width: calc(1.8rem * var(--scale));
+  height: calc(1.8rem * var(--scale)); */
 }
 
 /* Number display */

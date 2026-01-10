@@ -131,7 +131,11 @@ export function NumberContainer({ id, activeId, operand, activeOperation, allOpe
             class="operation-symbol"
             onClick=${(e) => (activeOperation.value = activeOperation.value == "divide" ? null : "divide")}
           >
-            ÷
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="operation-icon">
+              <circle cx="12" cy="6" r="1.5" fill="currentColor" />
+              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+            </svg>
           </div>
         </div>
         <div class="operation-button ${activeOperation.value === "multiply" ? "active" : ""}">
@@ -139,7 +143,10 @@ export function NumberContainer({ id, activeId, operand, activeOperation, allOpe
             class="operation-symbol"
             onClick=${(e) => (activeOperation.value = activeOperation.value == "multiply" ? null : "multiply")}
           >
-            ×
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="operation-icon">
+              <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            </svg>
           </div>
         </div>
         <div class="operation-button ${activeOperation.value === "subtract" ? "active" : ""}">
@@ -147,7 +154,9 @@ export function NumberContainer({ id, activeId, operand, activeOperation, allOpe
             class="operation-symbol"
             onClick=${(e) => (activeOperation.value = activeOperation.value == "subtract" ? null : "subtract")}
           >
-            −
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="operation-icon">
+              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            </svg>
           </div>
         </div>
         <div class="operation-button ${activeOperation.value === "add" ? "active" : ""}">
@@ -155,7 +164,10 @@ export function NumberContainer({ id, activeId, operand, activeOperation, allOpe
             class="operation-symbol"
             onClick=${(e) => (activeOperation.value = activeOperation.value == "add" ? null : "add")}
           >
-            +
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="operation-icon">
+              <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            </svg>
           </div>
         </div>
       </div>
