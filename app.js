@@ -59,10 +59,11 @@ export function NumberContainer({
   operationHistory,
   blockedMessage,
   blockedShakeId,
+  blockedShakeTarget,
 }) {
   const isOpen = activeId.value === id;
   const isVoid = allOperands.value[id].isVoid;
-  const isShaking = blockedMessage.value !== null && activeId.value === id && blockedShakeId.value > 0;
+  const isShaking = blockedShakeTarget.value === id && blockedShakeId.value > 0;
 
   return html`
     <div
@@ -126,8 +127,13 @@ export function NumberContainer({
 
             operationHistory.value = [...operationHistory.value, historyEntry];
           } else {
-            // Operation was blocked, play shake animation
+            // Operation was blocked: trigger shake target and restart animation
+            blockedShakeTarget.value = id;
             blockedShakeId.value++; // Trigger shake animation restart
+            // Clear the target shortly after to allow re-triggering the shake
+            setTimeout(() => {
+              blockedShakeTarget.value = null;
+            }, 50);
 
             // Only show toast message if one isn't already visible (debounce)
             if (blockedMessage.value === null) {
@@ -155,7 +161,7 @@ export function NumberContainer({
       >
         <div class="operation-button ${activeOperation.value === "divide" ? "active" : ""}">
           <div
-            class="operation-symbol ${isShaking ? "shaking" : ""}"
+            class="operation-symbol ${isShaking ? `shaking shake-${blockedShakeId.value}` : ""}"
             onClick=${(e) => (activeOperation.value = activeOperation.value == "divide" ? null : "divide")}
           >
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="operation-icon">
@@ -167,7 +173,7 @@ export function NumberContainer({
         </div>
         <div class="operation-button ${activeOperation.value === "multiply" ? "active" : ""}">
           <div
-            class="operation-symbol ${isShaking ? "shaking" : ""}"
+            class="operation-symbol ${isShaking ? `shaking shake-${blockedShakeId.value}` : ""}"
             onClick=${(e) => (activeOperation.value = activeOperation.value == "multiply" ? null : "multiply")}
           >
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="operation-icon">
@@ -178,7 +184,7 @@ export function NumberContainer({
         </div>
         <div class="operation-button ${activeOperation.value === "subtract" ? "active" : ""}">
           <div
-            class="operation-symbol ${isShaking ? "shaking" : ""}"
+            class="operation-symbol ${isShaking ? `shaking shake-${blockedShakeId.value}` : ""}"
             onClick=${(e) => (activeOperation.value = activeOperation.value == "subtract" ? null : "subtract")}
           >
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="operation-icon">
@@ -188,7 +194,7 @@ export function NumberContainer({
         </div>
         <div class="operation-button ${activeOperation.value === "add" ? "active" : ""}">
           <div
-            class="operation-symbol ${isShaking ? "shaking" : ""}"
+            class="operation-symbol ${isShaking ? `shaking shake-${blockedShakeId.value}` : ""}"
             onClick=${(e) => (activeOperation.value = activeOperation.value == "add" ? null : "add")}
           >
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="operation-icon">
@@ -213,6 +219,7 @@ export function App() {
   const activeOperation = useSignal(null);
   const blockedMessage = useSignal(null);
   const blockedShakeId = useSignal(0);
+  const blockedShakeTarget = useSignal(null);
   const allOperands = useSignal({
     0: { initial: 10, current: null, isVoid: false },
     1: { initial: 100, current: null, isVoid: false },
@@ -250,6 +257,7 @@ export function App() {
           operationHistory=${operationHistory}
           blockedMessage=${blockedMessage}
           blockedShakeId=${blockedShakeId}
+          blockedShakeTarget=${blockedShakeTarget}
         />
       </div>
       <div class="grid-item">
@@ -263,6 +271,7 @@ export function App() {
           operationHistory=${operationHistory}
           blockedMessage=${blockedMessage}
           blockedShakeId=${blockedShakeId}
+          blockedShakeTarget=${blockedShakeTarget}
         />
       </div>
       <div class="grid-item">
@@ -276,6 +285,7 @@ export function App() {
           operationHistory=${operationHistory}
           blockedMessage=${blockedMessage}
           blockedShakeId=${blockedShakeId}
+          blockedShakeTarget=${blockedShakeTarget}
         />
       </div>
       <div class="grid-item">
@@ -289,6 +299,7 @@ export function App() {
           operationHistory=${operationHistory}
           blockedMessage=${blockedMessage}
           blockedShakeId=${blockedShakeId}
+          blockedShakeTarget=${blockedShakeTarget}
         />
       </div>
       <div class="grid-item">
@@ -302,6 +313,7 @@ export function App() {
           operationHistory=${operationHistory}
           blockedMessage=${blockedMessage}
           blockedShakeId=${blockedShakeId}
+          blockedShakeTarget=${blockedShakeTarget}
         />
       </div>
       <div class="grid-item">
@@ -315,6 +327,7 @@ export function App() {
           operationHistory=${operationHistory}
           blockedMessage=${blockedMessage}
           blockedShakeId=${blockedShakeId}
+          blockedShakeTarget=${blockedShakeTarget}
         />
       </div>
     </div>
