@@ -128,7 +128,8 @@ export function NumberContainer({
             operationHistory.value = [...operationHistory.value, historyEntry];
           } else {
             // Operation was blocked: trigger shake target and restart animation
-            blockedShakeTarget.value = id;
+            // target the NumberContainer that has the open operations popup (the activeId)
+            blockedShakeTarget.value = activeId.value;
             blockedShakeId.value++; // Trigger shake animation restart
             // Clear the target shortly after to allow re-triggering the shake
             setTimeout(() => {
