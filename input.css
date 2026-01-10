@@ -126,3 +126,50 @@
 .undo-icon {
   height: var(--undo-icon-size);
 }
+
+/* Shake animation for blocked operations */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-5px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.operation-symbol.shaking {
+  animation: shake 400ms ease-in-out;
+}
+
+/* Toast notification */
+.toast {
+  @apply fixed top-0 px-6 py-3 bg-red-500 text-white rounded-lg shadow-lg;
+  font-size: var(--target-text-size);
+  animation: slideDown 300ms ease-out;
+  z-index: 50;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 1rem;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
