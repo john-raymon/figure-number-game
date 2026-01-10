@@ -128,7 +128,7 @@ export function NumberContainer({
           } else {
             // Operation was blocked, play shake animation
             blockedShakeId.value++; // Trigger shake animation restart
-            
+
             // Only show toast message if one isn't already visible (debounce)
             if (blockedMessage.value === null) {
               if (activeOperation.value === "divide") {
