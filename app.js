@@ -68,15 +68,13 @@ export function NumberContainer({
   const isShaking = blockedShakeTarget.value === id && blockedShakeId.value > 0;
 
   const SHAKE_DURATION = 550;
-  const DEBUG_SHAKE = false;
 
   function scheduleClear(target) {
     setTimeout(() => {
-      if (DEBUG_SHAKE)
-        console.log("scheduleClear for", target, "queued=", blockedShakeQueuedTarget.value, "time=", Date.now());
+      // scheduleClear for target
       // if a queued target exists for this same target, consume it and start another shake
       if (blockedShakeQueuedTarget.value === target) {
-        if (DEBUG_SHAKE) console.log("consuming queued shake for", target, "at", Date.now());
+        // consume queued shake for target
         blockedShakeQueuedTarget.value = null;
         // clear the target to remove the `.shaking` class, then re-set to force animation restart
         blockedShakeTarget.value = null;
@@ -159,17 +157,7 @@ export function NumberContainer({
             const target = activeId.value;
             const now = Date.now();
             const sinceLast = now - blockedShakeLastTime.value;
-            if (DEBUG_SHAKE)
-              console.log(
-                "block attempt target=",
-                target,
-                "sinceLast=",
-                sinceLast,
-                "lastTime=",
-                blockedShakeLastTime.value,
-                "now=",
-                now
-              );
+            // block attempt target
             if (blockedShakeTarget.value === null || sinceLast >= SHAKE_DURATION) {
               // nothing currently shaking (or last shake finished): start one
               blockedShakeTarget.value = target;
