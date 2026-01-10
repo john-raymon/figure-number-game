@@ -130,25 +130,25 @@ export function NumberContainer({ id, activeId, operand, activeOperation, allOpe
           class="operation-button ${activeOperation.value === "divide" ? "active" : ""}"
           onClick=${(e) => (activeOperation.value = activeOperation.value == "divide" ? null : "divide")}
         >
-          ÷
+          <div class="operation-symbol">÷</div>
         </div>
         <div
           class="operation-button ${activeOperation.value === "multiply" ? "active" : ""}"
           onClick=${(e) => (activeOperation.value = activeOperation.value == "multiply" ? null : "multiply")}
         >
-          ×
+          <div class="operation-symbol">×</div>
         </div>
         <div
           class="operation-button ${activeOperation.value === "subtract" ? "active" : ""}"
           onClick=${(e) => (activeOperation.value = activeOperation.value == "subtract" ? null : "subtract")}
         >
-          −
+          <div class="operation-symbol">−</div>
         </div>
         <div
           class="operation-button ${activeOperation.value === "add" ? "active" : ""}"
           onClick=${(e) => (activeOperation.value = activeOperation.value == "add" ? null : "add")}
         >
-          +
+          <div class="operation-symbol">+</div>
         </div>
       </div>
       <div class="number-display" id="number-container">${operand.current ?? operand.initial}</div>

@@ -8,6 +8,7 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --color-green-700: oklch(52.7% 0.154 150.069);
+    --color-white: #fff;
     --spacing: 0.25rem;
     --font-weight-bold: 700;
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
@@ -293,8 +294,19 @@
   align-items: center;
   justify-content: center;
 }
-.operation-button.active {
-  color: var(--color-green-700);
+.operation-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-box: trim-both cap alphabetic;
+  line-height: 1;
+}
+.operation-button.active .operation-symbol {
+  border-radius: calc(infinity * 1px);
+  background-color: var(--color-green-700);
+  color: var(--color-white);
+  width: 2rem;
+  height: 2rem;
 }
 .number-display {
   z-index: 20;

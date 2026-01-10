@@ -53,8 +53,16 @@
   @apply flex items-center justify-center;
 }
 
-.operation-button.active {
-  @apply text-green-700;
+.operation-symbol {
+  @apply flex items-center justify-center;
+  text-box: trim-both cap alphabetic;
+  line-height: 1;
+}
+
+.operation-button.active .operation-symbol {
+  @apply bg-green-700 text-white rounded-full;
+  width: 2rem;
+  height: 2rem;
 }
 
 /* Number display */
