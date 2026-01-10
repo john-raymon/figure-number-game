@@ -60,10 +60,38 @@ export function NumberContainer({
   blockedMessage,
   blockedShakeId,
   blockedShakeTarget,
+  blockedShakeLastTime,
+  blockedShakeQueuedTarget,
 }) {
   const isOpen = activeId.value === id;
   const isVoid = allOperands.value[id].isVoid;
   const isShaking = blockedShakeTarget.value === id && blockedShakeId.value > 0;
+
+  const SHAKE_DURATION = 550;
+  const DEBUG_SHAKE = false;
+
+  function scheduleClear(target) {
+    setTimeout(() => {
+      if (DEBUG_SHAKE)
+        console.log("scheduleClear for", target, "queued=", blockedShakeQueuedTarget.value, "time=", Date.now());
+      // if a queued target exists for this same target, consume it and start another shake
+      if (blockedShakeQueuedTarget.value === target) {
+        if (DEBUG_SHAKE) console.log("consuming queued shake for", target, "at", Date.now());
+        blockedShakeQueuedTarget.value = null;
+        // clear the target to remove the `.shaking` class, then re-set to force animation restart
+        blockedShakeTarget.value = null;
+        setTimeout(() => {
+          blockedShakeTarget.value = target;
+          blockedShakeId.value++;
+          blockedShakeLastTime.value = Date.now();
+          // schedule again to finish that shake
+          scheduleClear(target);
+        }, 20);
+      } else {
+        blockedShakeTarget.value = null;
+      }
+    }, SHAKE_DURATION);
+  }
 
   return html`
     <div
@@ -127,10 +155,31 @@ export function NumberContainer({
 
             operationHistory.value = [...operationHistory.value, historyEntry];
           } else {
-            // Operation was blocked: trigger shake target and restart animation
-            // target the NumberContainer that has the open operations popup (the activeId)
-            blockedShakeTarget.value = activeId.value;
-            blockedShakeId.value++; // Trigger shake animation restart
+            // Operation was blocked: trigger shake without interrupting an active shake.
+            const target = activeId.value;
+            const now = Date.now();
+            const sinceLast = now - blockedShakeLastTime.value;
+            if (DEBUG_SHAKE)
+              console.log(
+                "block attempt target=",
+                target,
+                "sinceLast=",
+                sinceLast,
+                "lastTime=",
+                blockedShakeLastTime.value,
+                "now=",
+                now
+              );
+            if (blockedShakeTarget.value === null || sinceLast >= SHAKE_DURATION) {
+              // nothing currently shaking (or last shake finished): start one
+              blockedShakeTarget.value = target;
+              blockedShakeId.value++; // Trigger shake animation
+              blockedShakeLastTime.value = now;
+              scheduleClear(target);
+            } else {
+              // already shaking: queue a single follow-up for this target
+              blockedShakeQueuedTarget.value = target;
+            }
 
             // Only show toast message if one isn't already visible (debounce)
             if (blockedMessage.value === null) {
@@ -205,6 +254,7 @@ export function NumberContainer({
     </div>
   `;
 }
+// end of NumberContainer
 
 // TODO: if the quotient is not an integer, and instead a float, then we should not allow the operation to be performed
 
@@ -217,6 +267,10 @@ export function App() {
   const blockedMessage = useSignal(null);
   const blockedShakeId = useSignal(0);
   const blockedShakeTarget = useSignal(null);
+  // timestamp of the last shake start; used to debounce/requeue rapid clicks
+  const blockedShakeLastTime = useSignal(0);
+  // single queued target id to rerun a shake once the current finishes
+  const blockedShakeQueuedTarget = useSignal(null);
   const allOperands = useSignal({
     0: { initial: 10, current: null, isVoid: false },
     1: { initial: 100, current: null, isVoid: false },
@@ -255,6 +309,8 @@ export function App() {
           blockedMessage=${blockedMessage}
           blockedShakeId=${blockedShakeId}
           blockedShakeTarget=${blockedShakeTarget}
+          blockedShakeLastTime=${blockedShakeLastTime}
+          blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
         />
       </div>
       <div class="grid-item">
@@ -269,6 +325,8 @@ export function App() {
           blockedMessage=${blockedMessage}
           blockedShakeId=${blockedShakeId}
           blockedShakeTarget=${blockedShakeTarget}
+          blockedShakeLastTime=${blockedShakeLastTime}
+          blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
         />
       </div>
       <div class="grid-item">
@@ -283,6 +341,8 @@ export function App() {
           blockedMessage=${blockedMessage}
           blockedShakeId=${blockedShakeId}
           blockedShakeTarget=${blockedShakeTarget}
+          blockedShakeLastTime=${blockedShakeLastTime}
+          blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
         />
       </div>
       <div class="grid-item">
@@ -297,6 +357,8 @@ export function App() {
           blockedMessage=${blockedMessage}
           blockedShakeId=${blockedShakeId}
           blockedShakeTarget=${blockedShakeTarget}
+          blockedShakeLastTime=${blockedShakeLastTime}
+          blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
         />
       </div>
       <div class="grid-item">
@@ -311,6 +373,8 @@ export function App() {
           blockedMessage=${blockedMessage}
           blockedShakeId=${blockedShakeId}
           blockedShakeTarget=${blockedShakeTarget}
+          blockedShakeLastTime=${blockedShakeLastTime}
+          blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
         />
       </div>
       <div class="grid-item">
@@ -325,6 +389,8 @@ export function App() {
           blockedMessage=${blockedMessage}
           blockedShakeId=${blockedShakeId}
           blockedShakeTarget=${blockedShakeTarget}
+          blockedShakeLastTime=${blockedShakeLastTime}
+          blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
         />
       </div>
     </div>

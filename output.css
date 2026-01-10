@@ -196,6 +196,9 @@
   .mt-20 {
     margin-top: calc(var(--spacing) * 20);
   }
+  .block {
+    display: block;
+  }
   .flex {
     display: flex;
   }
