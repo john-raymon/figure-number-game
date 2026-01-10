@@ -1,0 +1,274 @@
+import { html } from "htm/preact";
+import { useSignal } from "@preact/signals";
+
+function performUndo({ operationHistory, allOperands, activeOperation, activeId }) {
+  const lastEntry = operationHistory.value.at(-1);
+  // debugger;
+
+  const newAllOperands = { ...allOperands.value };
+
+  // remove void from first operand group
+  newAllOperands[lastEntry.firstOperandId] = { ...newAllOperands[lastEntry.firstOperandId], isVoid: false };
+
+  const isOnlyEntry = operationHistory.value.length === 1;
+
+  newAllOperands[lastEntry.secondOperandId] = {
+    ...newAllOperands[lastEntry.secondOperandId],
+    current: isOnlyEntry ? null : lastEntry.secondOperandPreviousValue,
+  };
+
+  allOperands.value = newAllOperands;
+
+  activeId.value = null;
+  activeOperation.value = null;
+
+  operationHistory.value = operationHistory.value.slice(0, -1);
+}
+
+function performOperation(firstOperand, secondOperand, operation) {
+  switch (operation) {
+    case "add":
+      return firstOperand + secondOperand;
+    case "subtract":
+      // disallow negative numbers
+      const result = firstOperand - secondOperand;
+      if (result < 0) {
+        return null;
+      }
+      return result;
+
+    case "multiply":
+      return firstOperand * secondOperand;
+    case "divide":
+      // if the quotient is not an integer, and instead a float, then we should not allow the operation to be performed and return null
+      if (firstOperand % secondOperand !== 0) {
+        return null;
+      }
+      return firstOperand / secondOperand;
+    default:
+      return null;
+  }
+}
+
+export function NumberContainer({ id, activeId, operand, activeOperation, allOperands, operationHistory }) {
+  const isOpen = activeId.value === id;
+  const isVoid = allOperands.value[id].isVoid;
+
+  return html`
+    <div
+      id="entire-number-container"
+      class="number-container ${isVoid ? "void" : "visible"}"
+      onClick=${(e) => {
+        // if this is already open, close it
+        // otherwise, open it and close all others
+        if (activeOperation.value === null) {
+          // if we're here this means this is the first operand for the operation
+          activeId.value = isOpen ? null : id;
+          // be sure to reset the activeOperation
+        } else {
+          if (isOpen) {
+            // if the activeId is the same as the id of the current element, then we should close it,
+            // this happens when the user clicks on an operation then clicks on the same number again
+            activeId.value = null;
+            activeOperation.value = null;
+            return;
+          }
+          const historyEntry = {
+            firstOperandId: null,
+            firstOperandValue: null,
+            secondOperandId: null,
+            secondOperandPreviousValue: null,
+            secondOperandCurrentValue: null,
+          };
+          // if we're here this means this is the second operand for the operation ...
+          // if there's an active operation,
+          // then we can assume that this next click, is the second operand for the operation,
+          // and the current activeId's operand is the first operand for the operation
+          // we can then perform the operation and update the answer
+          // also we want to keep a log of the operands and operations performed so we can undo if necessary
+          // be sure to reset the activeOperation and activeId after performing the operation
+          const firstOperandGroup = allOperands.value[activeId.value];
+          const firstOperand = firstOperandGroup.current ?? firstOperandGroup.initial; // use the current value if it exists, otherwise use the initial value
+
+          historyEntry.firstOperandId = activeId.value;
+          historyEntry.firstOperandValue = firstOperand;
+
+          const secondOperandGroup = allOperands.value[id];
+          const secondOperand = secondOperandGroup.current ?? secondOperandGroup.initial;
+
+          historyEntry.secondOperandId = id;
+          historyEntry.secondOperandPreviousValue = secondOperand;
+
+          // we can now perform the operation
+          const newValue = performOperation(firstOperand, secondOperand, activeOperation.value);
+
+          // if the operation was successful, then we can update the UI
+          if (newValue !== null) {
+            historyEntry.secondOperandCurrentValue = newValue;
+
+            // since we got a value, we void the first operand group, to indicate that it has been used in an operation, this will
+            // trigger the UI to hide the spot where the first operand was at
+            firstOperandGroup.isVoid = true;
+            secondOperandGroup.current = newValue; // update the current value of the second operand group to the new value
+
+            activeOperation.value = null;
+            activeId.value = id; // TODO: or maybe should I make the second operand group the new activeID, so that it's highlighted, as the most recent new value
+
+            operationHistory.value = [...operationHistory.value, historyEntry];
+          }
+        }
+      }}
+    >
+      <div
+        id="operations-container"
+        class="operations-popup ${isOpen ? "open" : "closed"}"
+        onClick=${(e) => {
+          e.stopPropagation();
+        }}
+      >
+        <div
+          class="operation-button ${activeOperation.value === "divide" ? "active" : ""}"
+          onClick=${(e) => (activeOperation.value = activeOperation.value == "divide" ? null : "divide")}
+        >
+          ÷
+        </div>
+        <div
+          class="operation-button ${activeOperation.value === "multiply" ? "active" : ""}"
+          onClick=${(e) => (activeOperation.value = activeOperation.value == "multiply" ? null : "multiply")}
+        >
+          ×
+        </div>
+        <div
+          class="operation-button ${activeOperation.value === "subtract" ? "active" : ""}"
+          onClick=${(e) => (activeOperation.value = activeOperation.value == "subtract" ? null : "subtract")}
+        >
+          −
+        </div>
+        <div
+          class="operation-button ${activeOperation.value === "add" ? "active" : ""}"
+          onClick=${(e) => (activeOperation.value = activeOperation.value == "add" ? null : "add")}
+        >
+          +
+        </div>
+      </div>
+      <div class="number-display" id="number-container">${operand.current ?? operand.initial}</div>
+    </div>
+  `;
+}
+
+// TODO: if the quotient is not an integer, and instead a float, then we should not allow the operation to be performed
+
+export function App() {
+  // 10, 100, 2, 7, 9, 6 test
+  const answer = useSignal(220);
+  const currentTotal = useSignal(0);
+  const activeId = useSignal(null);
+  const activeOperation = useSignal(null);
+  const allOperands = useSignal({
+    0: { initial: 10, current: null, isVoid: false },
+    1: { initial: 100, current: null, isVoid: false },
+    2: { initial: 2, current: null, isVoid: false },
+    3: { initial: 7, current: null, isVoid: false },
+    4: { initial: 9, current: null, isVoid: false },
+    5: { initial: 6, current: null, isVoid: false },
+  });
+
+  const operationHistory = useSignal([
+    // {
+    // firstOperandId: null,
+    // firstOperandValue: null,
+    // secondOperandId: null,
+    // secondOperandPreviousValue: null,
+    // secondOperandCurrentValue: null,
+    // }
+  ]);
+
+  return html` <div class="mx-auto w-full flex flex-col justify-center mt-20">
+    <div class="answer-display">
+      <p class="target-answer">${answer.value}</p>
+    </div>
+
+    <div class="numbers-grid">
+      <div class="grid-item">
+        <${NumberContainer}
+          id=${0}
+          activeId=${activeId}
+          operand=${allOperands.value[0]}
+          activeOperation=${activeOperation}
+          allOperands=${allOperands}
+          currentTotal=${currentTotal}
+          operationHistory=${operationHistory}
+        />
+      </div>
+      <div class="grid-item">
+        <${NumberContainer}
+          id=${1}
+          activeId=${activeId}
+          operand=${allOperands.value[1]}
+          activeOperation=${activeOperation}
+          allOperands=${allOperands}
+          currentTotal=${currentTotal}
+          operationHistory=${operationHistory}
+        />
+      </div>
+      <div class="grid-item">
+        <${NumberContainer}
+          id=${2}
+          activeId=${activeId}
+          operand=${allOperands.value[2]}
+          activeOperation=${activeOperation}
+          allOperands=${allOperands}
+          currentTotal=${currentTotal}
+          operationHistory=${operationHistory}
+        />
+      </div>
+      <div class="grid-item">
+        <${NumberContainer}
+          id=${3}
+          activeId=${activeId}
+          operand=${allOperands.value[3]}
+          activeOperation=${activeOperation}
+          allOperands=${allOperands}
+          currentTotal=${currentTotal}
+          operationHistory=${operationHistory}
+        />
+      </div>
+      <div class="grid-item">
+        <${NumberContainer}
+          id=${4}
+          activeId=${activeId}
+          operand=${allOperands.value[4]}
+          activeOperation=${activeOperation}
+          allOperands=${allOperands}
+          currentTotal=${currentTotal}
+          operationHistory=${operationHistory}
+        />
+      </div>
+      <div class="grid-item">
+        <${NumberContainer}
+          id=${5}
+          activeId=${activeId}
+          operand=${allOperands.value[5]}
+          activeOperation=${activeOperation}
+          allOperands=${allOperands}
+          currentTotal=${currentTotal}
+          operationHistory=${operationHistory}
+        />
+      </div>
+    </div>
+    <div
+      class="undo-button ${operationHistory.value.length ? "enabled" : "disabled"}"
+      onClick=${(e) => {
+        if (operationHistory.value.length) {
+          performUndo({ operationHistory, allOperands, activeOperation, activeId });
+        }
+      }}
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="undo-icon" viewBox="0 0 512 512">
+        <path
+          d="M212.333 224.333H12c-6.627 0-12-5.373-12-12V12C0 5.373 5.373 0 12 0h48c6.627 0 12 5.373 12 12v78.112C117.773 39.279 184.26 7.47 258.175 8.007c136.906.994 246.448 111.623 246.157 248.532C504.041 393.258 393.12 504 256.333 504c-64.089 0-122.496-24.313-166.51-64.215-5.099-4.622-5.334-12.554-.467-17.42l33.967-33.967c4.474-4.474 11.662-4.717 16.401-.525C170.76 415.336 211.58 432 256.333 432c97.268 0 176-78.716 176-176 0-97.267-78.716-176-176-176-58.496 0-110.28 28.476-142.274 72.333h98.274c6.627 0 12 5.373 12 12v48c0 6.627-5.373 12-12 12z"
+        ></path>
+      </svg>
+    </div>
+  </div>`;
+}
