@@ -131,10 +131,6 @@ export function NumberContainer({
             // target the NumberContainer that has the open operations popup (the activeId)
             blockedShakeTarget.value = activeId.value;
             blockedShakeId.value++; // Trigger shake animation restart
-            // Clear the target shortly after to allow re-triggering the shake
-            setTimeout(() => {
-              blockedShakeTarget.value = null;
-            }, 50);
 
             // Only show toast message if one isn't already visible (debounce)
             if (blockedMessage.value === null) {
