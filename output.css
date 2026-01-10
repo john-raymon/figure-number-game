@@ -220,18 +220,19 @@
   }
 }
 :root {
-  --number-container-size: 3.5rem;
-  --number-container-margin: 1rem;
+  --scale: 2.5;
+  --number-container-size: calc(3.5rem * var(--scale));
+  --number-container-margin: calc(1rem * var(--scale));
   --operations-popup-size: 300%;
-  --grid-gap-x: 1rem;
-  --grid-gap-y: 2.5rem;
-  --answer-text-size: 1.5rem;
-  --target-text-size: 1rem;
-  --number-text-size: 1rem;
-  --number-padding: 0.25rem;
-  --answer-padding-y: 2.5rem;
-  --undo-padding-top: 2.5rem;
-  --undo-icon-size: 1rem;
+  --grid-gap-x: calc(1rem * var(--scale));
+  --grid-gap-y: calc(2.5rem * var(--scale));
+  --answer-text-size: calc(1.5rem * var(--scale));
+  --target-text-size: calc(1rem * var(--scale));
+  --number-text-size: calc(1rem * var(--scale));
+  --number-padding: calc(0.25rem * var(--scale));
+  --answer-padding-y: calc(2.5rem * var(--scale));
+  --undo-padding-top: calc(2.5rem * var(--scale));
+  --undo-icon-size: calc(1rem * var(--scale));
 }
 .number-container {
   position: relative;
@@ -240,14 +241,17 @@
   align-items: center;
   justify-content: center;
   border-radius: calc(infinity * 1px);
-  border-style: var(--tw-border-style);
-  border-width: 2px;
   --tw-border-style: dashed;
   border-style: dashed;
   width: var(--number-container-size);
   height: var(--number-container-size);
   margin-left: var(--number-container-margin);
   margin-right: var(--number-container-margin);
+  border-width: calc(0.125rem * var(--scale));
+  z-index: 20;
+}
+.number-container:has(.operations-popup.open) {
+  z-index: auto;
 }
 .number-container.void {
   visibility: hidden;
@@ -299,14 +303,16 @@
   align-items: center;
   justify-content: center;
   text-box: trim-both cap alphabetic;
+  padding: calc(0.5rem * var(--scale));
+  font-size: calc(1.25rem * var(--scale));
   line-height: 1;
 }
 .operation-button.active .operation-symbol {
   border-radius: calc(infinity * 1px);
   background-color: var(--color-green-700);
   color: var(--color-white);
-  width: 2rem;
-  height: 2rem;
+  width: calc(1.8rem * var(--scale));
+  height: calc(1.8rem * var(--scale));
 }
 .number-display {
   z-index: 20;
@@ -327,7 +333,6 @@
   --tw-font-weight: var(--font-weight-bold);
   font-weight: var(--font-weight-bold);
   font-size: var(--answer-text-size);
-  padding-top: var(--answer-padding-y);
   padding-bottom: var(--answer-padding-y);
 }
 .target-answer {
@@ -351,7 +356,7 @@
   cursor: pointer;
   align-items: center;
   justify-content: center;
-  padding-top: calc(var(--spacing) * 10);
+  padding-top: var(--undo-padding-top);
 }
 .undo-button.enabled {
   opacity: 100%;
@@ -361,11 +366,6 @@
 }
 .undo-icon {
   height: var(--undo-icon-size);
-}
-@property --tw-border-style {
-  syntax: "*";
-  inherits: false;
-  initial-value: solid;
 }
 @property --tw-font-weight {
   syntax: "*";
@@ -397,7 +397,6 @@
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
-      --tw-border-style: solid;
       --tw-font-weight: initial;
       --tw-duration: initial;
       --tw-ease: initial;
