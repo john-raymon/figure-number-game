@@ -1,6 +1,10 @@
 import { html } from "htm/preact";
 import { useSignal } from "@preact/signals";
 
+/** TODO:
+ * - inactivate an operation that's blocked once the toast message disappears, this makes for a smoother ux
+ * - whenever a number is greater than 4 digits, reduce the font size to fit within the container better
+ */
 function performUndo({ operationHistory, allOperands, activeOperation, activeId }) {
   const lastEntry = operationHistory.value.at(-1);
   // debugger;

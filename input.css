@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+html,
+body {
+  overflow: hidden;
+}
+
 #app,
 .numbers-grid,
 .number-container {
@@ -21,10 +26,10 @@
   --operations-popup-size: 210%;
   --grid-gap-x: calc(0.25rem * var(--scale));
   --grid-gap-y: calc(1.5rem * var(--scale));
-  --toast-font-size: calc(0.5rem * var(--scale));
+  --toast-font-size: calc(0.75rem * var(--scale));
   --answer-text-size: calc(1.5rem * var(--scale));
-  --target-text-size: calc(1rem * var(--scale));
-  --number-text-size: calc(1.3rem * var(--scale));
+  --target-text-size: calc(2rem * var(--scale));
+  --number-text-size: calc(1.5rem * var(--scale));
   --number-padding: calc(0.25rem * var(--scale));
   --answer-padding-y: calc(2.5rem * var(--scale));
   --undo-margin-top: calc(3rem * var(--scale));
@@ -114,7 +119,7 @@
 }
 
 .target-answer {
-  @apply text-green-700;
+  @apply text-black font-extrabold;
   font-size: var(--target-text-size);
 }
 
@@ -185,7 +190,7 @@
 
 /* Toast notification */
 .toast {
-  @apply fixed top-0 px-8 py-4 bg-black text-white rounded-md shadow-lg;
+  @apply fixed top-0 px-6 py-8 bg-black text-white rounded-lg shadow-lg text-center font-bold;
   font-size: var(--toast-font-size);
   animation: slideDown 300ms ease-out;
   z-index: 50;
