@@ -8,7 +8,7 @@ ENV NODE_ENV="production"
 # --- Build Stage ---
 FROM base AS build
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --include=dev
 COPY . .
 RUN npm run build
 
