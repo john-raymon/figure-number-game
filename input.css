@@ -86,7 +86,7 @@ body {
 }
 
 .operation-symbol {
-  @apply flex items-center justify-center;
+  @apply flex items-center justify-center rounded-full;
   padding: calc(0.5rem * var(--scale));
   line-height: 1;
   transition: background-color 150ms ease-out, color 150ms ease-out;
@@ -99,7 +99,7 @@ body {
 }
 
 .operation-button.active .operation-symbol {
-  @apply bg-green-700 text-white rounded-full;
+  @apply bg-green-700 text-white;
   /* width: calc(1.8rem * var(--scale));
   height: calc(1.8rem * var(--scale)); */
 }
