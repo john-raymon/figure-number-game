@@ -1,5 +1,11 @@
 @import "tailwindcss";
-
+.number-container,
+.operation-symbol,
+.undo-button {
+  touch-action: manipulation;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
 /* Custom CSS variables for scalable design */
 :root {
   --scale: 2;

@@ -1,25 +1,13 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <link href="./output.css" rel="stylesheet" />
-
-    <script type="importmap">
-      {
-        "imports": {
-          "preact": "https://esm.sh/preact@10.23.1?min",
-          "preact/": "https://esm.sh/preact@10.23.1/",
-          "htm/preact": "https://esm.sh/htm@3.1.1/preact?external=preact&min",
-          "@preact/signals": "https://esm.sh/@preact/signals@1.3.0?external=preact&min"
-        }
-      }
-    </script>
-  </head>
+  <head> </head>
   <body>
     <div id="app"></div>
 
     <script type="module">
       import { render } from "preact";
       import { html } from "htm/preact";
+      import "./input.css";
       import { App } from "./app.js";
 
       render(html`<${App} />`, document.getElementById("app"));
