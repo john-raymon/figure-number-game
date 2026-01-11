@@ -16,18 +16,18 @@
 /* Custom CSS variables for scalable design */
 :root {
   --scale: 2.9;
-  --number-container-size: calc(3.5rem * var(--scale));
-  --number-container-margin: calc(1rem * var(--scale));
-  --operations-popup-size: 300%;
-  --grid-gap-x: calc(1rem * var(--scale));
-  --grid-gap-y: calc(2.5rem * var(--scale));
+  --number-container-size: calc(4.5rem * var(--scale));
+  --number-container-margin: calc(0.75rem * var(--scale));
+  --operations-popup-size: 210%;
+  --grid-gap-x: calc(0.25rem * var(--scale));
+  --grid-gap-y: calc(1.5rem * var(--scale));
   --toast-font-size: calc(0.5rem * var(--scale));
   --answer-text-size: calc(1.5rem * var(--scale));
   --target-text-size: calc(1rem * var(--scale));
   --number-text-size: calc(1rem * var(--scale));
   --number-padding: calc(0.25rem * var(--scale));
   --answer-padding-y: calc(2.5rem * var(--scale));
-  --undo-padding-top: calc(2.5rem * var(--scale));
+  --undo-margin-top: calc(3rem * var(--scale));
   --undo-icon-size: calc(1rem * var(--scale));
 }
 
@@ -82,7 +82,7 @@
 
 .operation-symbol {
   @apply flex items-center justify-center;
-  padding: calc(0.25rem * var(--scale));
+  padding: calc(0.5rem * var(--scale));
   line-height: 1;
   transition: background-color 150ms ease-out, color 150ms ease-out;
 }
@@ -101,7 +101,7 @@
 
 /* Number display */
 .number-display {
-  @apply font-bold select-none z-20;
+  @apply font-extrabold select-none z-20;
   font-size: var(--number-text-size);
   padding: var(--number-padding);
 }
@@ -132,7 +132,7 @@
 /* Undo button */
 .undo-button {
   @apply flex items-center justify-center cursor-pointer z-20;
-  padding-top: var(--undo-padding-top);
+  margin-top: var(--undo-margin-top);
 }
 
 .undo-button.enabled {

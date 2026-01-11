@@ -288,7 +288,7 @@ export function App() {
     // }
   ]);
 
-  return html` <div class="mx-auto w-full flex flex-col justify-center mt-20">
+  return html` <div class="mx-auto w-full flex flex-col justify-center h-screen">
     ${blockedMessage.value ? html`<div class="toast">${blockedMessage.value}</div>` : null}
     <div class="answer-display">
       <p class="target-answer">${answer.value}</p>
