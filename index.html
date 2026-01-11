@@ -6,10 +6,10 @@
     <script type="importmap">
       {
         "imports": {
-          "preact": "https://esm.sh/preact@10.23.1",
+          "preact": "https://esm.sh/preact@10.23.1?min",
           "preact/": "https://esm.sh/preact@10.23.1/",
-          "htm/preact": "https://esm.sh/htm@3.1.1/preact?external=preact",
-          "@preact/signals": "https://esm.sh/@preact/signals@1.3.0?external=preact"
+          "htm/preact": "https://esm.sh/htm@3.1.1/preact?external=preact&min",
+          "@preact/signals": "https://esm.sh/@preact/signals@1.3.0?external=preact&min"
         }
       }
     </script>
@@ -18,8 +18,6 @@
     <div id="app"></div>
 
     <script type="module">
-      import "preact/debug";
-
       import { render } from "preact";
       import { html } from "htm/preact";
       import { App } from "./app.js";
