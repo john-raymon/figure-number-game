@@ -1,4 +1,11 @@
 @import "tailwindcss";
+
+#app,
+.numbers-grid,
+.number-container {
+  touch-action: manipulation;
+}
+
 .number-container,
 .operation-symbol,
 .undo-button {
@@ -8,7 +15,7 @@
 }
 /* Custom CSS variables for scalable design */
 :root {
-  --scale: 2;
+  --scale: 2.9;
   --number-container-size: calc(3.5rem * var(--scale));
   --number-container-margin: calc(1rem * var(--scale));
   --operations-popup-size: 300%;
