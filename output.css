@@ -225,7 +225,7 @@
   }
 }
 :root {
-  --scale: 2.5;
+  --scale: 2;
   --number-container-size: calc(3.5rem * var(--scale));
   --number-container-margin: calc(1rem * var(--scale));
   --operations-popup-size: 300%;
@@ -258,6 +258,11 @@
 }
 .number-container:has(.operations-popup.open) {
   z-index: auto;
+  background: var(--color-green-700);
+  border: none;
+}
+.number-container:has(.operations-popup.open) .number-display {
+  color: white;
 }
 .number-container.void {
   visibility: hidden;
@@ -360,6 +365,7 @@
   justify-content: center;
 }
 .undo-button {
+  z-index: 20;
   display: flex;
   cursor: pointer;
   align-items: center;

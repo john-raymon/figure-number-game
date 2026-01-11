@@ -2,7 +2,7 @@
 
 /* Custom CSS variables for scalable design */
 :root {
-  --scale: 2.5;
+  --scale: 2;
   --number-container-size: calc(3.5rem * var(--scale));
   --number-container-margin: calc(1rem * var(--scale));
   --operations-popup-size: 300%;
@@ -31,6 +31,12 @@
 
 .number-container:has(.operations-popup.open) {
   z-index: auto;
+  background: var(--color-green-700);
+  border: none;
+}
+
+.number-container:has(.operations-popup.open) .number-display {
+  color: white;
 }
 
 .number-container.void {
@@ -112,7 +118,7 @@
 
 /* Undo button */
 .undo-button {
-  @apply flex items-center justify-center cursor-pointer;
+  @apply flex items-center justify-center cursor-pointer z-20;
   padding-top: var(--undo-padding-top);
 }
 

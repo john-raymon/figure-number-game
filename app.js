@@ -177,12 +177,12 @@ export function NumberContainer({
             if (blockedMessage.value === null) {
               if (activeOperation.value === "divide") {
                 const result = firstOperand / secondOperand;
-                blockedMessage.value = `Can't divide, only whole number answers are allowed (${firstOperand} ÷ ${secondOperand} = ${fmtNumber(
+                blockedMessage.value = `Can't divide this. Only whole number answers are allowed (${firstOperand} ÷ ${secondOperand} = ${fmtNumber(
                   result
                 )})`;
               } else if (activeOperation.value === "subtract") {
                 const result = firstOperand - secondOperand;
-                blockedMessage.value = `Can't subtract, only positive results are allowed (${firstOperand} − ${secondOperand} = ${fmtNumber(
+                blockedMessage.value = `Can't subtract this. Only positive results are allowed (${firstOperand} − ${secondOperand} = ${fmtNumber(
                   result
                 )})`;
               }
@@ -209,9 +209,9 @@ export function NumberContainer({
             onClick=${(e) => (activeOperation.value = activeOperation.value == "divide" ? null : "divide")}
           >
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="operation-icon">
-              <circle cx="12" cy="6" r="1.5" fill="currentColor" />
-              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-              <circle cx="12" cy="18" r="1.5" fill="currentColor" />
+              <circle cx="12" cy="4" r="2.5" fill="currentColor" />
+              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              <circle cx="12" cy="20" r="2.5" fill="currentColor" />
             </svg>
           </div>
         </div>
@@ -221,8 +221,8 @@ export function NumberContainer({
             onClick=${(e) => (activeOperation.value = activeOperation.value == "multiply" ? null : "multiply")}
           >
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="operation-icon">
-              <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-              <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
             </svg>
           </div>
         </div>
@@ -232,7 +232,7 @@ export function NumberContainer({
             onClick=${(e) => (activeOperation.value = activeOperation.value == "subtract" ? null : "subtract")}
           >
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="operation-icon">
-              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
             </svg>
           </div>
         </div>
@@ -242,8 +242,8 @@ export function NumberContainer({
             onClick=${(e) => (activeOperation.value = activeOperation.value == "add" ? null : "add")}
           >
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="operation-icon">
-              <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
             </svg>
           </div>
         </div>
