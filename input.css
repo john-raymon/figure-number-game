@@ -8,6 +8,7 @@
   --operations-popup-size: 300%;
   --grid-gap-x: calc(1rem * var(--scale));
   --grid-gap-y: calc(2.5rem * var(--scale));
+  --toast-font-size: calc(0.5rem * var(--scale));
   --answer-text-size: calc(1.5rem * var(--scale));
   --target-text-size: calc(1rem * var(--scale));
   --number-text-size: calc(1rem * var(--scale));
@@ -165,13 +166,14 @@
 
 /* Toast notification */
 .toast {
-  @apply fixed top-0 px-6 py-3 bg-red-500 text-white rounded-lg shadow-lg;
-  font-size: var(--target-text-size);
+  @apply fixed top-0 px-8 py-4 bg-black text-white rounded-md shadow-lg;
+  font-size: var(--toast-font-size);
   animation: slideDown 300ms ease-out;
   z-index: 50;
   left: 50%;
   transform: translateX(-50%);
-  margin-top: 1rem;
+  margin-top: 6rem;
+  opacity: 0.9;
 }
 
 @keyframes slideDown {

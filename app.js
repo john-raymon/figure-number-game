@@ -91,6 +91,10 @@ export function NumberContainer({
     }, SHAKE_DURATION);
   }
 
+  function fmtNumber(n) {
+    return Number.isInteger(n) ? n : parseFloat(n.toFixed(3));
+  }
+
   return html`
     <div
       id="entire-number-container"
@@ -172,15 +176,21 @@ export function NumberContainer({
             // Only show toast message if one isn't already visible (debounce)
             if (blockedMessage.value === null) {
               if (activeOperation.value === "divide") {
-                blockedMessage.value = "Can't divide - results in decimal";
+                const result = firstOperand / secondOperand;
+                blockedMessage.value = `Can't divide, only whole number answers are allowed (${firstOperand} ÷ ${secondOperand} = ${fmtNumber(
+                  result
+                )})`;
               } else if (activeOperation.value === "subtract") {
-                blockedMessage.value = "Can't subtract - would be negative";
+                const result = firstOperand - secondOperand;
+                blockedMessage.value = `Can't subtract, only positive results are allowed (${firstOperand} − ${secondOperand} = ${fmtNumber(
+                  result
+                )})`;
               }
 
               // Auto-dismiss after 2 seconds
               setTimeout(() => {
                 blockedMessage.value = null;
-              }, 2000);
+              }, 2500);
             }
           }
         }
