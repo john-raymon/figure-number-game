@@ -24,7 +24,7 @@
   --toast-font-size: calc(0.5rem * var(--scale));
   --answer-text-size: calc(1.5rem * var(--scale));
   --target-text-size: calc(1rem * var(--scale));
-  --number-text-size: calc(1rem * var(--scale));
+  --number-text-size: calc(1.3rem * var(--scale));
   --number-padding: calc(0.25rem * var(--scale));
   --answer-padding-y: calc(2.5rem * var(--scale));
   --undo-margin-top: calc(3rem * var(--scale));
