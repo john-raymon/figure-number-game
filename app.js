@@ -35,21 +35,25 @@ function performOperation(firstOperand, secondOperand, operation) {
     case "add":
       return firstOperand + secondOperand;
     case "subtract":
-      // disallow negative numbers
-      const result = firstOperand - secondOperand;
-      if (result < 0) {
+      // disallow negative numbers and zero
+      const subResult = firstOperand - secondOperand;
+      if (subResult <= 0) {
         return null;
       }
-      return result;
+      return subResult;
 
     case "multiply":
       return firstOperand * secondOperand;
     case "divide":
-      // if the quotient is not an integer, and instead a float, then we should not allow the operation to be performed and return null
+      // if the quotient is not an integer, or is zero, then we should not allow the operation
       if (firstOperand % secondOperand !== 0) {
         return null;
       }
-      return firstOperand / secondOperand;
+      const divResult = firstOperand / secondOperand;
+      if (divResult === 0) {
+        return null;
+      }
+      return divResult;
     default:
       return null;
   }
@@ -182,14 +186,22 @@ export function NumberContainer({
             if (blockedMessage.value === null) {
               if (activeOperation.value === "divide") {
                 const result = firstOperand / secondOperand;
-                blockedMessage.value = `Can't divide this. Only whole number answers are allowed (${firstOperand} ÷ ${secondOperand} = ${fmtNumber(
-                  result
-                )})`;
+                if (result === 0) {
+                  blockedMessage.value = `Can't divide this. Zero is not allowed. (${firstOperand} ÷ ${secondOperand} = 0)`;
+                } else {
+                  blockedMessage.value = `Can't divide this. No decimals are allowed. (${firstOperand} ÷ ${secondOperand} = ${fmtNumber(
+                    result
+                  )})`;
+                }
               } else if (activeOperation.value === "subtract") {
                 const result = firstOperand - secondOperand;
-                blockedMessage.value = `Can't subtract this. Only positive results are allowed (${firstOperand} − ${secondOperand} = ${fmtNumber(
-                  result
-                )})`;
+                if (result === 0) {
+                  blockedMessage.value = `Can't subtract this. Zero is not allowed. (${firstOperand} − ${secondOperand} = 0)`;
+                } else {
+                  blockedMessage.value = `Can't subtract this. Only positive results are allowed. (${firstOperand} − ${secondOperand} = ${fmtNumber(
+                    result
+                  )})`;
+                }
               }
 
               // Auto-dismiss after 2 seconds
