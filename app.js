@@ -1,5 +1,6 @@
 import { html } from "htm/preact";
 import { useSignal } from "@preact/signals";
+import { getPuzzleSet } from "./puzzles.js";
 
 /** TODO:
  * - inactivate an operation that's blocked once the toast message disappears, this makes for a smoother ux
@@ -260,9 +261,108 @@ export function NumberContainer({
 
 // TODO: if the quotient is not an integer, and instead a float, then we should not allow the operation to be performed
 
+// --- Helper Functions for Puzzle Logic ---
+
+/**
+ * Calculate star rating based on distance from target
+ * @param {number} value - The value to compare
+ * @param {number} target - The target number
+ * @returns {number} Stars earned (0-3)
+ */
+function calculateStars(value, target) {
+  const distance = Math.abs(value - target);
+  if (distance === 0) return 3;
+  if (distance <= 10) return 2;
+  if (distance <= 25) return 1;
+  return 0;
+}
+
+/**
+ * Get the current value of an operand (current or initial)
+ * @param {Object} operand - The operand object
+ * @returns {number} The current value
+ */
+function getOperandValue(operand) {
+  return operand.current ?? operand.initial;
+}
+
+/**
+ * Check if an operand has been derived from at least one calculation
+ * @param {Object} operand - The operand object
+ * @returns {boolean} True if the operand has a calculated value
+ */
+function isCalculatedOperand(operand) {
+  return operand.current !== null;
+}
+
+/**
+ * Check if all numbers have been used (only one non-void operand remains)
+ * @param {Object} allOperands - All operands object
+ * @returns {boolean} True if only one operand remains
+ */
+function isAllNumbersUsed(allOperands) {
+  const nonVoidCount = Object.values(allOperands).filter((op) => !op.isVoid).length;
+  return nonVoidCount === 1;
+}
+
+/**
+ * Get the last remaining (non-void) operand
+ * @param {Object} allOperands - All operands object
+ * @returns {Object|null} The last remaining operand or null
+ */
+function getLastRemainingOperand(allOperands) {
+  const entries = Object.entries(allOperands);
+  for (const [id, operand] of entries) {
+    if (!operand.isVoid) {
+      return { id, operand };
+    }
+  }
+  return null;
+}
+
+/**
+ * Create initial operands from puzzle numbers
+ * @param {number[]} numbers - Array of 6 numbers
+ * @returns {Object} Operands object keyed by index
+ */
+function createOperandsFromNumbers(numbers) {
+  const operands = {};
+  numbers.forEach((num, index) => {
+    operands[index] = { initial: num, current: null, isVoid: false };
+  });
+  return operands;
+}
+
+/**
+ * Get the puzzle difficulty key by index
+ * @param {number} index - Puzzle index (0, 1, 2)
+ * @returns {string} Difficulty key
+ */
+function getPuzzleDifficultyKey(index) {
+  const keys = ["easy", "intermediate", "difficult"];
+  return keys[index];
+}
+
 export function App() {
-  // 10, 100, 2, 7, 9, 6 test
-  const answer = useSignal(220);
+  // Load the first puzzle set (index 0) - later will be date-based
+  const puzzleSet = getPuzzleSet(0);
+
+  // Puzzle progression state
+  const currentPuzzleIndex = useSignal(0); // 0 = easy, 1 = intermediate, 2 = difficult
+  const starsEarned = useSignal([0, 0, 0]); // Stars earned per puzzle
+  const gameCompleted = useSignal(false); // True when all 3 puzzles are done
+
+  // Get current puzzle data
+  const getCurrentPuzzle = () => {
+    const difficultyKey = getPuzzleDifficultyKey(currentPuzzleIndex.value);
+    return puzzleSet[difficultyKey];
+  };
+
+  // Initialize with first puzzle
+  const initialPuzzle = getCurrentPuzzle();
+  const target = useSignal(initialPuzzle.target);
+  const allOperands = useSignal(createOperandsFromNumbers(initialPuzzle.numbers));
+
   const currentTotal = useSignal(0);
   const activeId = useSignal(null);
   const activeOperation = useSignal(null);
@@ -273,29 +373,93 @@ export function App() {
   const blockedShakeLastTime = useSignal(0);
   // single queued target id to rerun a shake once the current finishes
   const blockedShakeQueuedTarget = useSignal(null);
-  const allOperands = useSignal({
-    0: { initial: 10, current: null, isVoid: false },
-    1: { initial: 100, current: null, isVoid: false },
-    2: { initial: 2, current: null, isVoid: false },
-    3: { initial: 7, current: null, isVoid: false },
-    4: { initial: 9, current: null, isVoid: false },
-    5: { initial: 6, current: null, isVoid: false },
-  });
 
-  const operationHistory = useSignal([
-    // {
-    // firstOperandId: null,
-    // firstOperandValue: null,
-    // secondOperandId: null,
-    // secondOperandPreviousValue: null,
-    // secondOperandCurrentValue: null,
-    // }
-  ]);
+  const operationHistory = useSignal([]);
+
+  // Reset current puzzle (undo all moves)
+  const resetCurrentPuzzle = () => {
+    const puzzle = getCurrentPuzzle();
+    allOperands.value = createOperandsFromNumbers(puzzle.numbers);
+    operationHistory.value = [];
+    activeId.value = null;
+    activeOperation.value = null;
+  };
+
+  // Load next puzzle
+  const loadNextPuzzle = () => {
+    if (currentPuzzleIndex.value < 2) {
+      currentPuzzleIndex.value += 1;
+      const difficultyKey = getPuzzleDifficultyKey(currentPuzzleIndex.value);
+      const puzzle = puzzleSet[difficultyKey];
+      target.value = puzzle.target;
+      allOperands.value = createOperandsFromNumbers(puzzle.numbers);
+      operationHistory.value = [];
+      activeId.value = null;
+      activeOperation.value = null;
+    } else {
+      gameCompleted.value = true;
+    }
+  };
+
+  // Submit current result
+  const submitResult = (stars) => {
+    const newStarsEarned = [...starsEarned.value];
+    newStarsEarned[currentPuzzleIndex.value] = Math.max(newStarsEarned[currentPuzzleIndex.value], stars);
+    starsEarned.value = newStarsEarned;
+    loadNextPuzzle();
+  };
+
+  // Compute scoring state
+  const allNumbersUsed = isAllNumbersUsed(allOperands.value);
+  const hasOperations = operationHistory.value.length > 0;
+
+  // Get selected operand info (if any is selected and has been calculated)
+  let selectedOperandStars = 0;
+  let selectedOperandValue = null;
+  let canSubmitSelected = false;
+
+  if (activeId.value !== null && hasOperations) {
+    const selectedOperand = allOperands.value[activeId.value];
+    if (selectedOperand && !selectedOperand.isVoid && isCalculatedOperand(selectedOperand)) {
+      selectedOperandValue = getOperandValue(selectedOperand);
+      selectedOperandStars = calculateStars(selectedOperandValue, target.value);
+      canSubmitSelected = selectedOperandStars > 0;
+    }
+  }
+
+  // Check final result when all numbers used
+  let finalStars = 0;
+  let finalValue = null;
+  if (allNumbersUsed) {
+    const lastOperand = getLastRemainingOperand(allOperands.value);
+    if (lastOperand) {
+      finalValue = getOperandValue(lastOperand.operand);
+      finalStars = calculateStars(finalValue, target.value);
+    }
+  }
+
+  // Check for exact match (3 stars) on any calculated number
+  let exactMatchValue = null;
+  let hasExactMatch = false;
+  if (hasOperations) {
+    for (const [id, operand] of Object.entries(allOperands.value)) {
+      if (!operand.isVoid && isCalculatedOperand(operand)) {
+        const value = getOperandValue(operand);
+        if (calculateStars(value, target.value) === 3) {
+          hasExactMatch = true;
+          exactMatchValue = value;
+          break;
+        }
+      }
+    }
+  }
+
+  const isLastPuzzle = currentPuzzleIndex.value === 2;
 
   return html` <div class="mx-auto w-full flex flex-col justify-center h-screen">
     ${blockedMessage.value ? html`<div class="toast">${blockedMessage.value}</div>` : null}
     <div class="answer-display">
-      <p class="target-answer">${answer.value}</p>
+      <p class="target-answer">${target.value}</p>
     </div>
 
     <div class="numbers-grid">
@@ -411,5 +575,62 @@ export function App() {
         </svg>
       </div>
     </div>
+
+    ${/* Game completed - show final summary */ ""}
+    ${gameCompleted.value
+      ? html`
+          <div class="puzzle-status">
+            <p>🎉 Congratulations! You completed today's puzzles!</p>
+            <p>
+              Results: ${"⭐".repeat(starsEarned.value[0])}${starsEarned.value[0] === 0 ? "☆" : ""} |
+              ${"⭐".repeat(starsEarned.value[1])}${starsEarned.value[1] === 0 ? "☆" : ""} |
+              ${"⭐".repeat(starsEarned.value[2])}${starsEarned.value[2] === 0 ? "☆" : ""}
+            </p>
+            <p>Total: ${"⭐".repeat(starsEarned.value.reduce((a, b) => a + b, 0))} / 9</p>
+            <p>Come back tomorrow for the next set of puzzles!</p>
+          </div>
+        `
+      : null}
+    ${/* Exact match achieved (3 stars) - show celebration and continue */ ""}
+    ${!gameCompleted.value && hasExactMatch
+      ? html`
+          <div class="puzzle-status">
+            <p>🎯 Great job! You reached an exact match!</p>
+            <p>${"⭐⭐⭐"}</p>
+            ${!isLastPuzzle
+              ? html`<button onClick=${() => submitResult(3)}>Continue to Next Puzzle</button>`
+              : html`<button onClick=${() => submitResult(3)}>Complete</button>`}
+          </div>
+        `
+      : null}
+    ${/* All numbers used - show result based on stars */ ""}
+    ${!gameCompleted.value && !hasExactMatch && allNumbersUsed
+      ? finalStars > 0
+        ? html`
+            <div class="puzzle-status">
+              <p>🎉 Puzzle complete!</p>
+              <p>${"⭐".repeat(finalStars)}</p>
+              ${!isLastPuzzle
+                ? html`<button onClick=${() => submitResult(finalStars)}>Continue to Next Puzzle</button>`
+                : html`<button onClick=${() => submitResult(finalStars)}>Complete</button>`}
+            </div>
+          `
+        : html`
+            <div class="puzzle-status">
+              <p>😅 Oops, not close enough. Try again!</p>
+              <p>Your result: ${finalValue} (Target: ${target.value})</p>
+              <button onClick=${resetCurrentPuzzle}>Try Again</button>
+            </div>
+          `
+      : null}
+    ${/* Selected number can be submitted for stars (not all numbers used, not exact match) */ ""}
+    ${!gameCompleted.value && !hasExactMatch && !allNumbersUsed && canSubmitSelected
+      ? html`
+          <div class="puzzle-status">
+            <p>Submit ${selectedOperandValue} for ${"⭐".repeat(selectedOperandStars)}?</p>
+            <button onClick=${() => submitResult(selectedOperandStars)}>Submit</button>
+          </div>
+        `
+      : null}
   </div>`;
 }
