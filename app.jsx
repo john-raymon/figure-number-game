@@ -1,0 +1,686 @@
+import { useSignal } from "@preact/signals";
+import { getPuzzleSet } from "./puzzles.js";
+
+// Set to true to preview all puzzle status UI variants for design purposes
+const DEV_MODE = true;
+// Which variant to show in DEV_MODE (1-8)
+const VARIANT_TO_SHOW = 1;
+
+/** TODO:
+ * - inactivate an operation that's blocked once the toast message disappears, this makes for a smoother ux
+ * - whenever a number is greater than 4 digits, reduce the font size to fit within the container better
+ */
+function performUndo({ operationHistory, allOperands, activeOperation, activeId }) {
+  const lastEntry = operationHistory.value.at(-1);
+  // debugger;
+
+  const newAllOperands = { ...allOperands.value };
+
+  // remove void from first operand group
+  newAllOperands[lastEntry.firstOperandId] = { ...newAllOperands[lastEntry.firstOperandId], isVoid: false };
+
+  const isOnlyEntry = operationHistory.value.length === 1;
+
+  newAllOperands[lastEntry.secondOperandId] = {
+    ...newAllOperands[lastEntry.secondOperandId],
+    current: isOnlyEntry ? null : lastEntry.secondOperandPreviousValue,
+  };
+
+  allOperands.value = newAllOperands;
+
+  activeId.value = null;
+  activeOperation.value = null;
+
+  operationHistory.value = operationHistory.value.slice(0, -1);
+}
+
+function performOperation(firstOperand, secondOperand, operation) {
+  switch (operation) {
+    case "add":
+      return firstOperand + secondOperand;
+    case "subtract":
+      // disallow negative numbers and zero
+      const subResult = firstOperand - secondOperand;
+      if (subResult <= 0) {
+        return null;
+      }
+      return subResult;
+
+    case "multiply":
+      return firstOperand * secondOperand;
+    case "divide":
+      // if the quotient is not an integer, or is zero, then we should not allow the operation
+      if (firstOperand % secondOperand !== 0) {
+        return null;
+      }
+      const divResult = firstOperand / secondOperand;
+      if (divResult === 0) {
+        return null;
+      }
+      return divResult;
+    default:
+      return null;
+  }
+}
+
+export function NumberContainer({
+  id,
+  activeId,
+  operand,
+  activeOperation,
+  allOperands,
+  operationHistory,
+  blockedMessage,
+  blockedShakeId,
+  blockedShakeTarget,
+  blockedShakeLastTime,
+  blockedShakeQueuedTarget,
+}) {
+  const isOpen = activeId.value === id;
+  const isVoid = allOperands.value[id].isVoid;
+  const isShaking = blockedShakeTarget.value === id && blockedShakeId.value > 0;
+
+  const SHAKE_DURATION = 550;
+
+  function scheduleClear(target) {
+    setTimeout(() => {
+      // scheduleClear for target
+      // if a queued target exists for this same target, consume it and start another shake
+      if (blockedShakeQueuedTarget.value === target) {
+        // consume queued shake for target
+        blockedShakeQueuedTarget.value = null;
+        // clear the target to remove the `.shaking` class, then re-set to force animation restart
+        blockedShakeTarget.value = null;
+        setTimeout(() => {
+          blockedShakeTarget.value = target;
+          blockedShakeId.value++;
+          blockedShakeLastTime.value = Date.now();
+          // schedule again to finish that shake
+          scheduleClear(target);
+        }, 20);
+      } else {
+        blockedShakeTarget.value = null;
+      }
+    }, SHAKE_DURATION);
+  }
+
+  function fmtNumber(n) {
+    return Number.isInteger(n) ? n : parseFloat(n.toFixed(3));
+  }
+
+  return (
+    <div
+      id="entire-number-container"
+      className={`number-container ${isVoid ? "void" : "visible"}`}
+      onClick={(e) => {
+        // if this is already open, close it
+        // otherwise, open it and close all others
+        if (activeOperation.value === null) {
+          // if we're here this means this is the first operand for the operation
+          activeId.value = isOpen ? null : id;
+          // be sure to reset the activeOperation
+        } else {
+          if (isOpen) {
+            // if the activeId is the same as the id of the current element, then we should close it,
+            // this happens when the user clicks on an operation then clicks on the same number again
+            activeId.value = null;
+            activeOperation.value = null;
+            return;
+          }
+          const historyEntry = {
+            firstOperandId: null,
+            firstOperandValue: null,
+            secondOperandId: null,
+            secondOperandPreviousValue: null,
+            secondOperandCurrentValue: null,
+          };
+          // if we're here this means this is the second operand for the operation ...
+          // if there's an active operation,
+          // then we can assume that this next click, is the second operand for the operation,
+          // and the current activeId's operand is the first operand for the operation
+          // we can then perform the operation and update the answer
+          // also we want to keep a log of the operands and operations performed so we can undo if necessary
+          // be sure to reset the activeOperation and activeId after performing the operation
+          const firstOperandGroup = allOperands.value[activeId.value];
+          const firstOperand = firstOperandGroup.current ?? firstOperandGroup.initial; // use the current value if it exists, otherwise use the initial value
+
+          historyEntry.firstOperandId = activeId.value;
+          historyEntry.firstOperandValue = firstOperand;
+
+          const secondOperandGroup = allOperands.value[id];
+          const secondOperand = secondOperandGroup.current ?? secondOperandGroup.initial;
+
+          historyEntry.secondOperandId = id;
+          historyEntry.secondOperandPreviousValue = secondOperand;
+
+          // we can now perform the operation
+          const newValue = performOperation(firstOperand, secondOperand, activeOperation.value);
+
+          // if the operation was successful, then we can update the UI
+          if (newValue !== null) {
+            historyEntry.secondOperandCurrentValue = newValue;
+
+            // since we got a value, we void the first operand group, to indicate that it has been used in an operation, this will
+            // trigger the UI to hide the spot where the first operand was at
+            firstOperandGroup.isVoid = true;
+            secondOperandGroup.current = newValue; // update the current value of the second operand group to the new value
+
+            activeOperation.value = null;
+            activeId.value = id; // TODO: or maybe should I make the second operand group the new activeID, so that it's highlighted, as the most recent new value
+
+            operationHistory.value = [...operationHistory.value, historyEntry];
+          } else {
+            // Operation was blocked: trigger shake without interrupting an active shake.
+            const target = activeId.value;
+            const now = Date.now();
+            const sinceLast = now - blockedShakeLastTime.value;
+            // block attempt target
+            if (blockedShakeTarget.value === null || sinceLast >= SHAKE_DURATION) {
+              // nothing currently shaking (or last shake finished): start one
+              blockedShakeTarget.value = target;
+              blockedShakeId.value++; // Trigger shake animation
+              blockedShakeLastTime.value = now;
+              scheduleClear(target);
+            } else {
+              // already shaking: queue a single follow-up for this target
+              blockedShakeQueuedTarget.value = target;
+            }
+
+            // Only show toast message if one isn't already visible (debounce)
+            if (blockedMessage.value === null) {
+              if (activeOperation.value === "divide") {
+                const result = firstOperand / secondOperand;
+                if (result === 0) {
+                  blockedMessage.value = `Can't divide this. Zero is not allowed. (${firstOperand} ÷ ${secondOperand} = 0)`;
+                } else {
+                  blockedMessage.value = `Can't divide this. No decimals are allowed. (${firstOperand} ÷ ${secondOperand} = ${fmtNumber(
+                    result
+                  )})`;
+                }
+              } else if (activeOperation.value === "subtract") {
+                const result = firstOperand - secondOperand;
+                if (result === 0) {
+                  blockedMessage.value = `Can't subtract this. Zero is not allowed. (${firstOperand} − ${secondOperand} = 0)`;
+                } else {
+                  blockedMessage.value = `Can't subtract this. Only positive results are allowed. (${firstOperand} − ${secondOperand} = ${fmtNumber(
+                    result
+                  )})`;
+                }
+              }
+
+              // Auto-dismiss after 2 seconds
+              setTimeout(() => {
+                blockedMessage.value = null;
+              }, 2500);
+            }
+          }
+        }
+      }}
+    >
+      <div
+        id="operations-container"
+        className={`operations-popup ${isOpen ? "open" : "closed"}`}
+        onClick={(e) => {
+          e.stopPropagation();
+        }}
+      >
+        <div className={`operation-button ${activeOperation.value === "divide" ? "active" : ""}`}>
+          <div
+            className={`operation-symbol ${isShaking ? `shaking shake-${blockedShakeId.value}` : ""}`}
+            onClick={(e) => (activeOperation.value = activeOperation.value == "divide" ? null : "divide")}
+          >
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="operation-icon">
+              <circle cx="12" cy="4" r="2.5" fill="currentColor" />
+              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+              <circle cx="12" cy="20" r="2.5" fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+        <div className={`operation-button ${activeOperation.value === "multiply" ? "active" : ""}`}>
+          <div
+            className={`operation-symbol ${isShaking ? `shaking shake-${blockedShakeId.value}` : ""}`}
+            onClick={(e) => (activeOperation.value = activeOperation.value == "multiply" ? null : "multiply")}
+          >
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="operation-icon">
+              <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+              <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+            </svg>
+          </div>
+        </div>
+        <div className={`operation-button ${activeOperation.value === "subtract" ? "active" : ""}`}>
+          <div
+            className={`operation-symbol ${isShaking ? `shaking shake-${blockedShakeId.value}` : ""}`}
+            onClick={(e) => (activeOperation.value = activeOperation.value == "subtract" ? null : "subtract")}
+          >
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="operation-icon">
+              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+            </svg>
+          </div>
+        </div>
+        <div className={`operation-button ${activeOperation.value === "add" ? "active" : ""}`}>
+          <div
+            className={`operation-symbol ${isShaking ? `shaking shake-${blockedShakeId.value}` : ""}`}
+            onClick={(e) => (activeOperation.value = activeOperation.value == "add" ? null : "add")}
+          >
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="operation-icon">
+              <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div className="number-display" id="number-container">
+        {operand.current ?? operand.initial}
+      </div>
+    </div>
+  );
+}
+// end of NumberContainer
+
+// --- Helper Functions for Puzzle Logic ---
+
+/**
+ * Calculate star rating based on distance from target
+ * @param {number} value - The value to compare
+ * @param {number} target - The target number
+ * @returns {number} Stars earned (0-3)
+ */
+function calculateStars(value, target) {
+  const distance = Math.abs(value - target);
+  if (distance === 0) return 3;
+  if (distance <= 10) return 2;
+  if (distance <= 25) return 1;
+  return 0;
+}
+
+/**
+ * Get the current value of an operand (current or initial)
+ * @param {Object} operand - The operand object
+ * @returns {number} The current value
+ */
+function getOperandValue(operand) {
+  return operand.current ?? operand.initial;
+}
+
+/**
+ * Check if an operand has been derived from at least one calculation
+ * @param {Object} operand - The operand object
+ * @returns {boolean} True if the operand has a calculated value
+ */
+function isCalculatedOperand(operand) {
+  return operand.current !== null;
+}
+
+/**
+ * Check if all numbers have been used (only one non-void operand remains)
+ * @param {Object} allOperands - All operands object
+ * @returns {boolean} True if only one operand remains
+ */
+function isAllNumbersUsed(allOperands) {
+  const nonVoidCount = Object.values(allOperands).filter((op) => !op.isVoid).length;
+  return nonVoidCount === 1;
+}
+
+/**
+ * Get the last remaining (non-void) operand
+ * @param {Object} allOperands - All operands object
+ * @returns {Object|null} The last remaining operand or null
+ */
+function getLastRemainingOperand(allOperands) {
+  const entries = Object.entries(allOperands);
+  for (const [id, operand] of entries) {
+    if (!operand.isVoid) {
+      return { id, operand };
+    }
+  }
+  return null;
+}
+
+/**
+ * Create initial operands from puzzle numbers
+ * @param {number[]} numbers - Array of 6 numbers
+ * @returns {Object} Operands object keyed by index
+ */
+function createOperandsFromNumbers(numbers) {
+  const operands = {};
+  numbers.forEach((num, index) => {
+    operands[index] = { initial: num, current: null, isVoid: false };
+  });
+  return operands;
+}
+
+/**
+ * Get the puzzle difficulty key by index
+ * @param {number} index - Puzzle index (0, 1, 2)
+ * @returns {string} Difficulty key
+ */
+function getPuzzleDifficultyKey(index) {
+  const keys = ["easy", "intermediate", "difficult"];
+  return keys[index];
+}
+
+// function to house star svg
+function StarIcon() {
+  return (
+    <div className="w-10 h-10">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 -0.5 25 25" fill="none">
+        <path
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M14.349 8.515L12.5 5L10.651 8.515C10.5204 8.77186 10.3313 8.99449 10.099 9.165C9.86556 9.33638 9.59543 9.45107 9.31 9.5L5.5 10.247L8.16 13.428C8.52377 13.8267 8.69542 14.3643 8.63 14.9L8.124 19L11.632 17.3C11.9026 17.1689 12.1993 17.1006 12.5 17.1C12.7821 17.1009 13.0599 17.1694 13.31 17.3L16.9 18.895L16.394 14.844C16.33 14.3095 16.502 13.7736 16.865 13.376L19.5 10.247L15.69 9.5C15.4042 9.45122 15.1337 9.33652 14.9 9.165C14.6681 8.99438 14.4793 8.77175 14.349 8.515Z"
+          stroke="#000000"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
+export function App() {
+  // Load the first puzzle set (index 0) - later will be date-based
+  const puzzleSet = getPuzzleSet(0);
+
+  // Puzzle progression state
+  const currentPuzzleIndex = useSignal(0); // 0 = easy, 1 = intermediate, 2 = difficult
+  const starsEarned = useSignal([0, 0, 0]); // Stars earned per puzzle
+  const gameCompleted = useSignal(false); // True when all 3 puzzles are done
+
+  // Get current puzzle data
+  const getCurrentPuzzle = () => {
+    const difficultyKey = getPuzzleDifficultyKey(currentPuzzleIndex.value);
+    return puzzleSet[difficultyKey];
+  };
+
+  // Initialize with first puzzle
+  const initialPuzzle = getCurrentPuzzle();
+  const target = useSignal(initialPuzzle.target);
+  const allOperands = useSignal(createOperandsFromNumbers(initialPuzzle.numbers));
+
+  const currentTotal = useSignal(0);
+  const activeId = useSignal(null);
+  const activeOperation = useSignal(null);
+  const blockedMessage = useSignal(null);
+  const blockedShakeId = useSignal(0);
+  const blockedShakeTarget = useSignal(null);
+  // timestamp of the last shake start; used to debounce/requeue rapid clicks
+  const blockedShakeLastTime = useSignal(0);
+  // single queued target id to rerun a shake once the current finishes
+  const blockedShakeQueuedTarget = useSignal(null);
+
+  const operationHistory = useSignal([]);
+
+  // Reset current puzzle (undo all moves)
+  const resetCurrentPuzzle = () => {
+    const puzzle = getCurrentPuzzle();
+    allOperands.value = createOperandsFromNumbers(puzzle.numbers);
+    operationHistory.value = [];
+    activeId.value = null;
+    activeOperation.value = null;
+  };
+
+  // Load next puzzle
+  const loadNextPuzzle = () => {
+    if (currentPuzzleIndex.value < 2) {
+      currentPuzzleIndex.value += 1;
+      const difficultyKey = getPuzzleDifficultyKey(currentPuzzleIndex.value);
+      const puzzle = puzzleSet[difficultyKey];
+      target.value = puzzle.target;
+      allOperands.value = createOperandsFromNumbers(puzzle.numbers);
+      operationHistory.value = [];
+      activeId.value = null;
+      activeOperation.value = null;
+    } else {
+      gameCompleted.value = true;
+    }
+  };
+
+  // Submit current result
+  const submitResult = (stars) => {
+    const newStarsEarned = [...starsEarned.value];
+    newStarsEarned[currentPuzzleIndex.value] = Math.max(newStarsEarned[currentPuzzleIndex.value], stars);
+    starsEarned.value = newStarsEarned;
+    loadNextPuzzle();
+  };
+
+  // Compute scoring state
+  const allNumbersUsed = isAllNumbersUsed(allOperands.value);
+  const hasOperations = operationHistory.value.length > 0;
+
+  // Get selected operand info (if any is selected and has been calculated)
+  let selectedOperandStars = 0;
+  let selectedOperandValue = null;
+  let canSubmitSelected = false;
+
+  if (activeId.value !== null && hasOperations) {
+    const selectedOperand = allOperands.value[activeId.value];
+    if (selectedOperand && !selectedOperand.isVoid && isCalculatedOperand(selectedOperand)) {
+      selectedOperandValue = getOperandValue(selectedOperand);
+      selectedOperandStars = calculateStars(selectedOperandValue, target.value);
+      canSubmitSelected = selectedOperandStars > 0;
+    }
+  }
+
+  // Check final result when all numbers used
+  let finalStars = 0;
+  let finalValue = null;
+  if (allNumbersUsed) {
+    const lastOperand = getLastRemainingOperand(allOperands.value);
+    if (lastOperand) {
+      finalValue = getOperandValue(lastOperand.operand);
+      finalStars = calculateStars(finalValue, target.value);
+    }
+  }
+
+  // Check for exact match (3 stars) on any calculated number
+  let exactMatchValue = null;
+  let hasExactMatch = false;
+  if (hasOperations) {
+    for (const [id, operand] of Object.entries(allOperands.value)) {
+      if (!operand.isVoid && isCalculatedOperand(operand)) {
+        const value = getOperandValue(operand);
+        if (calculateStars(value, target.value) === 3) {
+          hasExactMatch = true;
+          exactMatchValue = value;
+          break;
+        }
+      }
+    }
+  }
+
+  const isLastPuzzle = currentPuzzleIndex.value === 2;
+
+  return (
+    <div className="mx-auto w-full flex flex-col justify-center h-screen">
+      {/* <div className="custom_toast">Can't subtract this. Only positive results are allowed. 6-24=-18)</div> */}
+      {blockedMessage.value ? <div className="custom_toast">{blockedMessage.value}</div> : null}
+      <div className="flex flex-col justify-end items-center grow">
+        <div className="answer-display">
+          <p className="target-answer">{target.value}</p>
+        </div>
+
+        <div className="numbers-grid">
+          <div className="grid-item">
+            <NumberContainer
+              id={0}
+              activeId={activeId}
+              operand={allOperands.value[0]}
+              activeOperation={activeOperation}
+              allOperands={allOperands}
+              currentTotal={currentTotal}
+              operationHistory={operationHistory}
+              blockedMessage={blockedMessage}
+              blockedShakeId={blockedShakeId}
+              blockedShakeTarget={blockedShakeTarget}
+              blockedShakeLastTime={blockedShakeLastTime}
+              blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+            />
+          </div>
+          <div className="grid-item">
+            <NumberContainer
+              id={1}
+              activeId={activeId}
+              operand={allOperands.value[1]}
+              activeOperation={activeOperation}
+              allOperands={allOperands}
+              currentTotal={currentTotal}
+              operationHistory={operationHistory}
+              blockedMessage={blockedMessage}
+              blockedShakeId={blockedShakeId}
+              blockedShakeTarget={blockedShakeTarget}
+              blockedShakeLastTime={blockedShakeLastTime}
+              blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+            />
+          </div>
+          <div className="grid-item">
+            <NumberContainer
+              id={2}
+              activeId={activeId}
+              operand={allOperands.value[2]}
+              activeOperation={activeOperation}
+              allOperands={allOperands}
+              currentTotal={currentTotal}
+              operationHistory={operationHistory}
+              blockedMessage={blockedMessage}
+              blockedShakeId={blockedShakeId}
+              blockedShakeTarget={blockedShakeTarget}
+              blockedShakeLastTime={blockedShakeLastTime}
+              blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+            />
+          </div>
+          <div className="grid-item">
+            <NumberContainer
+              id={3}
+              activeId={activeId}
+              operand={allOperands.value[3]}
+              activeOperation={activeOperation}
+              allOperands={allOperands}
+              currentTotal={currentTotal}
+              operationHistory={operationHistory}
+              blockedMessage={blockedMessage}
+              blockedShakeId={blockedShakeId}
+              blockedShakeTarget={blockedShakeTarget}
+              blockedShakeLastTime={blockedShakeLastTime}
+              blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+            />
+          </div>
+          <div className="grid-item">
+            <NumberContainer
+              id={4}
+              activeId={activeId}
+              operand={allOperands.value[4]}
+              activeOperation={activeOperation}
+              allOperands={allOperands}
+              currentTotal={currentTotal}
+              operationHistory={operationHistory}
+              blockedMessage={blockedMessage}
+              blockedShakeId={blockedShakeId}
+              blockedShakeTarget={blockedShakeTarget}
+              blockedShakeLastTime={blockedShakeLastTime}
+              blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+            />
+          </div>
+          <div className="grid-item">
+            <NumberContainer
+              id={5}
+              activeId={activeId}
+              operand={allOperands.value[5]}
+              activeOperation={activeOperation}
+              allOperands={allOperands}
+              currentTotal={currentTotal}
+              operationHistory={operationHistory}
+              blockedMessage={blockedMessage}
+              blockedShakeId={blockedShakeId}
+              blockedShakeTarget={blockedShakeTarget}
+              blockedShakeLastTime={blockedShakeLastTime}
+              blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+            />
+          </div>
+        </div>
+        <div className={`undo-button ${operationHistory.value.length ? "enabled" : "disabled"}`}>
+          <div
+            onClick={(e) => {
+              if (operationHistory.value.length) {
+                performUndo({ operationHistory, allOperands, activeOperation, activeId });
+              }
+            }}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="undo-icon" viewBox="0 0 512 512" fill="currentColor">
+              <path d="M212.333 224.333H12c-6.627 0-12-5.373-12-12V12C0 5.373 5.373 0 12 0h48c6.627 0 12 5.373 12 12v78.112C117.773 39.279 184.26 7.47 258.175 8.007c136.906.994 246.448 111.623 246.157 248.532C504.041 393.258 393.12 504 256.333 504c-64.089 0-122.496-24.313-166.51-64.215-5.099-4.622-5.334-12.554-.467-17.42l33.967-33.967c4.474-4.474 11.662-4.717 16.401-.525C170.76 415.336 211.58 432 256.333 432c97.268 0 176-78.716 176-176 0-97.267-78.716-176-176-176-58.496 0-110.28 28.476-142.274 72.333h98.274c6.627 0 12 5.373 12 12v48c0 6.627-5.373 12-12 12z"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div className="puzzle-status-container">
+        {DEV_MODE ? (
+          <div className="puzzle-status">
+            <button className="submit-button active">
+              Submit <StarIcon />
+            </button>
+          </div>
+        ) : (
+          <>
+            {/* Game completed - show final summary */}
+            {gameCompleted.value ? (
+              <div className="puzzle-status">
+                <p>🎉 Congratulations! You completed today's puzzles!</p>
+                <p>
+                  Results: {"⭐".repeat(starsEarned.value[0])}
+                  {starsEarned.value[0] === 0 ? "☆" : ""} |{"⭐".repeat(starsEarned.value[1])}
+                  {starsEarned.value[1] === 0 ? "☆" : ""} |{"⭐".repeat(starsEarned.value[2])}
+                  {starsEarned.value[2] === 0 ? "☆" : ""}
+                </p>
+                <p>Total: {"⭐".repeat(starsEarned.value.reduce((a, b) => a + b, 0))} / 9</p>
+                <p>Come back tomorrow for the next set of puzzles!</p>
+              </div>
+            ) : null}
+            {/* Exact match achieved (3 stars) - show celebration and continue */}
+            {!gameCompleted.value && hasExactMatch ? (
+              <div className="puzzle-status">
+                <p>🎯 Great job! You reached an exact match!</p>
+                <p>{"⭐⭐⭐"}</p>
+                {!isLastPuzzle ? (
+                  <button onClick={() => submitResult(3)}>Continue to Next Puzzle</button>
+                ) : (
+                  <button onClick={() => submitResult(3)}>Complete</button>
+                )}
+              </div>
+            ) : null}
+            {/* All numbers used - show result based on stars */}
+            {!gameCompleted.value && !hasExactMatch && allNumbersUsed ? (
+              finalStars > 0 ? (
+                <div className="puzzle-status">
+                  <p>🎉 Puzzle complete!</p>
+                  <p>{"⭐".repeat(finalStars)}</p>
+                  {!isLastPuzzle ? (
+                    <button onClick={() => submitResult(finalStars)}>Continue to Next Puzzle</button>
+                  ) : (
+                    <button onClick={() => submitResult(finalStars)}>Complete</button>
+                  )}
+                </div>
+              ) : (
+                <div className="puzzle-status">
+                  <p>😅 Oops, not close enough. Try again!</p>
+                  <p>
+                    Your result: {finalValue} (Target: {target.value})
+                  </p>
+                  <button onClick={resetCurrentPuzzle}>Try Again</button>
+                </div>
+              )
+            ) : null}
+            {/* Selected number can be submitted for stars (not all numbers used, not exact match) */}
+            {!gameCompleted.value && !hasExactMatch && !allNumbersUsed && canSubmitSelected ? (
+              <div className="puzzle-status">
+                <p>
+                  Submit {selectedOperandValue} for {"⭐".repeat(selectedOperandStars)}?
+                </p>
+                <button onClick={() => submitResult(selectedOperandStars)}>Submit</button>
+              </div>
+            ) : null}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
