@@ -17,6 +17,7 @@
   "devDependencies": {
     "@preact/preset-vite": "^2.9.0",
     "@tailwindcss/vite": "^4.0.0",
+    "daisyui": "^5.5.14",
     "vite": "^5.0.0"
   }
 }

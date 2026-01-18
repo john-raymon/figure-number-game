@@ -2,6 +2,11 @@ import { html } from "htm/preact";
 import { useSignal } from "@preact/signals";
 import { getPuzzleSet } from "./puzzles.js";
 
+// Set to true to preview all puzzle status UI variants for design purposes
+const DEV_MODE = true;
+// Which variant to show in DEV_MODE (1-8)
+const VARIANT_TO_SHOW = 1;
+
 /** TODO:
  * - inactivate an operation that's blocked once the toast message disappears, this makes for a smoother ux
  * - whenever a number is greater than 4 digits, reduce the font size to fit within the container better
@@ -271,8 +276,6 @@ export function NumberContainer({
 }
 // end of NumberContainer
 
-// TODO: if the quotient is not an integer, and instead a float, then we should not allow the operation to be performed
-
 // --- Helper Functions for Puzzle Logic ---
 
 /**
@@ -353,6 +356,25 @@ function createOperandsFromNumbers(numbers) {
 function getPuzzleDifficultyKey(index) {
   const keys = ["easy", "intermediate", "difficult"];
   return keys[index];
+}
+
+// function to house star svg
+function StarIcon() {
+  return html`
+    <div class="w-10 h-10">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 -0.5 25 25" fill="none">
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M14.349 8.515L12.5 5L10.651 8.515C10.5204 8.77186 10.3313 8.99449 10.099 9.165C9.86556 9.33638 9.59543 9.45107 9.31 9.5L5.5 10.247L8.16 13.428C8.52377 13.8267 8.69542 14.3643 8.63 14.9L8.124 19L11.632 17.3C11.9026 17.1689 12.1993 17.1006 12.5 17.1C12.7821 17.1009 13.0599 17.1694 13.31 17.3L16.9 18.895L16.394 14.844C16.33 14.3095 16.502 13.7736 16.865 13.376L19.5 10.247L15.69 9.5C15.4042 9.45122 15.1337 9.33652 14.9 9.165C14.6681 8.99438 14.4793 8.77175 14.349 8.515Z"
+          stroke="#000000"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+  `;
 }
 
 export function App() {
@@ -469,180 +491,192 @@ export function App() {
   const isLastPuzzle = currentPuzzleIndex.value === 2;
 
   return html` <div class="mx-auto w-full flex flex-col justify-center h-screen">
-    ${blockedMessage.value ? html`<div class="toast">${blockedMessage.value}</div>` : null}
-    <div class="answer-display">
-      <p class="target-answer">${target.value}</p>
-    </div>
+    <!-- <div class="custom_toast">Can't subtract this. Only positive results are allowed. 6-24=-18)</div> -->
+    ${blockedMessage.value ? html`<div class="custom_toast">${blockedMessage.value}</div>` : null}
+    <div class="flex flex-col justify-end items-center grow">
+      <div class="answer-display">
+        <p class="target-answer">${target.value}</p>
+      </div>
 
-    <div class="numbers-grid">
-      <div class="grid-item">
-        <${NumberContainer}
-          id=${0}
-          activeId=${activeId}
-          operand=${allOperands.value[0]}
-          activeOperation=${activeOperation}
-          allOperands=${allOperands}
-          currentTotal=${currentTotal}
-          operationHistory=${operationHistory}
-          blockedMessage=${blockedMessage}
-          blockedShakeId=${blockedShakeId}
-          blockedShakeTarget=${blockedShakeTarget}
-          blockedShakeLastTime=${blockedShakeLastTime}
-          blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
-        />
+      <div class="numbers-grid">
+        <div class="grid-item">
+          <${NumberContainer}
+            id=${0}
+            activeId=${activeId}
+            operand=${allOperands.value[0]}
+            activeOperation=${activeOperation}
+            allOperands=${allOperands}
+            currentTotal=${currentTotal}
+            operationHistory=${operationHistory}
+            blockedMessage=${blockedMessage}
+            blockedShakeId=${blockedShakeId}
+            blockedShakeTarget=${blockedShakeTarget}
+            blockedShakeLastTime=${blockedShakeLastTime}
+            blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
+          />
+        </div>
+        <div class="grid-item">
+          <${NumberContainer}
+            id=${1}
+            activeId=${activeId}
+            operand=${allOperands.value[1]}
+            activeOperation=${activeOperation}
+            allOperands=${allOperands}
+            currentTotal=${currentTotal}
+            operationHistory=${operationHistory}
+            blockedMessage=${blockedMessage}
+            blockedShakeId=${blockedShakeId}
+            blockedShakeTarget=${blockedShakeTarget}
+            blockedShakeLastTime=${blockedShakeLastTime}
+            blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
+          />
+        </div>
+        <div class="grid-item">
+          <${NumberContainer}
+            id=${2}
+            activeId=${activeId}
+            operand=${allOperands.value[2]}
+            activeOperation=${activeOperation}
+            allOperands=${allOperands}
+            currentTotal=${currentTotal}
+            operationHistory=${operationHistory}
+            blockedMessage=${blockedMessage}
+            blockedShakeId=${blockedShakeId}
+            blockedShakeTarget=${blockedShakeTarget}
+            blockedShakeLastTime=${blockedShakeLastTime}
+            blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
+          />
+        </div>
+        <div class="grid-item">
+          <${NumberContainer}
+            id=${3}
+            activeId=${activeId}
+            operand=${allOperands.value[3]}
+            activeOperation=${activeOperation}
+            allOperands=${allOperands}
+            currentTotal=${currentTotal}
+            operationHistory=${operationHistory}
+            blockedMessage=${blockedMessage}
+            blockedShakeId=${blockedShakeId}
+            blockedShakeTarget=${blockedShakeTarget}
+            blockedShakeLastTime=${blockedShakeLastTime}
+            blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
+          />
+        </div>
+        <div class="grid-item">
+          <${NumberContainer}
+            id=${4}
+            activeId=${activeId}
+            operand=${allOperands.value[4]}
+            activeOperation=${activeOperation}
+            allOperands=${allOperands}
+            currentTotal=${currentTotal}
+            operationHistory=${operationHistory}
+            blockedMessage=${blockedMessage}
+            blockedShakeId=${blockedShakeId}
+            blockedShakeTarget=${blockedShakeTarget}
+            blockedShakeLastTime=${blockedShakeLastTime}
+            blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
+          />
+        </div>
+        <div class="grid-item">
+          <${NumberContainer}
+            id=${5}
+            activeId=${activeId}
+            operand=${allOperands.value[5]}
+            activeOperation=${activeOperation}
+            allOperands=${allOperands}
+            currentTotal=${currentTotal}
+            operationHistory=${operationHistory}
+            blockedMessage=${blockedMessage}
+            blockedShakeId=${blockedShakeId}
+            blockedShakeTarget=${blockedShakeTarget}
+            blockedShakeLastTime=${blockedShakeLastTime}
+            blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
+          />
+        </div>
       </div>
-      <div class="grid-item">
-        <${NumberContainer}
-          id=${1}
-          activeId=${activeId}
-          operand=${allOperands.value[1]}
-          activeOperation=${activeOperation}
-          allOperands=${allOperands}
-          currentTotal=${currentTotal}
-          operationHistory=${operationHistory}
-          blockedMessage=${blockedMessage}
-          blockedShakeId=${blockedShakeId}
-          blockedShakeTarget=${blockedShakeTarget}
-          blockedShakeLastTime=${blockedShakeLastTime}
-          blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
-        />
-      </div>
-      <div class="grid-item">
-        <${NumberContainer}
-          id=${2}
-          activeId=${activeId}
-          operand=${allOperands.value[2]}
-          activeOperation=${activeOperation}
-          allOperands=${allOperands}
-          currentTotal=${currentTotal}
-          operationHistory=${operationHistory}
-          blockedMessage=${blockedMessage}
-          blockedShakeId=${blockedShakeId}
-          blockedShakeTarget=${blockedShakeTarget}
-          blockedShakeLastTime=${blockedShakeLastTime}
-          blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
-        />
-      </div>
-      <div class="grid-item">
-        <${NumberContainer}
-          id=${3}
-          activeId=${activeId}
-          operand=${allOperands.value[3]}
-          activeOperation=${activeOperation}
-          allOperands=${allOperands}
-          currentTotal=${currentTotal}
-          operationHistory=${operationHistory}
-          blockedMessage=${blockedMessage}
-          blockedShakeId=${blockedShakeId}
-          blockedShakeTarget=${blockedShakeTarget}
-          blockedShakeLastTime=${blockedShakeLastTime}
-          blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
-        />
-      </div>
-      <div class="grid-item">
-        <${NumberContainer}
-          id=${4}
-          activeId=${activeId}
-          operand=${allOperands.value[4]}
-          activeOperation=${activeOperation}
-          allOperands=${allOperands}
-          currentTotal=${currentTotal}
-          operationHistory=${operationHistory}
-          blockedMessage=${blockedMessage}
-          blockedShakeId=${blockedShakeId}
-          blockedShakeTarget=${blockedShakeTarget}
-          blockedShakeLastTime=${blockedShakeLastTime}
-          blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
-        />
-      </div>
-      <div class="grid-item">
-        <${NumberContainer}
-          id=${5}
-          activeId=${activeId}
-          operand=${allOperands.value[5]}
-          activeOperation=${activeOperation}
-          allOperands=${allOperands}
-          currentTotal=${currentTotal}
-          operationHistory=${operationHistory}
-          blockedMessage=${blockedMessage}
-          blockedShakeId=${blockedShakeId}
-          blockedShakeTarget=${blockedShakeTarget}
-          blockedShakeLastTime=${blockedShakeLastTime}
-          blockedShakeQueuedTarget=${blockedShakeQueuedTarget}
-        />
+      <div class="undo-button ${operationHistory.value.length ? "enabled" : "disabled"}">
+        <div
+          onClick=${(e) => {
+            if (operationHistory.value.length) {
+              performUndo({ operationHistory, allOperands, activeOperation, activeId });
+            }
+          }}
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="undo-icon" viewBox="0 0 512 512" fill="currentColor">
+            <path
+              d="M212.333 224.333H12c-6.627 0-12-5.373-12-12V12C0 5.373 5.373 0 12 0h48c6.627 0 12 5.373 12 12v78.112C117.773 39.279 184.26 7.47 258.175 8.007c136.906.994 246.448 111.623 246.157 248.532C504.041 393.258 393.12 504 256.333 504c-64.089 0-122.496-24.313-166.51-64.215-5.099-4.622-5.334-12.554-.467-17.42l33.967-33.967c4.474-4.474 11.662-4.717 16.401-.525C170.76 415.336 211.58 432 256.333 432c97.268 0 176-78.716 176-176 0-97.267-78.716-176-176-176-58.496 0-110.28 28.476-142.274 72.333h98.274c6.627 0 12 5.373 12 12v48c0 6.627-5.373 12-12 12z"
+            ></path>
+          </svg>
+        </div>
       </div>
     </div>
-    <div class="undo-button ${operationHistory.value.length ? "enabled" : "disabled"}">
-      <div
-        onClick=${(e) => {
-          if (operationHistory.value.length) {
-            performUndo({ operationHistory, allOperands, activeOperation, activeId });
-          }
-        }}
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="undo-icon" viewBox="0 0 512 512">
-          <path
-            d="M212.333 224.333H12c-6.627 0-12-5.373-12-12V12C0 5.373 5.373 0 12 0h48c6.627 0 12 5.373 12 12v78.112C117.773 39.279 184.26 7.47 258.175 8.007c136.906.994 246.448 111.623 246.157 248.532C504.041 393.258 393.12 504 256.333 504c-64.089 0-122.496-24.313-166.51-64.215-5.099-4.622-5.334-12.554-.467-17.42l33.967-33.967c4.474-4.474 11.662-4.717 16.401-.525C170.76 415.336 211.58 432 256.333 432c97.268 0 176-78.716 176-176 0-97.267-78.716-176-176-176-58.496 0-110.28 28.476-142.274 72.333h98.274c6.627 0 12 5.373 12 12v48c0 6.627-5.373 12-12 12z"
-          ></path>
-        </svg>
-      </div>
-    </div>
-
-    ${/* Game completed - show final summary */ ""}
-    ${gameCompleted.value
-      ? html`
-          <div class="puzzle-status">
-            <p>🎉 Congratulations! You completed today's puzzles!</p>
-            <p>
-              Results: ${"⭐".repeat(starsEarned.value[0])}${starsEarned.value[0] === 0 ? "☆" : ""} |
-              ${"⭐".repeat(starsEarned.value[1])}${starsEarned.value[1] === 0 ? "☆" : ""} |
-              ${"⭐".repeat(starsEarned.value[2])}${starsEarned.value[2] === 0 ? "☆" : ""}
-            </p>
-            <p>Total: ${"⭐".repeat(starsEarned.value.reduce((a, b) => a + b, 0))} / 9</p>
-            <p>Come back tomorrow for the next set of puzzles!</p>
-          </div>
-        `
-      : null}
-    ${/* Exact match achieved (3 stars) - show celebration and continue */ ""}
-    ${!gameCompleted.value && hasExactMatch
-      ? html`
-          <div class="puzzle-status">
-            <p>🎯 Great job! You reached an exact match!</p>
-            <p>${"⭐⭐⭐"}</p>
-            ${!isLastPuzzle
-              ? html`<button onClick=${() => submitResult(3)}>Continue to Next Puzzle</button>`
-              : html`<button onClick=${() => submitResult(3)}>Complete</button>`}
-          </div>
-        `
-      : null}
-    ${/* All numbers used - show result based on stars */ ""}
-    ${!gameCompleted.value && !hasExactMatch && allNumbersUsed
-      ? finalStars > 0
+    <div class="puzzle-status-container">
+      ${DEV_MODE
         ? html`
             <div class="puzzle-status">
-              <p>🎉 Puzzle complete!</p>
-              <p>${"⭐".repeat(finalStars)}</p>
-              ${!isLastPuzzle
-                ? html`<button onClick=${() => submitResult(finalStars)}>Continue to Next Puzzle</button>`
-                : html`<button onClick=${() => submitResult(finalStars)}>Complete</button>`}
+              <button class="submit-button active">Submit <${StarIcon} /></button>
             </div>
           `
         : html`
-            <div class="puzzle-status">
-              <p>😅 Oops, not close enough. Try again!</p>
-              <p>Your result: ${finalValue} (Target: ${target.value})</p>
-              <button onClick=${resetCurrentPuzzle}>Try Again</button>
-            </div>
-          `
-      : null}
-    ${/* Selected number can be submitted for stars (not all numbers used, not exact match) */ ""}
-    ${!gameCompleted.value && !hasExactMatch && !allNumbersUsed && canSubmitSelected
-      ? html`
-          <div class="puzzle-status">
-            <p>Submit ${selectedOperandValue} for ${"⭐".repeat(selectedOperandStars)}?</p>
-            <button onClick=${() => submitResult(selectedOperandStars)}>Submit</button>
-          </div>
-        `
-      : null}
+            ${/* Game completed - show final summary */ ""}
+            ${gameCompleted.value
+              ? html`
+                  <div class="puzzle-status">
+                    <p>🎉 Congratulations! You completed today's puzzles!</p>
+                    <p>
+                      Results: ${"⭐".repeat(starsEarned.value[0])}${starsEarned.value[0] === 0 ? "☆" : ""} |
+                      ${"⭐".repeat(starsEarned.value[1])}${starsEarned.value[1] === 0 ? "☆" : ""} |
+                      ${"⭐".repeat(starsEarned.value[2])}${starsEarned.value[2] === 0 ? "☆" : ""}
+                    </p>
+                    <p>Total: ${"⭐".repeat(starsEarned.value.reduce((a, b) => a + b, 0))} / 9</p>
+                    <p>Come back tomorrow for the next set of puzzles!</p>
+                  </div>
+                `
+              : null}
+            ${/* Exact match achieved (3 stars) - show celebration and continue */ ""}
+            ${!gameCompleted.value && hasExactMatch
+              ? html`
+                  <div class="puzzle-status">
+                    <p>🎯 Great job! You reached an exact match!</p>
+                    <p>${"⭐⭐⭐"}</p>
+                    ${!isLastPuzzle
+                      ? html`<button onClick=${() => submitResult(3)}>Continue to Next Puzzle</button>`
+                      : html`<button onClick=${() => submitResult(3)}>Complete</button>`}
+                  </div>
+                `
+              : null}
+            ${/* All numbers used - show result based on stars */ ""}
+            ${!gameCompleted.value && !hasExactMatch && allNumbersUsed
+              ? finalStars > 0
+                ? html`
+                    <div class="puzzle-status">
+                      <p>🎉 Puzzle complete!</p>
+                      <p>${"⭐".repeat(finalStars)}</p>
+                      ${!isLastPuzzle
+                        ? html`<button onClick=${() => submitResult(finalStars)}>Continue to Next Puzzle</button>`
+                        : html`<button onClick=${() => submitResult(finalStars)}>Complete</button>`}
+                    </div>
+                  `
+                : html`
+                    <div class="puzzle-status">
+                      <p>😅 Oops, not close enough. Try again!</p>
+                      <p>Your result: ${finalValue} (Target: ${target.value})</p>
+                      <button onClick=${resetCurrentPuzzle}>Try Again</button>
+                    </div>
+                  `
+              : null}
+            ${/* Selected number can be submitted for stars (not all numbers used, not exact match) */ ""}
+            ${!gameCompleted.value && !hasExactMatch && !allNumbersUsed && canSubmitSelected
+              ? html`
+                  <div class="puzzle-status">
+                    <p>Submit ${selectedOperandValue} for ${"⭐".repeat(selectedOperandStars)}?</p>
+                    <button onClick=${() => submitResult(selectedOperandStars)}>Submit</button>
+                  </div>
+                `
+              : null}
+          `}
+    </div>
   </div>`;
 }

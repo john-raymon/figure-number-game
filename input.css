@@ -1,8 +1,9 @@
 @import "tailwindcss";
+@plugin "daisyui";
 
 html,
 body {
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 
 #app,
@@ -34,6 +35,33 @@ body {
   --answer-padding-y: calc(2.5rem * var(--scale));
   --undo-margin-top: calc(3rem * var(--scale));
   --undo-icon-size: calc(1rem * var(--scale));
+}
+
+.submit-button {
+  @apply flex px-8 py-6 rounded-full font-bold;
+}
+
+.submit-button.active {
+  @apply bg-yellow-400;
+  color: black;
+}
+
+.submit-button.disabled {
+  @apply bg-gray-400 opacity-50 cursor-not-allowed;
+}
+
+.puzzle-status-container {
+  @apply flex justify-center w-full;
+  flex-grow: 1;
+}
+
+.puzzle-status {
+  display: flex;
+  width: auto;
+  text-align: center;
+  flex-direction: column;
+  margin-top: 2.5rem;
+  font-size: 1.5vh;
 }
 
 /* Custom classes for number containers */
@@ -117,10 +145,10 @@ body {
   font-size: var(--answer-text-size);
   padding-bottom: var(--answer-padding-y);
 }
-
-.target-answer {
-  @apply text-black font-extrabold;
+v .target-answer {
+  @apply font-extrabold;
   font-size: var(--target-text-size);
+  color: black;
 }
 
 /* Grid layout */
@@ -189,7 +217,7 @@ body {
 }
 
 /* Toast notification */
-.toast {
+.custom_toast {
   @apply fixed top-0 px-6 py-8 bg-black text-white rounded-lg shadow-lg text-center font-bold;
   font-size: var(--toast-font-size);
   animation: slideDown 300ms ease-out;
@@ -198,6 +226,8 @@ body {
   transform: translateX(-50%);
   margin-top: 6rem;
   opacity: 0.9;
+  max-width: 70rem;
+  min-width: 40rem;
 }
 
 @keyframes slideDown {
