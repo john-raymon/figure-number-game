@@ -581,12 +581,14 @@ export function App() {
         if (calculateStars(value, target.value) === 3) {
           hasExactMatch = true;
           exactMatchValue = value;
+          // Auto-award 3 stars when exact match is first achieved
+          if (starsEarned.value[currentPuzzleIndex.value] < 3) {
+            const newStarsEarned = [...starsEarned.value];
+            newStarsEarned[currentPuzzleIndex.value] = 3;
+            starsEarned.value = newStarsEarned;
+          }
           // Auto-show popup when exact match is first achieved (only if not already dismissed)
-          if (
-            !showExactMatchPopup.value &&
-            !exactMatchPopupDismissed.value &&
-            starsEarned.value[currentPuzzleIndex.value] < 3
-          ) {
+          if (!showExactMatchPopup.value && !exactMatchPopupDismissed.value) {
             showExactMatchPopup.value = true;
           }
           break;
