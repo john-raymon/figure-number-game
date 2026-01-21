@@ -1,6 +1,6 @@
 import { useSignal } from "@preact/signals";
 import { useEffect } from "preact/hooks";
-import { getPuzzleSet } from "./puzzles.js";
+import { getPuzzleSet, getTodaysPuzzleSetIndex } from "./puzzles.js";
 import { saveGameState, loadGameState } from "./storage.js";
 
 /** TODO:
@@ -409,8 +409,8 @@ function RepeatedStars({ hasExactMatch, finalStars, selectedOperandStars }) {
 }
 
 export function App() {
-  // Puzzle set index (will be date-based in the future)
-  const puzzleSetIndex = 0;
+  // Puzzle set index based on current date (Eastern Time)
+  const puzzleSetIndex = getTodaysPuzzleSetIndex();
   const puzzleSet = getPuzzleSet(puzzleSetIndex);
 
   // Load saved state from local storage (or null if none exists)

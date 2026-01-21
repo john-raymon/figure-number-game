@@ -592,3 +592,71 @@ export function getPuzzleSet(index) {
 export function getTotalSets() {
   return puzzleSets.length;
 }
+
+/**
+ * Base date for puzzle rotation: January 20, 2026 (Eastern Time)
+ * Day 0 = January 20, 2026
+ * Day 1 = January 21, 2026
+ * ... and so on
+ */
+const BASE_DATE = {
+  year: 2026,
+  month: 0, // January (0-indexed)
+  day: 20,
+};
+
+/**
+ * Get current date in Eastern Time as { year, month, day }
+ * @returns {{ year: number, month: number, day: number }}
+ */
+function getEasternTimeDate() {
+  const now = new Date();
+  const easternDateStr = now.toLocaleDateString("en-US", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+
+  // Parse MM/DD/YYYY format
+  const [month, day, year] = easternDateStr.split("/").map(Number);
+  return { year, month: month - 1, day }; // month is 0-indexed
+}
+
+/**
+ * Calculate the number of days between two dates
+ * @param {{ year: number, month: number, day: number }} date1
+ * @param {{ year: number, month: number, day: number }} date2
+ * @returns {number} Number of days (date2 - date1)
+ */
+function daysBetween(date1, date2) {
+  const d1 = new Date(date1.year, date1.month, date1.day);
+  const d2 = new Date(date2.year, date2.month, date2.day);
+  const diffTime = d2.getTime() - d1.getTime();
+  return Math.floor(diffTime / (1000 * 60 * 60 * 24));
+}
+
+/**
+ * Get today's puzzle set index based on Eastern Time
+ * @returns {number} The puzzle set index for today (0-91, loops after 92 days)
+ */
+export function getTodaysPuzzleSetIndex() {
+  const today = getEasternTimeDate();
+  const daysSinceBase = daysBetween(BASE_DATE, today);
+
+  // If before the base date, return 0
+  if (daysSinceBase < 0) {
+    return 0;
+  }
+
+  // Loop back to start after 92 days
+  return daysSinceBase % puzzleSets.length;
+}
+
+/**
+ * Get today's puzzle set based on Eastern Time
+ * @returns {Object} A set containing easy, intermediate, and difficult puzzles
+ */
+export function getTodaysPuzzleSet() {
+  return puzzleSets[getTodaysPuzzleSetIndex()];
+}
