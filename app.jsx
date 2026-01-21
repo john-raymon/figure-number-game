@@ -457,6 +457,7 @@ export function App() {
     newPuzzleStates[currentPuzzleIndex.value] = {
       allOperands: JSON.parse(JSON.stringify(allOperands.value)), // Deep clone
       operationHistory: JSON.parse(JSON.stringify(operationHistory.value)), // Deep clone
+      submittedActiveId: activeId.value, // Track which number was selected when submitted
     };
     puzzleStates.value = newPuzzleStates;
   };
@@ -471,17 +472,24 @@ export function App() {
       // Restore saved state
       allOperands.value = savedState.allOperands;
       operationHistory.value = savedState.operationHistory;
+      // If puzzle has stars earned, restore the submitted number as selected
+      if (starsEarned.value[index] > 0 && savedState.submittedActiveId !== undefined) {
+        activeId.value = savedState.submittedActiveId;
+      } else {
+        activeId.value = null;
+      }
+      activeOperation.value = null;
     } else {
       // Initialize fresh state for this puzzle
       allOperands.value = createOperandsFromNumbers(puzzle.numbers);
       operationHistory.value = [];
+      activeId.value = null;
+      activeOperation.value = null;
     }
 
-    // Clear UI state
-    activeId.value = null;
-    activeOperation.value = null;
-    showExactMatchPopup.value = false; // Hide popup when switching puzzles
-    exactMatchPopupDismissed.value = false; // Reset dismissed state for new puzzle
+    // Clear popup state when switching puzzles
+    showExactMatchPopup.value = false;
+    exactMatchPopupDismissed.value = false;
   };
 
   // Switch to a specific puzzle by index
