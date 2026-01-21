@@ -1,5 +1,5 @@
 /**
- * Puzzle Sets for Noomer
+ * Puzzle Sets for Figure
  *
  * 92 sets, each containing 3 puzzles:
  * - easy: 2-digit target (10-99)

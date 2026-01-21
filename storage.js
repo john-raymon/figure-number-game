@@ -1,5 +1,5 @@
 /**
- * Local Storage Persistence for Noomer Game
+ * Local Storage Persistence for Figure Game
  *
  * Handles saving and loading game state with:
  * - Versioning for future schema migrations
@@ -159,7 +159,7 @@ export function hasSavedGame(puzzleSetIndex) {
 }
 
 /**
- * Clear all Noomer game data from local storage
+ * Clear all Figure game data from local storage
  */
 export function clearAllGameData() {
   try {

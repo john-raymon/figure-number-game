@@ -1,4 +1,4 @@
-// Puzzle sets for Noomer game
+// Puzzle sets for Figure game
 // Each set contains 5 puzzles of increasing difficulty
 // puzzle1-2: 2-digit targets (10-99)
 // puzzle3-4: 3-digit targets (100-500)
@@ -662,20 +662,20 @@ export function getTotalSets() {
 
 // Date-based puzzle selection
 // Starting from January 20, 2026, each day gets the next puzzle set
-const BASE_DATE = new Date('2026-01-20T00:00:00-05:00'); // Eastern Time
+const BASE_DATE = new Date("2026-01-20T00:00:00-05:00"); // Eastern Time
 
 export function getTodaysPuzzleSetIndex() {
   // Get current time in Eastern Time
   const now = new Date();
-  const eastern = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
-  
+  const eastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
+
   // Calculate days since base date
   const msPerDay = 24 * 60 * 60 * 1000;
   const daysSinceBase = Math.floor((eastern - BASE_DATE) / msPerDay);
-  
+
   // Handle negative days (before launch) by returning 0
   if (daysSinceBase < 0) return 0;
-  
+
   // Cycle through puzzle sets
   return daysSinceBase % puzzleSets.length;
 }

@@ -363,7 +363,7 @@ for (let i = 0; i < 92; i++) {
 }
 
 // Generate output
-let output = `// Puzzle sets for Noomer game
+let output = `// Puzzle sets for Figure game
 // Each set contains 5 puzzles of increasing difficulty
 // puzzle1-2: 2-digit targets (10-99)
 // puzzle3-4: 3-digit targets (100-500)
