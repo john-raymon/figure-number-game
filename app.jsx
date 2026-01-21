@@ -225,10 +225,21 @@ export function NumberContainer({
           e.stopPropagation();
         }}
       >
-        <div className={`operation-button ${activeOperation.value === "divide" ? "active" : ""}`}>
+        <div
+          className={`operation-button ${activeOperation.value === "divide" ? "active" : ""}`}
+          onClick={(e) => {
+            // Clicking on the button area (not the symbol) deselects active operation
+            if (activeOperation.value !== null) {
+              activeOperation.value = null;
+            }
+          }}
+        >
           <div
             className={`operation-symbol ${isShaking ? `shaking shake-${blockedShakeId.value}` : ""}`}
-            onClick={(e) => (activeOperation.value = activeOperation.value == "divide" ? null : "divide")}
+            onClick={(e) => {
+              e.stopPropagation();
+              activeOperation.value = activeOperation.value == "divide" ? null : "divide";
+            }}
           >
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="operation-icon">
               <circle cx="12" cy="4" r="2.5" fill="currentColor" />
@@ -237,10 +248,20 @@ export function NumberContainer({
             </svg>
           </div>
         </div>
-        <div className={`operation-button ${activeOperation.value === "multiply" ? "active" : ""}`}>
+        <div
+          className={`operation-button ${activeOperation.value === "multiply" ? "active" : ""}`}
+          onClick={(e) => {
+            if (activeOperation.value !== null) {
+              activeOperation.value = null;
+            }
+          }}
+        >
           <div
             className={`operation-symbol ${isShaking ? `shaking shake-${blockedShakeId.value}` : ""}`}
-            onClick={(e) => (activeOperation.value = activeOperation.value == "multiply" ? null : "multiply")}
+            onClick={(e) => {
+              e.stopPropagation();
+              activeOperation.value = activeOperation.value == "multiply" ? null : "multiply";
+            }}
           >
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="operation-icon">
               <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
@@ -248,20 +269,40 @@ export function NumberContainer({
             </svg>
           </div>
         </div>
-        <div className={`operation-button ${activeOperation.value === "subtract" ? "active" : ""}`}>
+        <div
+          className={`operation-button ${activeOperation.value === "subtract" ? "active" : ""}`}
+          onClick={(e) => {
+            if (activeOperation.value !== null) {
+              activeOperation.value = null;
+            }
+          }}
+        >
           <div
             className={`operation-symbol ${isShaking ? `shaking shake-${blockedShakeId.value}` : ""}`}
-            onClick={(e) => (activeOperation.value = activeOperation.value == "subtract" ? null : "subtract")}
+            onClick={(e) => {
+              e.stopPropagation();
+              activeOperation.value = activeOperation.value == "subtract" ? null : "subtract";
+            }}
           >
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="operation-icon">
               <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
             </svg>
           </div>
         </div>
-        <div className={`operation-button ${activeOperation.value === "add" ? "active" : ""}`}>
+        <div
+          className={`operation-button ${activeOperation.value === "add" ? "active" : ""}`}
+          onClick={(e) => {
+            if (activeOperation.value !== null) {
+              activeOperation.value = null;
+            }
+          }}
+        >
           <div
             className={`operation-symbol ${isShaking ? `shaking shake-${blockedShakeId.value}` : ""}`}
-            onClick={(e) => (activeOperation.value = activeOperation.value == "add" ? null : "add")}
+            onClick={(e) => {
+              e.stopPropagation();
+              activeOperation.value = activeOperation.value == "add" ? null : "add";
+            }}
           >
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="operation-icon">
               <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
@@ -671,8 +712,30 @@ export function App() {
   // TODO: add solutions to popup model when exact match
   // TODO: add popup modal for submitted results that are not exact matches
 
+  // Deselect active operation when clicking on background/empty space
+  const handleBackgroundClick = (e) => {
+    // Only deselect operation button if one is active; do nothing if no operation is selected
+    if (activeOperation.value === null) return;
+
+    // Check if click target is an interactive element (number container, operation button, etc.)
+    const clickedElement = e.target;
+    const isInteractive =
+      clickedElement.closest("[data-interactive]") ||
+      clickedElement.closest(".number-container") ||
+      clickedElement.closest(".operation-grid") ||
+      clickedElement.closest(".submit-button") ||
+      clickedElement.closest(".puzzle-tab-container") ||
+      clickedElement.closest(".popup-overlay") ||
+      clickedElement.closest(".undo-button");
+
+    if (!isInteractive) {
+      // Only deselect the operation button, keep the number container open
+      activeOperation.value = null;
+    }
+  };
+
   return (
-    <div className="mx-auto w-full flex flex-col justify-center h-screen">
+    <div className="mx-auto w-full flex flex-col justify-center h-screen" onClick={handleBackgroundClick}>
       {/* <div className="custom_toast">Can't subtract this. Only positive results are allowed. 6-24=-18)</div> */}
       {blockedMessage.value ? <div className="custom_toast">{blockedMessage.value}</div> : null}
 
