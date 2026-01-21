@@ -592,7 +592,7 @@ export function App() {
 
   // Load next puzzle
   const loadNextPuzzle = () => {
-    if (currentPuzzleIndex.value < 2) {
+    if (currentPuzzleIndex.value < 4) {
       // Save current puzzle state before moving to next
       saveCurrentPuzzleState();
 
@@ -874,7 +874,7 @@ export function App() {
         <div class="popup-overlay">
           <div className="popup-inner-container">
             <p>
-              You completed today's puzzles and earned {starsEarned.value.reduce((a, b) => a + b, 0)} stars out of 9!
+              You completed today's puzzles and earned {starsEarned.value.reduce((a, b) => a + b, 0)} stars out of 15!
             </p>
             <p>Come back tomorrow for the next set of puzzles!</p>
             <button class="submit-button next-puzzle" onClick={() => (showCompletedPopup.value = false)}>
