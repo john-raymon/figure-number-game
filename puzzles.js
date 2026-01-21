@@ -1,662 +1,685 @@
-/**
- * Puzzle Sets for Noomer
- *
- * 92 sets, each containing 3 puzzles:
- * - easy: 2-digit target (10-99)
- * - intermediate: 3-digit target (100-500)
- * - difficult: 3-digit target (200-999)
- *
- * Each puzzle has:
- * - target: the number to reach
- * - numbers: array of 6 numbers (each ≤3 digits) that can reach the target
- *
- * All puzzles are verified solvable using +, -, ×, ÷ operations.
- */
+// Puzzle sets for Noomer game
+// Each set contains 5 puzzles of increasing difficulty
+// puzzle1-2: 2-digit targets (10-99)
+// puzzle3-4: 3-digit targets (100-500)
+// puzzle5: 3-digit target (200-999)
 
 export const puzzleSets = [
-  // Set 1
   {
-    easy: { target: 24, numbers: [2, 3, 4, 6, 8, 12] },
-    intermediate: { target: 220, numbers: [10, 100, 2, 7, 9, 6] },
-    difficult: { target: 756, numbers: [7, 9, 12, 25, 50, 100] },
+    puzzle1: { target: 24, numbers: [2, 3, 4, 6, 8, 12] },
+    puzzle2: { target: 10, numbers: [3, 1, 5, 4, 6, 2] },
+    puzzle3: { target: 220, numbers: [10, 100, 2, 7, 9, 6] },
+    puzzle4: { target: 100, numbers: [5, 4, 2, 50, 3, 1] },
+    puzzle5: { target: 756, numbers: [7, 9, 12, 25, 50, 100] },
   },
-  // Set 2
   {
-    easy: { target: 36, numbers: [2, 3, 6, 9, 12, 18] },
-    intermediate: { target: 150, numbers: [5, 10, 25, 50, 75, 100] },
-    difficult: { target: 432, numbers: [4, 6, 8, 12, 18, 72] },
+    puzzle1: { target: 36, numbers: [2, 3, 6, 9, 12, 18] },
+    puzzle2: { target: 11, numbers: [3, 6, 7, 5, 2, 4] },
+    puzzle3: { target: 150, numbers: [5, 10, 25, 50, 75, 100] },
+    puzzle4: { target: 104, numbers: [3, 4, 2, 1, 5, 52] },
+    puzzle5: { target: 432, numbers: [4, 6, 8, 12, 18, 72] },
   },
-  // Set 3
   {
-    easy: { target: 48, numbers: [2, 4, 6, 8, 12, 24] },
-    intermediate: { target: 175, numbers: [5, 7, 25, 35, 50, 100] },
-    difficult: { target: 648, numbers: [6, 8, 9, 12, 27, 81] },
+    puzzle1: { target: 48, numbers: [2, 4, 6, 8, 12, 24] },
+    puzzle2: { target: 12, numbers: [8, 6, 3, 4, 5, 7] },
+    puzzle3: { target: 175, numbers: [5, 7, 25, 35, 50, 100] },
+    puzzle4: { target: 108, numbers: [1, 54, 4, 2, 5, 3] },
+    puzzle5: { target: 648, numbers: [6, 8, 9, 12, 27, 81] },
   },
-  // Set 4
   {
-    easy: { target: 32, numbers: [2, 4, 8, 16, 1, 5] },
-    intermediate: { target: 256, numbers: [2, 4, 8, 16, 32, 64] },
-    difficult: { target: 512, numbers: [2, 4, 8, 64, 128, 256] },
+    puzzle1: { target: 32, numbers: [2, 4, 8, 16, 1, 5] },
+    puzzle2: { target: 13, numbers: [8, 6, 4, 5, 7, 9] },
+    puzzle3: { target: 256, numbers: [2, 4, 8, 16, 32, 64] },
+    puzzle4: { target: 112, numbers: [4, 1, 2, 5, 3, 56] },
+    puzzle5: { target: 512, numbers: [2, 4, 8, 64, 128, 256] },
   },
-  // Set 5
   {
-    easy: { target: 45, numbers: [3, 5, 9, 15, 1, 6] },
-    intermediate: { target: 180, numbers: [4, 5, 9, 20, 36, 45] },
-    difficult: { target: 720, numbers: [6, 8, 10, 12, 15, 120] },
+    puzzle1: { target: 45, numbers: [3, 5, 9, 15, 1, 6] },
+    puzzle2: { target: 14, numbers: [6, 7, 8, 10, 9, 5] },
+    puzzle3: { target: 180, numbers: [4, 5, 9, 20, 36, 45] },
+    puzzle4: { target: 116, numbers: [4, 3, 5, 1, 2, 58] },
+    puzzle5: { target: 720, numbers: [6, 8, 10, 12, 15, 120] },
   },
-  // Set 6
   {
-    easy: { target: 28, numbers: [2, 4, 7, 14, 1, 3] },
-    intermediate: { target: 196, numbers: [2, 7, 14, 28, 49, 98] },
-    difficult: { target: 588, numbers: [3, 4, 7, 12, 21, 84] },
+    puzzle1: { target: 28, numbers: [2, 4, 7, 14, 1, 3] },
+    puzzle2: { target: 15, numbers: [9, 10, 11, 8, 6, 7] },
+    puzzle3: { target: 196, numbers: [2, 7, 14, 28, 49, 98] },
+    puzzle4: { target: 120, numbers: [2, 4, 3, 5, 60, 1] },
+    puzzle5: { target: 588, numbers: [3, 4, 7, 12, 21, 84] },
   },
-  // Set 7
   {
-    easy: { target: 50, numbers: [2, 5, 10, 25, 1, 4] },
-    intermediate: { target: 250, numbers: [2, 5, 10, 25, 50, 100] },
-    difficult: { target: 625, numbers: [5, 25, 50, 75, 100, 125] },
+    puzzle1: { target: 50, numbers: [2, 5, 10, 25, 1, 4] },
+    puzzle2: { target: 16, numbers: [12, 8, 7, 9, 10, 4] },
+    puzzle3: { target: 250, numbers: [2, 5, 10, 25, 50, 100] },
+    puzzle4: { target: 124, numbers: [62, 3, 4, 5, 1, 2] },
+    puzzle5: { target: 625, numbers: [5, 25, 50, 75, 100, 125] },
   },
-  // Set 8
   {
-    easy: { target: 42, numbers: [2, 3, 6, 7, 14, 21] },
-    intermediate: { target: 168, numbers: [2, 4, 6, 7, 24, 42] },
-    difficult: { target: 504, numbers: [3, 6, 7, 8, 12, 84] },
+    puzzle1: { target: 42, numbers: [2, 3, 6, 7, 14, 21] },
+    puzzle2: { target: 17, numbers: [9, 7, 10, 8, 11, 12] },
+    puzzle3: { target: 168, numbers: [2, 4, 6, 7, 24, 42] },
+    puzzle4: { target: 128, numbers: [3, 1, 2, 5, 4, 64] },
+    puzzle5: { target: 504, numbers: [3, 6, 7, 8, 12, 84] },
   },
-  // Set 9
   {
-    easy: { target: 54, numbers: [2, 3, 6, 9, 18, 27] },
-    intermediate: { target: 162, numbers: [2, 3, 6, 9, 27, 81] },
-    difficult: { target: 486, numbers: [2, 3, 6, 9, 27, 81] },
+    puzzle1: { target: 54, numbers: [2, 3, 6, 9, 18, 27] },
+    puzzle2: { target: 18, numbers: [8, 10, 12, 13, 9, 11] },
+    puzzle3: { target: 162, numbers: [2, 3, 6, 9, 27, 81] },
+    puzzle4: { target: 132, numbers: [2, 4, 1, 66, 3, 5] },
+    puzzle5: { target: 486, numbers: [2, 3, 6, 9, 27, 81] },
   },
-  // Set 10
   {
-    easy: { target: 60, numbers: [2, 3, 4, 5, 10, 12] },
-    intermediate: { target: 240, numbers: [2, 4, 6, 8, 10, 60] },
-    difficult: { target: 720, numbers: [3, 4, 5, 6, 8, 120] },
+    puzzle1: { target: 60, numbers: [2, 3, 4, 5, 10, 12] },
+    puzzle2: { target: 19, numbers: [10, 13, 12, 9, 11, 14] },
+    puzzle3: { target: 240, numbers: [2, 4, 6, 8, 10, 60] },
+    puzzle4: { target: 136, numbers: [3, 1, 5, 68, 2, 4] },
+    puzzle5: { target: 720, numbers: [3, 4, 5, 6, 8, 120] },
   },
-  // Set 11
   {
-    easy: { target: 35, numbers: [1, 5, 7, 10, 14, 25] },
-    intermediate: { target: 245, numbers: [5, 7, 35, 49, 70, 100] },
-    difficult: { target: 735, numbers: [3, 5, 7, 15, 21, 105] },
+    puzzle1: { target: 35, numbers: [1, 5, 7, 10, 14, 25] },
+    puzzle2: { target: 20, numbers: [13, 6, 14, 15, 11, 12] },
+    puzzle3: { target: 245, numbers: [5, 7, 35, 49, 70, 100] },
+    puzzle4: { target: 140, numbers: [2, 70, 1, 4, 3, 5] },
+    puzzle5: { target: 735, numbers: [3, 5, 7, 15, 21, 105] },
   },
-  // Set 12
   {
-    easy: { target: 40, numbers: [2, 4, 5, 8, 10, 20] },
-    intermediate: { target: 200, numbers: [4, 5, 8, 10, 25, 50] },
-    difficult: { target: 800, numbers: [4, 5, 8, 10, 20, 200] },
+    puzzle1: { target: 40, numbers: [2, 4, 5, 8, 10, 20] },
+    puzzle2: { target: 21, numbers: [14, 16, 8, 12, 13, 15] },
+    puzzle3: { target: 200, numbers: [4, 5, 8, 10, 25, 50] },
+    puzzle4: { target: 144, numbers: [72, 5, 4, 3, 2, 1] },
+    puzzle5: { target: 800, numbers: [4, 5, 8, 10, 20, 200] },
   },
-  // Set 13
   {
-    easy: { target: 56, numbers: [2, 4, 7, 8, 14, 28] },
-    intermediate: { target: 224, numbers: [2, 4, 7, 8, 14, 56] },
-    difficult: { target: 672, numbers: [3, 4, 6, 7, 8, 112] },
+    puzzle1: { target: 56, numbers: [2, 4, 7, 8, 14, 28] },
+    puzzle2: { target: 22, numbers: [14, 13, 8, 1, 16, 15] },
+    puzzle3: { target: 224, numbers: [2, 4, 7, 8, 14, 56] },
+    puzzle4: { target: 148, numbers: [3, 2, 4, 1, 5, 74] },
+    puzzle5: { target: 672, numbers: [3, 4, 6, 7, 8, 112] },
   },
-  // Set 14
   {
-    easy: { target: 63, numbers: [1, 3, 7, 9, 21, 27] },
-    intermediate: { target: 189, numbers: [3, 7, 9, 21, 27, 63] },
-    difficult: { target: 567, numbers: [3, 7, 9, 21, 27, 81] },
+    puzzle1: { target: 63, numbers: [1, 3, 7, 9, 21, 27] },
+    puzzle2: { target: 23, numbers: [15, 16, 2, 14, 1, 8] },
+    puzzle3: { target: 189, numbers: [3, 7, 9, 21, 27, 63] },
+    puzzle4: { target: 152, numbers: [3, 4, 1, 76, 5, 2] },
+    puzzle5: { target: 567, numbers: [3, 7, 9, 21, 27, 81] },
   },
-  // Set 15
   {
-    easy: { target: 72, numbers: [2, 3, 4, 6, 8, 9] },
-    intermediate: { target: 216, numbers: [3, 4, 6, 8, 9, 72] },
-    difficult: { target: 648, numbers: [2, 3, 4, 6, 9, 108] },
+    puzzle1: { target: 72, numbers: [2, 3, 4, 6, 8, 9] },
+    puzzle2: { target: 24, numbers: [15, 1, 16, 13, 2, 12] },
+    puzzle3: { target: 216, numbers: [3, 4, 6, 8, 9, 72] },
+    puzzle4: { target: 156, numbers: [78, 4, 2, 3, 1, 5] },
+    puzzle5: { target: 648, numbers: [2, 3, 4, 6, 9, 108] },
   },
-  // Set 16
   {
-    easy: { target: 18, numbers: [1, 2, 3, 6, 9, 12] },
-    intermediate: { target: 144, numbers: [2, 3, 4, 6, 8, 12] },
-    difficult: { target: 432, numbers: [2, 3, 4, 6, 12, 72] },
+    puzzle1: { target: 18, numbers: [1, 2, 3, 6, 9, 12] },
+    puzzle2: { target: 25, numbers: [10, 1, 2, 15, 16, 3] },
+    puzzle3: { target: 144, numbers: [2, 3, 4, 6, 8, 12] },
+    puzzle4: { target: 160, numbers: [1, 4, 5, 80, 2, 3] },
+    puzzle5: { target: 432, numbers: [2, 3, 4, 6, 12, 72] },
   },
-  // Set 17
   {
-    easy: { target: 27, numbers: [1, 3, 9, 12, 15, 18] },
-    intermediate: { target: 135, numbers: [3, 5, 9, 15, 27, 45] },
-    difficult: { target: 405, numbers: [3, 5, 9, 15, 27, 81] },
+    puzzle1: { target: 27, numbers: [1, 3, 9, 12, 15, 18] },
+    puzzle2: { target: 26, numbers: [9, 4, 17, 3, 2, 1] },
+    puzzle3: { target: 135, numbers: [3, 5, 9, 15, 27, 45] },
+    puzzle4: { target: 164, numbers: [2, 1, 5, 4, 3, 82] },
+    puzzle5: { target: 405, numbers: [3, 5, 9, 15, 27, 81] },
   },
-  // Set 18
   {
-    easy: { target: 21, numbers: [1, 3, 7, 10, 14, 17] },
-    intermediate: { target: 147, numbers: [3, 7, 21, 42, 49, 100] },
-    difficult: { target: 441, numbers: [3, 7, 9, 21, 49, 63] },
+    puzzle1: { target: 21, numbers: [1, 3, 7, 10, 14, 17] },
+    puzzle2: { target: 27, numbers: [4, 3, 2, 5, 10, 17] },
+    puzzle3: { target: 147, numbers: [3, 7, 21, 42, 49, 100] },
+    puzzle4: { target: 168, numbers: [84, 2, 4, 1, 3, 5] },
+    puzzle5: { target: 441, numbers: [3, 7, 9, 21, 49, 63] },
   },
-  // Set 19
   {
-    easy: { target: 16, numbers: [1, 2, 4, 8, 10, 12] },
-    intermediate: { target: 128, numbers: [2, 4, 8, 16, 32, 64] },
-    difficult: { target: 384, numbers: [2, 3, 4, 8, 16, 64] },
+    puzzle1: { target: 16, numbers: [1, 2, 4, 8, 10, 12] },
+    puzzle2: { target: 28, numbers: [15, 5, 14, 4, 6, 3] },
+    puzzle3: { target: 128, numbers: [2, 4, 8, 16, 32, 64] },
+    puzzle4: { target: 172, numbers: [2, 3, 86, 1, 5, 4] },
+    puzzle5: { target: 384, numbers: [2, 3, 4, 8, 16, 64] },
   },
-  // Set 20
   {
-    easy: { target: 30, numbers: [2, 3, 5, 6, 10, 15] },
-    intermediate: { target: 210, numbers: [2, 3, 5, 6, 7, 70] },
-    difficult: { target: 630, numbers: [2, 3, 5, 6, 7, 90] },
+    puzzle1: { target: 30, numbers: [2, 3, 5, 6, 10, 15] },
+    puzzle2: { target: 29, numbers: [6, 20, 4, 7, 5, 9] },
+    puzzle3: { target: 210, numbers: [2, 3, 5, 6, 7, 70] },
+    puzzle4: { target: 176, numbers: [1, 2, 5, 88, 4, 3] },
+    puzzle5: { target: 630, numbers: [2, 3, 5, 6, 7, 90] },
   },
-  // Set 21
   {
-    easy: { target: 44, numbers: [2, 4, 11, 22, 8, 1] },
-    intermediate: { target: 176, numbers: [2, 4, 8, 11, 22, 44] },
-    difficult: { target: 528, numbers: [3, 4, 8, 11, 12, 132] },
+    puzzle1: { target: 44, numbers: [2, 4, 11, 22, 8, 1] },
+    puzzle2: { target: 30, numbers: [5, 7, 6, 18, 12, 8] },
+    puzzle3: { target: 176, numbers: [2, 4, 8, 11, 22, 44] },
+    puzzle4: { target: 180, numbers: [3, 4, 5, 90, 2, 1] },
+    puzzle5: { target: 528, numbers: [3, 4, 8, 11, 12, 132] },
   },
-  // Set 22
   {
-    easy: { target: 55, numbers: [1, 5, 11, 22, 33, 44] },
-    intermediate: { target: 165, numbers: [3, 5, 11, 15, 33, 55] },
-    difficult: { target: 495, numbers: [3, 5, 9, 11, 15, 99] },
+    puzzle1: { target: 55, numbers: [1, 5, 11, 22, 33, 44] },
+    puzzle2: { target: 31, numbers: [7, 8, 15, 9, 6, 16] },
+    puzzle3: { target: 165, numbers: [3, 5, 11, 15, 33, 55] },
+    puzzle4: { target: 184, numbers: [3, 92, 2, 5, 1, 4] },
+    puzzle5: { target: 495, numbers: [3, 5, 9, 11, 15, 99] },
   },
-  // Set 23
   {
-    easy: { target: 66, numbers: [2, 3, 6, 11, 22, 33] },
-    intermediate: { target: 198, numbers: [2, 3, 6, 9, 11, 66] },
-    difficult: { target: 594, numbers: [2, 3, 6, 9, 11, 99] },
+    puzzle1: { target: 66, numbers: [2, 3, 6, 11, 22, 33] },
+    puzzle2: { target: 32, numbers: [22, 7, 9, 10, 11, 8] },
+    puzzle3: { target: 198, numbers: [2, 3, 6, 9, 11, 66] },
+    puzzle4: { target: 188, numbers: [1, 4, 3, 94, 2, 5] },
+    puzzle5: { target: 594, numbers: [2, 3, 6, 9, 11, 99] },
   },
-  // Set 24
   {
-    easy: { target: 77, numbers: [1, 7, 11, 14, 22, 55] },
-    intermediate: { target: 231, numbers: [3, 7, 11, 21, 33, 77] },
-    difficult: { target: 693, numbers: [3, 7, 9, 11, 21, 99] },
+    puzzle1: { target: 77, numbers: [1, 7, 11, 14, 22, 55] },
+    puzzle2: { target: 33, numbers: [9, 8, 11, 10, 15, 18] },
+    puzzle3: { target: 231, numbers: [3, 7, 11, 21, 33, 77] },
+    puzzle4: { target: 192, numbers: [4, 96, 2, 1, 5, 3] },
+    puzzle5: { target: 693, numbers: [3, 7, 9, 11, 21, 99] },
   },
-  // Set 25
   {
-    easy: { target: 88, numbers: [2, 4, 8, 11, 22, 44] },
-    intermediate: { target: 264, numbers: [3, 4, 8, 11, 24, 88] },
-    difficult: { target: 792, numbers: [3, 4, 8, 9, 11, 198] },
+    puzzle1: { target: 88, numbers: [2, 4, 8, 11, 22, 44] },
+    puzzle2: { target: 34, numbers: [9, 10, 14, 12, 20, 11] },
+    puzzle3: { target: 264, numbers: [3, 4, 8, 11, 24, 88] },
+    puzzle4: { target: 196, numbers: [98, 2, 1, 4, 5, 3] },
+    puzzle5: { target: 792, numbers: [3, 4, 8, 9, 11, 198] },
   },
-  // Set 26
   {
-    easy: { target: 99, numbers: [1, 3, 9, 11, 33, 66] },
-    intermediate: { target: 297, numbers: [3, 9, 11, 27, 33, 99] },
-    difficult: { target: 891, numbers: [3, 9, 11, 27, 33, 99] },
+    puzzle1: { target: 99, numbers: [1, 3, 9, 11, 33, 66] },
+    puzzle2: { target: 35, numbers: [13, 14, 12, 11, 10, 22] },
+    puzzle3: { target: 297, numbers: [3, 9, 11, 27, 33, 99] },
+    puzzle4: { target: 200, numbers: [3, 5, 1, 2, 4, 100] },
+    puzzle5: { target: 891, numbers: [3, 9, 11, 27, 33, 99] },
   },
-  // Set 27
   {
-    easy: { target: 15, numbers: [1, 3, 5, 7, 10, 12] },
-    intermediate: { target: 105, numbers: [3, 5, 7, 15, 21, 35] },
-    difficult: { target: 315, numbers: [3, 5, 7, 9, 15, 63] },
+    puzzle1: { target: 15, numbers: [1, 3, 5, 7, 10, 12] },
+    puzzle2: { target: 36, numbers: [14, 13, 12, 15, 11, 22] },
+    puzzle3: { target: 105, numbers: [3, 5, 7, 15, 21, 35] },
+    puzzle4: { target: 204, numbers: [68, 1, 5, 2, 4, 3] },
+    puzzle5: { target: 315, numbers: [3, 5, 7, 9, 15, 63] },
   },
-  // Set 28
   {
-    easy: { target: 20, numbers: [1, 2, 4, 5, 10, 15] },
-    intermediate: { target: 120, numbers: [2, 3, 4, 5, 6, 24] },
-    difficult: { target: 360, numbers: [2, 3, 4, 5, 6, 72] },
+    puzzle1: { target: 20, numbers: [1, 2, 4, 5, 10, 15] },
+    puzzle2: { target: 37, numbers: [12, 15, 14, 13, 20, 17] },
+    puzzle3: { target: 120, numbers: [2, 3, 4, 5, 6, 24] },
+    puzzle4: { target: 208, numbers: [52, 2, 5, 4, 1, 3] },
+    puzzle5: { target: 360, numbers: [2, 3, 4, 5, 6, 72] },
   },
-  // Set 29
   {
-    easy: { target: 25, numbers: [1, 5, 10, 15, 20, 3] },
-    intermediate: { target: 125, numbers: [5, 10, 15, 20, 25, 50] },
-    difficult: { target: 375, numbers: [3, 5, 15, 25, 50, 75] },
+    puzzle1: { target: 25, numbers: [1, 5, 10, 15, 20, 3] },
+    puzzle2: { target: 38, numbers: [16, 14, 1, 15, 13, 25] },
+    puzzle3: { target: 125, numbers: [5, 10, 15, 20, 25, 50] },
+    puzzle4: { target: 212, numbers: [53, 4, 3, 2, 1, 5] },
+    puzzle5: { target: 375, numbers: [3, 5, 15, 25, 50, 75] },
   },
-  // Set 30
   {
-    easy: { target: 64, numbers: [2, 4, 8, 16, 32, 1] },
-    intermediate: { target: 192, numbers: [2, 3, 4, 8, 16, 64] },
-    difficult: { target: 576, numbers: [2, 3, 4, 8, 9, 192] },
+    puzzle1: { target: 64, numbers: [2, 4, 8, 16, 32, 1] },
+    puzzle2: { target: 39, numbers: [1, 14, 23, 15, 2, 16] },
+    puzzle3: { target: 192, numbers: [2, 3, 4, 8, 16, 64] },
+    puzzle4: { target: 216, numbers: [2, 1, 3, 5, 72, 4] },
+    puzzle5: { target: 576, numbers: [2, 3, 4, 8, 9, 192] },
   },
-  // Set 31
   {
-    easy: { target: 81, numbers: [1, 3, 9, 27, 54, 72] },
-    intermediate: { target: 243, numbers: [3, 9, 27, 54, 81, 100] },
-    difficult: { target: 729, numbers: [3, 9, 27, 81, 100, 200] },
+    puzzle1: { target: 81, numbers: [1, 3, 9, 27, 54, 72] },
+    puzzle2: { target: 40, numbers: [16, 3, 1, 24, 15, 2] },
+    puzzle3: { target: 243, numbers: [3, 9, 27, 54, 81, 100] },
+    puzzle4: { target: 220, numbers: [55, 1, 4, 2, 5, 3] },
+    puzzle5: { target: 729, numbers: [3, 9, 27, 81, 100, 200] },
   },
-  // Set 32
   {
-    easy: { target: 49, numbers: [1, 7, 14, 21, 28, 42] },
-    intermediate: { target: 147, numbers: [3, 7, 14, 21, 42, 49] },
-    difficult: { target: 343, numbers: [7, 14, 21, 49, 98, 100] },
+    puzzle1: { target: 49, numbers: [1, 7, 14, 21, 28, 42] },
+    puzzle2: { target: 41, numbers: [1, 15, 2, 26, 16, 3] },
+    puzzle3: { target: 147, numbers: [3, 7, 14, 21, 42, 49] },
+    puzzle4: { target: 224, numbers: [5, 1, 3, 4, 56, 2] },
+    puzzle5: { target: 343, numbers: [7, 14, 21, 49, 98, 100] },
   },
-  // Set 33
   {
-    easy: { target: 12, numbers: [1, 2, 3, 4, 6, 8] },
-    intermediate: { target: 108, numbers: [2, 3, 4, 6, 9, 36] },
-    difficult: { target: 324, numbers: [2, 3, 4, 6, 9, 108] },
+    puzzle1: { target: 12, numbers: [1, 2, 3, 4, 6, 8] },
+    puzzle2: { target: 42, numbers: [1, 17, 4, 2, 25, 3] },
+    puzzle3: { target: 108, numbers: [2, 3, 4, 6, 9, 36] },
+    puzzle4: { target: 228, numbers: [1, 4, 76, 2, 3, 5] },
+    puzzle5: { target: 324, numbers: [2, 3, 4, 6, 9, 108] },
   },
-  // Set 34
   {
-    easy: { target: 14, numbers: [1, 2, 7, 8, 10, 12] },
-    intermediate: { target: 112, numbers: [2, 4, 7, 8, 14, 28] },
-    difficult: { target: 336, numbers: [2, 3, 4, 7, 8, 112] },
+    puzzle1: { target: 14, numbers: [1, 2, 7, 8, 10, 12] },
+    puzzle2: { target: 43, numbers: [5, 4, 24, 2, 3, 19] },
+    puzzle3: { target: 112, numbers: [2, 4, 7, 8, 14, 28] },
+    puzzle4: { target: 232, numbers: [3, 4, 5, 58, 2, 1] },
+    puzzle5: { target: 336, numbers: [2, 3, 4, 7, 8, 112] },
   },
-  // Set 35
   {
-    easy: { target: 22, numbers: [1, 2, 11, 15, 18, 20] },
-    intermediate: { target: 154, numbers: [2, 7, 11, 14, 22, 77] },
-    difficult: { target: 462, numbers: [2, 3, 6, 7, 11, 154] },
+    puzzle1: { target: 22, numbers: [1, 2, 11, 15, 18, 20] },
+    puzzle2: { target: 44, numbers: [3, 5, 4, 28, 16, 6] },
+    puzzle3: { target: 154, numbers: [2, 7, 11, 14, 22, 77] },
+    puzzle4: { target: 236, numbers: [2, 59, 4, 1, 3, 5] },
+    puzzle5: { target: 462, numbers: [2, 3, 6, 7, 11, 154] },
   },
-  // Set 36
   {
-    easy: { target: 26, numbers: [1, 2, 13, 15, 20, 24] },
-    intermediate: { target: 182, numbers: [2, 7, 13, 14, 26, 91] },
-    difficult: { target: 546, numbers: [2, 3, 6, 7, 13, 182] },
+    puzzle1: { target: 26, numbers: [1, 2, 13, 15, 20, 24] },
+    puzzle2: { target: 45, numbers: [5, 7, 6, 25, 4, 20] },
+    puzzle3: { target: 182, numbers: [2, 7, 13, 14, 26, 91] },
+    puzzle4: { target: 240, numbers: [2, 3, 1, 4, 5, 80] },
+    puzzle5: { target: 546, numbers: [2, 3, 6, 7, 13, 182] },
   },
-  // Set 37
   {
-    easy: { target: 33, numbers: [1, 3, 11, 22, 27, 30] },
-    intermediate: { target: 132, numbers: [2, 3, 4, 11, 12, 44] },
-    difficult: { target: 396, numbers: [2, 3, 4, 9, 11, 132] },
+    puzzle1: { target: 33, numbers: [1, 3, 11, 22, 27, 30] },
+    puzzle2: { target: 46, numbers: [19, 7, 5, 8, 6, 27] },
+    puzzle3: { target: 132, numbers: [2, 3, 4, 11, 12, 44] },
+    puzzle4: { target: 244, numbers: [1, 3, 4, 61, 5, 2] },
+    puzzle5: { target: 396, numbers: [2, 3, 4, 9, 11, 132] },
   },
-  // Set 38
   {
-    easy: { target: 38, numbers: [1, 2, 19, 20, 36, 34] },
-    intermediate: { target: 190, numbers: [2, 5, 10, 19, 38, 95] },
-    difficult: { target: 570, numbers: [2, 3, 5, 6, 19, 190] },
+    puzzle1: { target: 38, numbers: [1, 2, 19, 20, 36, 34] },
+    puzzle2: { target: 47, numbers: [7, 8, 6, 9, 17, 30] },
+    puzzle3: { target: 190, numbers: [2, 5, 10, 19, 38, 95] },
+    puzzle4: { target: 248, numbers: [5, 4, 3, 62, 1, 2] },
+    puzzle5: { target: 570, numbers: [2, 3, 5, 6, 19, 190] },
   },
-  // Set 39
   {
-    easy: { target: 39, numbers: [1, 3, 13, 26, 36, 37] },
-    intermediate: { target: 156, numbers: [2, 3, 4, 12, 13, 52] },
-    difficult: { target: 468, numbers: [2, 3, 4, 9, 13, 156] },
+    puzzle1: { target: 39, numbers: [1, 3, 13, 26, 36, 37] },
+    puzzle2: { target: 48, numbers: [7, 10, 8, 19, 29, 9] },
+    puzzle3: { target: 156, numbers: [2, 3, 4, 12, 13, 52] },
+    puzzle4: { target: 252, numbers: [4, 3, 84, 1, 5, 2] },
+    puzzle5: { target: 468, numbers: [2, 3, 4, 9, 13, 156] },
   },
-  // Set 40
   {
-    easy: { target: 46, numbers: [1, 2, 23, 24, 44, 42] },
-    intermediate: { target: 184, numbers: [2, 4, 8, 23, 46, 92] },
-    difficult: { target: 552, numbers: [2, 3, 4, 6, 23, 184] },
+    puzzle1: { target: 46, numbers: [1, 2, 23, 24, 44, 42] },
+    puzzle2: { target: 49, numbers: [25, 10, 11, 9, 8, 24] },
+    puzzle3: { target: 184, numbers: [2, 4, 8, 23, 46, 92] },
+    puzzle4: { target: 256, numbers: [5, 64, 1, 3, 2, 4] },
+    puzzle5: { target: 552, numbers: [2, 3, 4, 6, 23, 184] },
   },
-  // Set 41
   {
-    easy: { target: 51, numbers: [1, 3, 17, 34, 48, 50] },
-    intermediate: { target: 153, numbers: [3, 9, 17, 51, 85, 100] },
-    difficult: { target: 459, numbers: [3, 9, 17, 27, 51, 153] },
+    puzzle1: { target: 51, numbers: [1, 3, 17, 34, 48, 50] },
+    puzzle2: { target: 50, numbers: [11, 18, 9, 32, 12, 10] },
+    puzzle3: { target: 153, numbers: [3, 9, 17, 51, 85, 100] },
+    puzzle4: { target: 260, numbers: [5, 3, 65, 4, 2, 1] },
+    puzzle5: { target: 459, numbers: [3, 9, 17, 27, 51, 153] },
   },
-  // Set 42
   {
-    easy: { target: 52, numbers: [1, 2, 4, 13, 26, 48] },
-    intermediate: { target: 156, numbers: [3, 4, 6, 13, 26, 39] },
-    difficult: { target: 468, numbers: [2, 3, 4, 9, 12, 156] },
+    puzzle1: { target: 52, numbers: [1, 2, 4, 13, 26, 48] },
+    puzzle2: { target: 51, numbers: [13, 20, 31, 11, 10, 12] },
+    puzzle3: { target: 156, numbers: [3, 4, 6, 13, 26, 39] },
+    puzzle4: { target: 264, numbers: [88, 3, 1, 4, 2, 5] },
+    puzzle5: { target: 468, numbers: [2, 3, 4, 9, 12, 156] },
   },
-  // Set 43
   {
-    easy: { target: 57, numbers: [1, 3, 19, 38, 54, 55] },
-    intermediate: { target: 171, numbers: [3, 9, 19, 57, 95, 100] },
-    difficult: { target: 513, numbers: [3, 9, 19, 27, 57, 171] },
+    puzzle1: { target: 57, numbers: [1, 3, 19, 38, 54, 55] },
+    puzzle2: { target: 52, numbers: [30, 22, 13, 14, 11, 12] },
+    puzzle3: { target: 171, numbers: [3, 9, 19, 57, 95, 100] },
+    puzzle4: { target: 268, numbers: [67, 2, 1, 5, 4, 3] },
+    puzzle5: { target: 513, numbers: [3, 9, 19, 27, 57, 171] },
   },
-  // Set 44
   {
-    easy: { target: 58, numbers: [1, 2, 29, 30, 56, 54] },
-    intermediate: { target: 174, numbers: [2, 3, 6, 29, 58, 87] },
-    difficult: { target: 522, numbers: [2, 3, 6, 9, 29, 174] },
+    puzzle1: { target: 58, numbers: [1, 2, 29, 30, 56, 54] },
+    puzzle2: { target: 53, numbers: [15, 36, 17, 13, 12, 14] },
+    puzzle3: { target: 174, numbers: [2, 3, 6, 29, 58, 87] },
+    puzzle4: { target: 272, numbers: [2, 68, 5, 3, 4, 1] },
+    puzzle5: { target: 522, numbers: [2, 3, 6, 9, 29, 174] },
   },
-  // Set 45
   {
-    easy: { target: 62, numbers: [1, 2, 31, 32, 60, 58] },
-    intermediate: { target: 186, numbers: [2, 3, 6, 31, 62, 93] },
-    difficult: { target: 558, numbers: [2, 3, 6, 9, 31, 186] },
+    puzzle1: { target: 62, numbers: [1, 2, 31, 32, 60, 58] },
+    puzzle2: { target: 54, numbers: [14, 15, 13, 32, 22, 16] },
+    puzzle3: { target: 186, numbers: [2, 3, 6, 31, 62, 93] },
+    puzzle4: { target: 276, numbers: [3, 4, 2, 5, 1, 92] },
+    puzzle5: { target: 558, numbers: [2, 3, 6, 9, 31, 186] },
   },
-  // Set 46
   {
-    easy: { target: 65, numbers: [1, 5, 13, 26, 60, 64] },
-    intermediate: { target: 195, numbers: [3, 5, 13, 15, 39, 65] },
-    difficult: { target: 585, numbers: [3, 5, 9, 13, 15, 195] },
+    puzzle1: { target: 65, numbers: [1, 5, 13, 26, 60, 64] },
+    puzzle2: { target: 55, numbers: [1, 14, 31, 16, 24, 15] },
+    puzzle3: { target: 195, numbers: [3, 5, 13, 15, 39, 65] },
+    puzzle4: { target: 280, numbers: [5, 4, 1, 3, 2, 70] },
+    puzzle5: { target: 585, numbers: [3, 5, 9, 13, 15, 195] },
   },
-  // Set 47
   {
-    easy: { target: 68, numbers: [1, 2, 4, 17, 34, 64] },
-    intermediate: { target: 204, numbers: [2, 3, 4, 12, 17, 68] },
-    difficult: { target: 612, numbers: [2, 3, 4, 9, 17, 204] },
+    puzzle1: { target: 68, numbers: [1, 2, 4, 17, 34, 64] },
+    puzzle2: { target: 56, numbers: [18, 16, 38, 15, 2, 1] },
+    puzzle3: { target: 204, numbers: [2, 3, 4, 12, 17, 68] },
+    puzzle4: { target: 284, numbers: [1, 2, 71, 3, 4, 5] },
+    puzzle5: { target: 612, numbers: [2, 3, 4, 9, 17, 204] },
   },
-  // Set 48
   {
-    easy: { target: 69, numbers: [1, 3, 23, 46, 66, 68] },
-    intermediate: { target: 207, numbers: [3, 9, 23, 69, 100, 115] },
-    difficult: { target: 621, numbers: [3, 9, 23, 27, 69, 207] },
+    puzzle1: { target: 69, numbers: [1, 3, 23, 46, 66, 68] },
+    puzzle2: { target: 57, numbers: [22, 16, 35, 1, 2, 3] },
+    puzzle3: { target: 207, numbers: [3, 9, 23, 69, 100, 115] },
+    puzzle4: { target: 288, numbers: [4, 1, 5, 96, 2, 3] },
+    puzzle5: { target: 621, numbers: [3, 9, 23, 27, 69, 207] },
   },
-  // Set 49
   {
-    easy: { target: 74, numbers: [1, 2, 37, 38, 72, 70] },
-    intermediate: { target: 222, numbers: [2, 3, 6, 37, 74, 111] },
-    difficult: { target: 666, numbers: [2, 3, 6, 9, 37, 222] },
+    puzzle1: { target: 74, numbers: [1, 2, 37, 38, 72, 70] },
+    puzzle2: { target: 58, numbers: [3, 4, 1, 29, 30, 2] },
+    puzzle3: { target: 222, numbers: [2, 3, 6, 37, 74, 111] },
+    puzzle4: { target: 292, numbers: [4, 5, 73, 2, 3, 1] },
+    puzzle5: { target: 666, numbers: [2, 3, 6, 9, 37, 222] },
   },
-  // Set 50
   {
-    easy: { target: 75, numbers: [1, 3, 5, 15, 25, 50] },
-    intermediate: { target: 225, numbers: [3, 5, 9, 15, 25, 75] },
-    difficult: { target: 675, numbers: [3, 5, 9, 15, 25, 225] },
+    puzzle1: { target: 75, numbers: [1, 3, 5, 15, 25, 50] },
+    puzzle2: { target: 59, numbers: [38, 4, 21, 3, 2, 5] },
+    puzzle3: { target: 225, numbers: [3, 5, 9, 15, 25, 75] },
+    puzzle4: { target: 296, numbers: [74, 5, 1, 4, 2, 3] },
+    puzzle5: { target: 675, numbers: [3, 5, 9, 15, 25, 225] },
   },
-  // Set 51
   {
-    easy: { target: 76, numbers: [1, 2, 4, 19, 38, 72] },
-    intermediate: { target: 228, numbers: [2, 3, 4, 12, 19, 76] },
-    difficult: { target: 684, numbers: [2, 3, 4, 9, 19, 228] },
+    puzzle1: { target: 76, numbers: [1, 2, 4, 19, 38, 72] },
+    puzzle2: { target: 60, numbers: [5, 25, 3, 4, 6, 35] },
+    puzzle3: { target: 228, numbers: [2, 3, 4, 12, 19, 76] },
+    puzzle4: { target: 300, numbers: [4, 5, 100, 2, 1, 3] },
+    puzzle5: { target: 684, numbers: [2, 3, 4, 9, 19, 228] },
   },
-  // Set 52
   {
-    easy: { target: 78, numbers: [1, 2, 3, 6, 13, 39] },
-    intermediate: { target: 234, numbers: [2, 3, 6, 9, 13, 78] },
-    difficult: { target: 702, numbers: [2, 3, 6, 9, 13, 234] },
+    puzzle1: { target: 78, numbers: [1, 2, 3, 6, 13, 39] },
+    puzzle2: { target: 61, numbers: [29, 6, 32, 7, 5, 4] },
+    puzzle3: { target: 234, numbers: [2, 3, 6, 9, 13, 78] },
+    puzzle4: { target: 304, numbers: [76, 4, 1, 5, 2, 3] },
+    puzzle5: { target: 702, numbers: [2, 3, 6, 9, 13, 234] },
   },
-  // Set 53
   {
-    easy: { target: 80, numbers: [2, 4, 5, 8, 10, 16] },
-    intermediate: { target: 240, numbers: [2, 3, 4, 8, 10, 80] },
-    difficult: { target: 720, numbers: [2, 3, 4, 8, 9, 240] },
+    puzzle1: { target: 80, numbers: [2, 4, 5, 8, 10, 16] },
+    puzzle2: { target: 62, numbers: [8, 5, 41, 7, 6, 21] },
+    puzzle3: { target: 240, numbers: [2, 3, 4, 8, 10, 80] },
+    puzzle4: { target: 308, numbers: [3, 2, 4, 77, 5, 1] },
+    puzzle5: { target: 720, numbers: [2, 3, 4, 8, 9, 240] },
   },
-  // Set 54
   {
-    easy: { target: 82, numbers: [1, 2, 41, 42, 80, 78] },
-    intermediate: { target: 246, numbers: [2, 3, 6, 41, 82, 123] },
-    difficult: { target: 738, numbers: [2, 3, 6, 9, 41, 246] },
+    puzzle1: { target: 82, numbers: [1, 2, 41, 42, 80, 78] },
+    puzzle2: { target: 63, numbers: [8, 9, 35, 6, 7, 28] },
+    puzzle3: { target: 246, numbers: [2, 3, 6, 41, 82, 123] },
+    puzzle4: { target: 312, numbers: [5, 2, 1, 4, 3, 78] },
+    puzzle5: { target: 738, numbers: [2, 3, 6, 9, 41, 246] },
   },
-  // Set 55
   {
-    easy: { target: 84, numbers: [2, 3, 4, 6, 7, 12] },
-    intermediate: { target: 252, numbers: [2, 3, 4, 6, 7, 84] },
-    difficult: { target: 756, numbers: [2, 3, 4, 6, 9, 252] },
+    puzzle1: { target: 84, numbers: [2, 3, 4, 6, 7, 12] },
+    puzzle2: { target: 64, numbers: [9, 10, 7, 36, 28, 8] },
+    puzzle3: { target: 252, numbers: [2, 3, 4, 6, 7, 84] },
+    puzzle4: { target: 316, numbers: [2, 1, 79, 3, 4, 5] },
+    puzzle5: { target: 756, numbers: [2, 3, 4, 6, 9, 252] },
   },
-  // Set 56
   {
-    easy: { target: 85, numbers: [1, 5, 17, 34, 80, 84] },
-    intermediate: { target: 255, numbers: [3, 5, 15, 17, 51, 85] },
-    difficult: { target: 765, numbers: [3, 5, 9, 15, 17, 255] },
+    puzzle1: { target: 85, numbers: [1, 5, 17, 34, 80, 84] },
+    puzzle2: { target: 65, numbers: [10, 42, 8, 11, 23, 9] },
+    puzzle3: { target: 255, numbers: [3, 5, 15, 17, 51, 85] },
+    puzzle4: { target: 320, numbers: [4, 1, 80, 2, 3, 5] },
+    puzzle5: { target: 765, numbers: [3, 5, 9, 15, 17, 255] },
   },
-  // Set 57
   {
-    easy: { target: 86, numbers: [1, 2, 43, 44, 84, 82] },
-    intermediate: { target: 258, numbers: [2, 3, 6, 43, 86, 129] },
-    difficult: { target: 774, numbers: [2, 3, 6, 9, 43, 258] },
+    puzzle1: { target: 86, numbers: [1, 2, 43, 44, 84, 82] },
+    puzzle2: { target: 66, numbers: [11, 10, 9, 12, 26, 40] },
+    puzzle3: { target: 258, numbers: [2, 3, 6, 43, 86, 129] },
+    puzzle4: { target: 324, numbers: [3, 2, 81, 5, 4, 1] },
+    puzzle5: { target: 774, numbers: [2, 3, 6, 9, 43, 258] },
   },
-  // Set 58
   {
-    easy: { target: 87, numbers: [1, 3, 29, 58, 84, 86] },
-    intermediate: { target: 261, numbers: [3, 9, 29, 87, 100, 145] },
-    difficult: { target: 783, numbers: [3, 9, 27, 29, 87, 261] },
+    puzzle1: { target: 87, numbers: [1, 3, 29, 58, 84, 86] },
+    puzzle2: { target: 67, numbers: [13, 31, 12, 11, 10, 36] },
+    puzzle3: { target: 261, numbers: [3, 9, 29, 87, 100, 145] },
+    puzzle4: { target: 328, numbers: [82, 1, 5, 2, 4, 3] },
+    puzzle5: { target: 783, numbers: [3, 9, 27, 29, 87, 261] },
   },
-  // Set 59
   {
-    easy: { target: 90, numbers: [2, 3, 5, 6, 9, 10] },
-    intermediate: { target: 270, numbers: [2, 3, 5, 6, 9, 90] },
-    difficult: { target: 810, numbers: [2, 3, 5, 6, 9, 270] },
+    puzzle1: { target: 90, numbers: [2, 3, 5, 6, 9, 10] },
+    puzzle2: { target: 68, numbers: [46, 11, 14, 22, 13, 12] },
+    puzzle3: { target: 270, numbers: [2, 3, 5, 6, 9, 90] },
+    puzzle4: { target: 332, numbers: [4, 5, 1, 2, 83, 3] },
+    puzzle5: { target: 810, numbers: [2, 3, 5, 6, 9, 270] },
   },
-  // Set 60
   {
-    easy: { target: 91, numbers: [1, 7, 13, 26, 84, 90] },
-    intermediate: { target: 273, numbers: [3, 7, 13, 21, 39, 91] },
-    difficult: { target: 819, numbers: [3, 7, 9, 13, 21, 273] },
+    puzzle1: { target: 91, numbers: [1, 7, 13, 26, 84, 90] },
+    puzzle2: { target: 69, numbers: [27, 42, 14, 15, 13, 12] },
+    puzzle3: { target: 273, numbers: [3, 7, 13, 21, 39, 91] },
+    puzzle4: { target: 336, numbers: [84, 3, 1, 4, 5, 2] },
+    puzzle5: { target: 819, numbers: [3, 7, 9, 13, 21, 273] },
   },
-  // Set 61
   {
-    easy: { target: 92, numbers: [1, 2, 4, 23, 46, 88] },
-    intermediate: { target: 276, numbers: [2, 3, 4, 12, 23, 92] },
-    difficult: { target: 828, numbers: [2, 3, 4, 9, 23, 276] },
+    puzzle1: { target: 92, numbers: [1, 2, 4, 23, 46, 88] },
+    puzzle2: { target: 70, numbers: [32, 16, 14, 15, 38, 13] },
+    puzzle3: { target: 276, numbers: [2, 3, 4, 12, 23, 92] },
+    puzzle4: { target: 340, numbers: [2, 1, 4, 85, 5, 3] },
+    puzzle5: { target: 828, numbers: [2, 3, 4, 9, 23, 276] },
   },
-  // Set 62
   {
-    easy: { target: 93, numbers: [1, 3, 31, 62, 90, 92] },
-    intermediate: { target: 279, numbers: [3, 9, 31, 93, 100, 155] },
-    difficult: { target: 837, numbers: [3, 9, 27, 31, 93, 279] },
+    puzzle1: { target: 93, numbers: [1, 3, 31, 62, 90, 92] },
+    puzzle2: { target: 71, numbers: [15, 16, 47, 1, 14, 24] },
+    puzzle3: { target: 279, numbers: [3, 9, 31, 93, 100, 155] },
+    puzzle4: { target: 344, numbers: [4, 3, 2, 86, 1, 5] },
+    puzzle5: { target: 837, numbers: [3, 9, 27, 31, 93, 279] },
   },
-  // Set 63
   {
-    easy: { target: 94, numbers: [1, 2, 47, 48, 92, 90] },
-    intermediate: { target: 282, numbers: [2, 3, 6, 47, 94, 141] },
-    difficult: { target: 846, numbers: [2, 3, 6, 9, 47, 282] },
+    puzzle1: { target: 94, numbers: [1, 2, 47, 48, 92, 90] },
+    puzzle2: { target: 72, numbers: [28, 16, 15, 2, 44, 1] },
+    puzzle3: { target: 282, numbers: [2, 3, 6, 47, 94, 141] },
+    puzzle4: { target: 348, numbers: [3, 87, 1, 5, 4, 2] },
+    puzzle5: { target: 846, numbers: [2, 3, 6, 9, 47, 282] },
   },
-  // Set 64
   {
-    easy: { target: 95, numbers: [1, 5, 19, 38, 90, 94] },
-    intermediate: { target: 285, numbers: [3, 5, 15, 19, 57, 95] },
-    difficult: { target: 855, numbers: [3, 5, 9, 15, 19, 285] },
+    puzzle1: { target: 95, numbers: [1, 5, 19, 38, 90, 94] },
+    puzzle2: { target: 73, numbers: [2, 3, 37, 1, 36, 16] },
+    puzzle3: { target: 285, numbers: [3, 5, 15, 19, 57, 95] },
+    puzzle4: { target: 352, numbers: [2, 5, 88, 4, 1, 3] },
+    puzzle5: { target: 855, numbers: [3, 5, 9, 15, 19, 285] },
   },
-  // Set 65
   {
-    easy: { target: 96, numbers: [2, 3, 4, 6, 8, 12] },
-    intermediate: { target: 288, numbers: [2, 3, 4, 6, 8, 96] },
-    difficult: { target: 864, numbers: [2, 3, 4, 6, 9, 288] },
+    puzzle1: { target: 96, numbers: [2, 3, 4, 6, 8, 12] },
+    puzzle2: { target: 74, numbers: [25, 3, 49, 1, 4, 2] },
+    puzzle3: { target: 288, numbers: [2, 3, 4, 6, 8, 96] },
+    puzzle4: { target: 356, numbers: [4, 89, 2, 5, 3, 1] },
+    puzzle5: { target: 864, numbers: [2, 3, 4, 6, 9, 288] },
   },
-  // Set 66
   {
-    easy: { target: 70, numbers: [2, 5, 7, 10, 14, 35] },
-    intermediate: { target: 280, numbers: [2, 4, 5, 7, 8, 70] },
-    difficult: { target: 840, numbers: [2, 3, 4, 5, 7, 280] },
+    puzzle1: { target: 70, numbers: [2, 5, 7, 10, 14, 35] },
+    puzzle2: { target: 75, numbers: [4, 5, 2, 3, 30, 45] },
+    puzzle3: { target: 280, numbers: [2, 4, 5, 7, 8, 70] },
+    puzzle4: { target: 360, numbers: [1, 5, 4, 3, 90, 2] },
+    puzzle5: { target: 840, numbers: [2, 3, 4, 5, 7, 280] },
   },
-  // Set 67
   {
-    easy: { target: 34, numbers: [1, 2, 17, 18, 32, 30] },
-    intermediate: { target: 170, numbers: [2, 5, 10, 17, 34, 85] },
-    difficult: { target: 510, numbers: [2, 3, 5, 6, 17, 170] },
+    puzzle1: { target: 34, numbers: [1, 2, 17, 18, 32, 30] },
+    puzzle2: { target: 76, numbers: [4, 5, 40, 36, 6, 3] },
+    puzzle3: { target: 170, numbers: [2, 5, 10, 17, 34, 85] },
+    puzzle4: { target: 364, numbers: [4, 1, 3, 2, 5, 91] },
+    puzzle5: { target: 510, numbers: [2, 3, 5, 6, 17, 170] },
   },
-  // Set 68
   {
-    easy: { target: 37, numbers: [1, 2, 18, 19, 35, 36] },
-    intermediate: { target: 185, numbers: [5, 25, 37, 74, 100, 148] },
-    difficult: { target: 555, numbers: [3, 5, 15, 37, 111, 185] },
+    puzzle1: { target: 37, numbers: [1, 2, 18, 19, 35, 36] },
+    puzzle2: { target: 77, numbers: [52, 4, 7, 5, 25, 6] },
+    puzzle3: { target: 185, numbers: [5, 25, 37, 74, 100, 148] },
+    puzzle4: { target: 368, numbers: [2, 1, 5, 4, 92, 3] },
+    puzzle5: { target: 555, numbers: [3, 5, 15, 37, 111, 185] },
   },
-  // Set 69
   {
-    easy: { target: 41, numbers: [1, 2, 20, 21, 39, 40] },
-    intermediate: { target: 205, numbers: [5, 25, 41, 82, 100, 164] },
-    difficult: { target: 615, numbers: [3, 5, 15, 41, 123, 205] },
+    puzzle1: { target: 41, numbers: [1, 2, 20, 21, 39, 40] },
+    puzzle2: { target: 78, numbers: [5, 8, 6, 32, 46, 7] },
+    puzzle3: { target: 205, numbers: [5, 25, 41, 82, 100, 164] },
+    puzzle4: { target: 372, numbers: [1, 5, 4, 93, 2, 3] },
+    puzzle5: { target: 615, numbers: [3, 5, 15, 41, 123, 205] },
   },
-  // Set 70
   {
-    easy: { target: 43, numbers: [1, 2, 21, 22, 41, 42] },
-    intermediate: { target: 215, numbers: [5, 25, 43, 86, 100, 172] },
-    difficult: { target: 645, numbers: [3, 5, 15, 43, 129, 215] },
+    puzzle1: { target: 43, numbers: [1, 2, 21, 22, 41, 42] },
+    puzzle2: { target: 79, numbers: [39, 40, 9, 7, 8, 6] },
+    puzzle3: { target: 215, numbers: [5, 25, 43, 86, 100, 172] },
+    puzzle4: { target: 376, numbers: [4, 3, 2, 1, 94, 5] },
+    puzzle5: { target: 645, numbers: [3, 5, 15, 43, 129, 215] },
   },
-  // Set 71
   {
-    easy: { target: 47, numbers: [1, 2, 23, 24, 45, 46] },
-    intermediate: { target: 235, numbers: [5, 25, 47, 94, 100, 188] },
-    difficult: { target: 705, numbers: [3, 5, 15, 47, 141, 235] },
+    puzzle1: { target: 47, numbers: [1, 2, 23, 24, 45, 46] },
+    puzzle2: { target: 80, numbers: [10, 8, 9, 7, 26, 54] },
+    puzzle3: { target: 235, numbers: [5, 25, 47, 94, 100, 188] },
+    puzzle4: { target: 380, numbers: [4, 2, 95, 1, 5, 3] },
+    puzzle5: { target: 705, numbers: [3, 5, 15, 47, 141, 235] },
   },
-  // Set 72
   {
-    easy: { target: 53, numbers: [1, 2, 26, 27, 51, 52] },
-    intermediate: { target: 212, numbers: [2, 4, 8, 53, 106, 159] },
-    difficult: { target: 636, numbers: [2, 3, 4, 12, 53, 212] },
+    puzzle1: { target: 53, numbers: [1, 2, 26, 27, 51, 52] },
+    puzzle2: { target: 81, numbers: [34, 10, 11, 8, 9, 47] },
+    puzzle3: { target: 212, numbers: [2, 4, 8, 53, 106, 159] },
+    puzzle4: { target: 384, numbers: [2, 3, 1, 96, 4, 5] },
+    puzzle5: { target: 636, numbers: [2, 3, 4, 12, 53, 212] },
   },
-  // Set 73
   {
-    easy: { target: 59, numbers: [1, 2, 29, 30, 57, 58] },
-    intermediate: { target: 236, numbers: [2, 4, 8, 59, 118, 177] },
-    difficult: { target: 708, numbers: [2, 3, 4, 12, 59, 236] },
+    puzzle1: { target: 59, numbers: [1, 2, 29, 30, 57, 58] },
+    puzzle2: { target: 82, numbers: [10, 12, 11, 40, 9, 42] },
+    puzzle3: { target: 236, numbers: [2, 4, 8, 59, 118, 177] },
+    puzzle4: { target: 388, numbers: [1, 4, 3, 97, 5, 2] },
+    puzzle5: { target: 708, numbers: [2, 3, 4, 12, 59, 236] },
   },
-  // Set 74
   {
-    easy: { target: 61, numbers: [1, 2, 30, 31, 59, 60] },
-    intermediate: { target: 244, numbers: [2, 4, 8, 61, 122, 183] },
-    difficult: { target: 732, numbers: [2, 3, 4, 12, 61, 244] },
+    puzzle1: { target: 61, numbers: [1, 2, 30, 31, 59, 60] },
+    puzzle2: { target: 83, numbers: [55, 10, 12, 11, 13, 28] },
+    puzzle3: { target: 244, numbers: [2, 4, 8, 61, 122, 183] },
+    puzzle4: { target: 392, numbers: [1, 3, 98, 4, 2, 5] },
+    puzzle5: { target: 732, numbers: [2, 3, 4, 12, 61, 244] },
   },
-  // Set 75
   {
-    easy: { target: 67, numbers: [1, 2, 33, 34, 65, 66] },
-    intermediate: { target: 268, numbers: [2, 4, 8, 67, 134, 201] },
-    difficult: { target: 804, numbers: [2, 3, 4, 12, 67, 268] },
+    puzzle1: { target: 67, numbers: [1, 2, 33, 34, 65, 66] },
+    puzzle2: { target: 84, numbers: [49, 13, 14, 11, 35, 12] },
+    puzzle3: { target: 268, numbers: [2, 4, 8, 67, 134, 201] },
+    puzzle4: { target: 396, numbers: [99, 1, 3, 5, 2, 4] },
+    puzzle5: { target: 804, numbers: [2, 3, 4, 12, 67, 268] },
   },
-  // Set 76
   {
-    easy: { target: 71, numbers: [1, 2, 35, 36, 69, 70] },
-    intermediate: { target: 284, numbers: [2, 4, 8, 71, 142, 213] },
-    difficult: { target: 852, numbers: [2, 3, 4, 12, 71, 284] },
+    puzzle1: { target: 71, numbers: [1, 2, 35, 36, 69, 70] },
+    puzzle2: { target: 85, numbers: [45, 13, 15, 12, 40, 14] },
+    puzzle3: { target: 284, numbers: [2, 4, 8, 71, 142, 213] },
+    puzzle4: { target: 400, numbers: [5, 1, 2, 4, 3, 100] },
+    puzzle5: { target: 852, numbers: [2, 3, 4, 12, 71, 284] },
   },
-  // Set 77
   {
-    easy: { target: 73, numbers: [1, 2, 36, 37, 71, 72] },
-    intermediate: { target: 292, numbers: [2, 4, 8, 73, 146, 219] },
-    difficult: { target: 876, numbers: [2, 3, 4, 12, 73, 292] },
+    puzzle1: { target: 73, numbers: [1, 2, 36, 37, 71, 72] },
+    puzzle2: { target: 86, numbers: [16, 13, 29, 14, 57, 15] },
+    puzzle3: { target: 292, numbers: [2, 4, 8, 73, 146, 219] },
+    puzzle4: { target: 404, numbers: [202, 202, 3, 4, 1, 2] },
+    puzzle5: { target: 876, numbers: [2, 3, 4, 12, 73, 292] },
   },
-  // Set 78
   {
-    easy: { target: 79, numbers: [1, 2, 39, 40, 77, 78] },
-    intermediate: { target: 316, numbers: [2, 4, 8, 79, 158, 237] },
-    difficult: { target: 948, numbers: [2, 3, 4, 12, 79, 316] },
+    puzzle1: { target: 79, numbers: [1, 2, 39, 40, 77, 78] },
+    puzzle2: { target: 87, numbers: [50, 37, 14, 15, 1, 16] },
+    puzzle3: { target: 316, numbers: [2, 4, 8, 79, 158, 237] },
+    puzzle4: { target: 408, numbers: [2, 4, 3, 1, 68, 6] },
+    puzzle5: { target: 948, numbers: [2, 3, 4, 12, 79, 316] },
   },
-  // Set 79
   {
-    easy: { target: 83, numbers: [1, 2, 41, 42, 81, 82] },
-    intermediate: { target: 332, numbers: [2, 4, 8, 83, 166, 249] },
-    difficult: { target: 996, numbers: [2, 3, 4, 12, 83, 332] },
+    puzzle1: { target: 83, numbers: [1, 2, 41, 42, 81, 82] },
+    puzzle2: { target: 88, numbers: [1, 44, 16, 2, 45, 15] },
+    puzzle3: { target: 332, numbers: [2, 4, 8, 83, 166, 249] },
+    puzzle4: { target: 412, numbers: [3, 2, 206, 1, 206, 4] },
+    puzzle5: { target: 996, numbers: [2, 3, 4, 12, 83, 332] },
   },
-  // Set 80
   {
-    easy: { target: 89, numbers: [1, 2, 44, 45, 87, 88] },
-    intermediate: { target: 356, numbers: [2, 4, 8, 89, 178, 267] },
-    difficult: { target: 890, numbers: [2, 5, 10, 89, 178, 445] },
+    puzzle1: { target: 89, numbers: [1, 2, 44, 45, 87, 88] },
+    puzzle2: { target: 90, numbers: [3, 59, 2, 1, 31, 16] },
+    puzzle3: { target: 356, numbers: [2, 4, 8, 89, 178, 267] },
+    puzzle4: { target: 416, numbers: [2, 3, 4, 52, 1, 8] },
+    puzzle5: { target: 890, numbers: [2, 5, 10, 89, 178, 445] },
   },
-  // Set 81
   {
-    easy: { target: 97, numbers: [1, 2, 48, 49, 95, 96] },
-    intermediate: { target: 388, numbers: [2, 4, 8, 97, 194, 291] },
-    difficult: { target: 970, numbers: [2, 5, 10, 97, 194, 485] },
+    puzzle1: { target: 97, numbers: [1, 2, 48, 49, 95, 96] },
+    puzzle2: { target: 91, numbers: [2, 1, 3, 53, 38, 4] },
+    puzzle3: { target: 388, numbers: [2, 4, 8, 97, 194, 291] },
+    puzzle4: { target: 420, numbers: [4, 1, 84, 2, 5, 3] },
+    puzzle5: { target: 970, numbers: [2, 5, 10, 97, 194, 485] },
   },
-  // Set 82
   {
-    easy: { target: 10, numbers: [1, 2, 3, 4, 5, 8] },
-    intermediate: { target: 100, numbers: [2, 4, 5, 10, 20, 25] },
-    difficult: { target: 300, numbers: [2, 3, 4, 5, 6, 100] },
+    puzzle1: { target: 10, numbers: [1, 2, 3, 4, 5, 8] },
+    puzzle2: { target: 92, numbers: [4, 5, 47, 2, 3, 45] },
+    puzzle3: { target: 100, numbers: [2, 4, 5, 10, 20, 25] },
+    puzzle4: { target: 424, numbers: [8, 3, 2, 53, 4, 1] },
+    puzzle5: { target: 300, numbers: [2, 3, 4, 5, 6, 100] },
   },
-  // Set 83
   {
-    easy: { target: 11, numbers: [1, 2, 3, 5, 8, 9] },
-    intermediate: { target: 110, numbers: [2, 5, 10, 11, 22, 55] },
-    difficult: { target: 330, numbers: [2, 3, 5, 6, 11, 110] },
+    puzzle1: { target: 11, numbers: [1, 2, 3, 5, 8, 9] },
+    puzzle2: { target: 93, numbers: [6, 60, 3, 33, 4, 5] },
+    puzzle3: { target: 110, numbers: [2, 5, 10, 11, 22, 55] },
+    puzzle4: { target: 428, numbers: [214, 214, 4, 3, 2, 1] },
+    puzzle5: { target: 330, numbers: [2, 3, 5, 6, 11, 110] },
   },
-  // Set 84
   {
-    easy: { target: 13, numbers: [1, 2, 3, 6, 10, 11] },
-    intermediate: { target: 130, numbers: [2, 5, 10, 13, 26, 65] },
-    difficult: { target: 390, numbers: [2, 3, 5, 6, 13, 130] },
+    puzzle1: { target: 13, numbers: [1, 2, 3, 6, 10, 11] },
+    puzzle2: { target: 94, numbers: [54, 40, 5, 6, 4, 7] },
+    puzzle3: { target: 130, numbers: [2, 5, 10, 13, 26, 65] },
+    puzzle4: { target: 432, numbers: [6, 2, 1, 3, 4, 72] },
+    puzzle5: { target: 390, numbers: [2, 3, 5, 6, 13, 130] },
   },
-  // Set 85
   {
-    easy: { target: 17, numbers: [1, 2, 4, 8, 13, 15] },
-    intermediate: { target: 136, numbers: [2, 4, 8, 17, 34, 68] },
-    difficult: { target: 408, numbers: [2, 3, 4, 6, 17, 136] },
+    puzzle1: { target: 17, numbers: [1, 2, 4, 8, 13, 15] },
+    puzzle2: { target: 95, numbers: [50, 5, 45, 6, 7, 8] },
+    puzzle3: { target: 136, numbers: [2, 4, 8, 17, 34, 68] },
+    puzzle4: { target: 436, numbers: [218, 1, 218, 3, 4, 2] },
+    puzzle5: { target: 408, numbers: [2, 3, 4, 6, 17, 136] },
   },
-  // Set 86
   {
-    easy: { target: 19, numbers: [1, 2, 4, 9, 15, 17] },
-    intermediate: { target: 152, numbers: [2, 4, 8, 19, 38, 76] },
-    difficult: { target: 456, numbers: [2, 3, 4, 6, 19, 152] },
+    puzzle1: { target: 19, numbers: [1, 2, 4, 9, 15, 17] },
+    puzzle2: { target: 96, numbers: [7, 32, 6, 9, 8, 64] },
+    puzzle3: { target: 152, numbers: [2, 4, 8, 19, 38, 76] },
+    puzzle4: { target: 440, numbers: [3, 1, 4, 5, 2, 88] },
+    puzzle5: { target: 456, numbers: [2, 3, 4, 6, 19, 152] },
   },
-  // Set 87
   {
-    easy: { target: 23, numbers: [1, 2, 5, 11, 18, 21] },
-    intermediate: { target: 184, numbers: [4, 8, 23, 46, 69, 115] },
-    difficult: { target: 552, numbers: [3, 6, 8, 23, 69, 92] },
+    puzzle1: { target: 23, numbers: [1, 2, 5, 11, 18, 21] },
+    puzzle2: { target: 97, numbers: [8, 7, 10, 38, 9, 59] },
+    puzzle3: { target: 184, numbers: [4, 8, 23, 46, 69, 115] },
+    puzzle4: { target: 444, numbers: [74, 4, 6, 2, 3, 1] },
+    puzzle5: { target: 552, numbers: [3, 6, 8, 23, 69, 92] },
   },
-  // Set 88
   {
-    easy: { target: 29, numbers: [1, 2, 7, 14, 22, 27] },
-    intermediate: { target: 232, numbers: [2, 4, 8, 29, 58, 116] },
-    difficult: { target: 696, numbers: [2, 3, 4, 6, 29, 232] },
+    puzzle1: { target: 29, numbers: [1, 2, 7, 14, 22, 27] },
+    puzzle2: { target: 98, numbers: [50, 8, 48, 11, 9, 10] },
+    puzzle3: { target: 232, numbers: [2, 4, 8, 29, 58, 116] },
+    puzzle4: { target: 448, numbers: [3, 1, 4, 2, 7, 64] },
+    puzzle5: { target: 696, numbers: [2, 3, 4, 6, 29, 232] },
   },
-  // Set 89
   {
-    easy: { target: 31, numbers: [1, 2, 8, 15, 23, 29] },
-    intermediate: { target: 248, numbers: [2, 4, 8, 31, 62, 124] },
-    difficult: { target: 744, numbers: [2, 3, 4, 6, 31, 248] },
+    puzzle1: { target: 31, numbers: [1, 2, 8, 15, 23, 29] },
+    puzzle2: { target: 99, numbers: [10, 11, 35, 64, 12, 9] },
+    puzzle3: { target: 248, numbers: [2, 4, 8, 31, 62, 124] },
+    puzzle4: { target: 452, numbers: [2, 226, 4, 226, 3, 1] },
+    puzzle5: { target: 744, numbers: [2, 3, 4, 6, 31, 248] },
   },
-  // Set 90
   {
-    easy: { target: 98, numbers: [2, 7, 14, 28, 49, 70] },
-    intermediate: { target: 294, numbers: [2, 3, 6, 7, 14, 98] },
-    difficult: { target: 882, numbers: [2, 3, 6, 7, 9, 294] },
+    puzzle1: { target: 98, numbers: [2, 7, 14, 28, 49, 70] },
+    puzzle2: { target: 89, numbers: [11, 53, 10, 36, 13, 12] },
+    puzzle3: { target: 294, numbers: [2, 3, 6, 7, 14, 98] },
+    puzzle4: { target: 456, numbers: [3, 76, 4, 1, 2, 6] },
+    puzzle5: { target: 882, numbers: [2, 3, 6, 7, 9, 294] },
   },
-  // Set 91
   {
-    easy: { target: 100, numbers: [1, 4, 5, 20, 25, 50] },
-    intermediate: { target: 300, numbers: [3, 4, 5, 12, 25, 75] },
-    difficult: { target: 900, numbers: [2, 3, 4, 5, 9, 300] },
+    puzzle1: { target: 100, numbers: [1, 4, 5, 20, 25, 50] },
+    puzzle2: { target: 20, numbers: [15, 8, 11, 12, 14, 13] },
+    puzzle3: { target: 300, numbers: [3, 4, 5, 12, 25, 75] },
+    puzzle4: { target: 460, numbers: [5, 3, 92, 4, 2, 1] },
+    puzzle5: { target: 900, numbers: [2, 3, 4, 5, 9, 300] },
   },
-  // Set 92
   {
-    easy: { target: 120, numbers: [2, 3, 4, 5, 6, 10] },
-    intermediate: { target: 360, numbers: [2, 3, 4, 5, 6, 120] },
-    difficult: { target: 999, numbers: [3, 9, 27, 37, 111, 333] },
+    puzzle1: { target: 120, numbers: [2, 3, 4, 5, 6, 10] },
+    puzzle2: { target: 21, numbers: [12, 13, 14, 7, 16, 15] },
+    puzzle3: { target: 360, numbers: [2, 3, 4, 5, 6, 120] },
+    puzzle4: { target: 464, numbers: [58, 8, 4, 2, 1, 3] },
+    puzzle5: { target: 999, numbers: [3, 9, 27, 37, 111, 333] },
   },
 ];
 
-/**
- * Get a random puzzle set
- * @returns {Object} A set containing easy, intermediate, and difficult puzzles
- */
-export function getRandomPuzzleSet() {
-  return puzzleSets[Math.floor(Math.random() * puzzleSets.length)];
-}
-
-/**
- * Get a specific puzzle set by index
- * @param {number} index - The set index (0-91)
- * @returns {Object} A set containing easy, intermediate, and difficult puzzles
- */
+// Helper functions
 export function getPuzzleSet(index) {
   return puzzleSets[index % puzzleSets.length];
 }
 
-/**
- * Get total number of puzzle sets
- * @returns {number}
- */
 export function getTotalSets() {
   return puzzleSets.length;
 }
 
-/**
- * Base date for puzzle rotation: January 20, 2026 (Eastern Time)
- * Day 0 = January 20, 2026
- * Day 1 = January 21, 2026
- * ... and so on
- */
-const BASE_DATE = {
-  year: 2026,
-  month: 0, // January (0-indexed)
-  day: 20,
-};
+// Date-based puzzle selection
+// Starting from January 20, 2026, each day gets the next puzzle set
+const BASE_DATE = new Date('2026-01-20T00:00:00-05:00'); // Eastern Time
 
-/**
- * Get current date in Eastern Time as { year, month, day }
- * @returns {{ year: number, month: number, day: number }}
- */
-function getEasternTimeDate() {
-  const now = new Date();
-  const easternDateStr = now.toLocaleDateString("en-US", {
-    timeZone: "America/New_York",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  });
-
-  // Parse MM/DD/YYYY format
-  const [month, day, year] = easternDateStr.split("/").map(Number);
-  return { year, month: month - 1, day }; // month is 0-indexed
-}
-
-/**
- * Calculate the number of days between two dates
- * @param {{ year: number, month: number, day: number }} date1
- * @param {{ year: number, month: number, day: number }} date2
- * @returns {number} Number of days (date2 - date1)
- */
-function daysBetween(date1, date2) {
-  const d1 = new Date(date1.year, date1.month, date1.day);
-  const d2 = new Date(date2.year, date2.month, date2.day);
-  const diffTime = d2.getTime() - d1.getTime();
-  return Math.floor(diffTime / (1000 * 60 * 60 * 24));
-}
-
-/**
- * Get today's puzzle set index based on Eastern Time
- * @returns {number} The puzzle set index for today (0-91, loops after 92 days)
- */
 export function getTodaysPuzzleSetIndex() {
-  const today = getEasternTimeDate();
-  const daysSinceBase = daysBetween(BASE_DATE, today);
-
-  // If before the base date, return 0
-  if (daysSinceBase < 0) {
-    return 0;
-  }
-
-  // Loop back to start after 92 days
+  // Get current time in Eastern Time
+  const now = new Date();
+  const eastern = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
+  
+  // Calculate days since base date
+  const msPerDay = 24 * 60 * 60 * 1000;
+  const daysSinceBase = Math.floor((eastern - BASE_DATE) / msPerDay);
+  
+  // Handle negative days (before launch) by returning 0
+  if (daysSinceBase < 0) return 0;
+  
+  // Cycle through puzzle sets
   return daysSinceBase % puzzleSets.length;
 }
 
-/**
- * Get today's puzzle set based on Eastern Time
- * @returns {Object} A set containing easy, intermediate, and difficult puzzles
- */
 export function getTodaysPuzzleSet() {
-  return puzzleSets[getTodaysPuzzleSetIndex()];
+  return getPuzzleSet(getTodaysPuzzleSetIndex());
 }

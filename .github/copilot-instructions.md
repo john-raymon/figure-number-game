@@ -58,8 +58,8 @@ npm run start    # Serve dist/ via http-server (for deployment)
 
 ## File Structure
 
-- `app.js`: Main application logic and components
-- `puzzles.js`: 92 puzzle sets with helper functions (`getPuzzleSet`, `getRandomPuzzleSet`, `getTotalSets`), one set for a day,
+- `app.jsx`: Main application logic and components
+- `puzzles.js`: 92 puzzle sets with 5 puzzles each, helper functions (`getPuzzleSet`, `getTodaysPuzzleSet`, `getTotalSets`), one set per day (Eastern Time),
   so we have 92 days worth of puzzles. Will loop back to start after that.
 - `index.html`: Entry point (Vite handles module loading)
 - `input.css`: Tailwind CSS entry file (imported directly in JS)
@@ -75,11 +75,21 @@ Each operand has: `{ initial: number, current: number|null, isVoid: boolean }`
 
 ## Puzzle System
 
-The game consists of **3 puzzles** (levels). Each puzzle has:
+The game consists of **5 puzzles** (levels) per daily set. Each puzzle has:
 
 - A unique **target number** to reach
 - A set of 6 starting numbers
 - A star-based scoring system
+
+### Puzzle Difficulty Progression
+
+| Puzzle | Target Range | Description         |
+| ------ | ------------ | ------------------- |
+| 1      | 10-99        | Easy (2-digit)      |
+| 2      | 10-99        | Easy+ (2-digit)     |
+| 3      | 100-500      | Intermediate        |
+| 4      | 100-500      | Intermediate+       |
+| 5      | 200-999      | Difficult (3-digit) |
 
 ### Progression Rules
 
@@ -97,7 +107,7 @@ The game consists of **3 puzzles** (levels). Each puzzle has:
 
 ### State Management for Puzzles
 
-- `currentPuzzle`: Index of the active puzzle (0, 1, or 2)
+- `currentPuzzle`: Index of the active puzzle (0, 1, 2, 3, or 4)
 - `puzzleData`: Array of puzzle configs `{ target, operands, starsEarned }`
 - `starsEarned`: Tracks best star count achieved per puzzle
 

@@ -351,12 +351,12 @@ function createOperandsFromNumbers(numbers) {
 }
 
 /**
- * Get the puzzle difficulty key by index
- * @param {number} index - Puzzle index (0, 1, 2)
- * @returns {string} Difficulty key
+ * Get the puzzle key by index
+ * @param {number} index - Puzzle index (0, 1, 2, 3, 4)
+ * @returns {string} Puzzle key
  */
-function getPuzzleDifficultyKey(index) {
-  const keys = ["easy", "intermediate", "difficult"];
+function getPuzzleKey(index) {
+  const keys = ["puzzle1", "puzzle2", "puzzle3", "puzzle4", "puzzle5"];
   return keys[index];
 }
 
@@ -418,13 +418,13 @@ export function App() {
 
   // Puzzle progression state (initialize from saved state if available)
   const currentPuzzleIndex = useSignal(savedState?.currentPuzzleIndex ?? 0);
-  const starsEarned = useSignal(savedState?.starsEarned ?? [0, 0, 0]);
+  const starsEarned = useSignal(savedState?.starsEarned ?? [0, 0, 0, 0, 0]);
   const gameCompleted = useSignal(savedState?.gameCompleted ?? false);
   const showCompletedPopup = useSignal(false); // Controls visibility of game completed popup
   const showExactMatchPopup = useSignal(false); // Controls visibility of exact match popup
 
   // Per-puzzle state storage (initialize from saved state if available)
-  const puzzleStates = useSignal(savedState?.puzzleStates ?? [null, null, null]);
+  const puzzleStates = useSignal(savedState?.puzzleStates ?? [null, null, null, null, null]);
 
   // Get initial exactMatchPopupDismissed from saved puzzle state
   const getInitialPopupDismissed = () => {
@@ -435,14 +435,14 @@ export function App() {
 
   // Get current puzzle data
   const getCurrentPuzzle = () => {
-    const difficultyKey = getPuzzleDifficultyKey(currentPuzzleIndex.value);
-    return puzzleSet[difficultyKey];
+    const puzzleKey = getPuzzleKey(currentPuzzleIndex.value);
+    return puzzleSet[puzzleKey];
   };
 
   // Helper to get puzzle by index
   const getPuzzleByIndex = (index) => {
-    const difficultyKey = getPuzzleDifficultyKey(index);
-    return puzzleSet[difficultyKey];
+    const puzzleKey = getPuzzleKey(index);
+    return puzzleSet[puzzleKey];
   };
 
   // Initialize current puzzle state
@@ -667,13 +667,9 @@ export function App() {
     }
   }
 
-  const isLastPuzzle = currentPuzzleIndex.value === 2;
+  const isLastPuzzle = currentPuzzleIndex.value === 4;
   // TODO: add solutions to popup model when exact match
   // TODO: add popup modal for submitted results that are not exact matches
-  // TODO: add tabs selection for each puzzle in the set
-  // TODO: add logic to load in puzzle set by date
-  // TODO: extend puzzle set amount beyond 3 puzzles
-  // TODO: add ability to persist game state in local storage or cookies via account
 
   return (
     <div className="mx-auto w-full flex flex-col justify-center h-screen">
@@ -684,120 +680,27 @@ export function App() {
         <div className="puzzle-tabs-container">
           <div className="puzzle-tab-container-filler"></div>
           <div className="puzzle-tabs-inner-wrapper">
-            <div
-              className={`puzzle-tab-container ${currentPuzzleIndex.value === 0 ? "active" : ""}`}
-              onClick={() => switchToPuzzle(0)}
-            >
-              <p className="puzzle-tab-target-number">{puzzleSet.easy.target}</p>
-              <div className="puzzle-tab-earned-stars">
-                <div className="flex flex-row">
-                  {starsEarned.value[0] > 0 ? (
-                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
-                  ) : (
-                    <YellowStarIcon
-                      containerClasses="puzzle-tab-yellow-star-icon-container"
-                      starFillColor="#ffffff5c"
-                      strokeWidth="0.75"
-                    />
-                  )}
-
-                  {starsEarned.value[0] > 1 ? (
-                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
-                  ) : (
-                    <YellowStarIcon
-                      containerClasses="puzzle-tab-yellow-star-icon-container"
-                      starFillColor="#ffffff5c"
-                      strokeWidth="0.75"
-                    />
-                  )}
-                  {starsEarned.value[0] > 2 ? (
-                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
-                  ) : (
-                    <YellowStarIcon
-                      containerClasses="puzzle-tab-yellow-star-icon-container"
-                      starFillColor="#ffffff5c"
-                      strokeWidth="0.75"
-                    />
-                  )}
+            {[0, 1, 2, 3, 4].map((puzzleIdx) => (
+              <div
+                key={puzzleIdx}
+                className={`puzzle-tab-container ${currentPuzzleIndex.value === puzzleIdx ? "active" : ""}`}
+                onClick={() => switchToPuzzle(puzzleIdx)}
+              >
+                <p className="puzzle-tab-target-number">{getPuzzleByIndex(puzzleIdx).target}</p>
+                <div className="puzzle-tab-earned-stars">
+                  <div className="flex flex-row">
+                    {[0, 1, 2].map((starIdx) => (
+                      <YellowStarIcon
+                        key={starIdx}
+                        containerClasses="puzzle-tab-yellow-star-icon-container"
+                        starFillColor={starsEarned.value[puzzleIdx] > starIdx ? undefined : "#ffffff5c"}
+                        strokeWidth="0.75"
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
-            <div
-              className={`puzzle-tab-container ${currentPuzzleIndex.value === 1 ? "active" : ""}`}
-              onClick={() => switchToPuzzle(1)}
-            >
-              <p className="puzzle-tab-target-number">{puzzleSet.intermediate.target}</p>
-              <div className="puzzle-tab-earned-stars">
-                <div className="flex flex-row">
-                  {starsEarned.value[1] > 0 ? (
-                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
-                  ) : (
-                    <YellowStarIcon
-                      containerClasses="puzzle-tab-yellow-star-icon-container"
-                      starFillColor="#ffffff5c"
-                      strokeWidth="0.75"
-                    />
-                  )}
-
-                  {starsEarned.value[1] > 1 ? (
-                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
-                  ) : (
-                    <YellowStarIcon
-                      containerClasses="puzzle-tab-yellow-star-icon-container"
-                      starFillColor="#ffffff5c"
-                      strokeWidth="0.75"
-                    />
-                  )}
-                  {starsEarned.value[1] > 2 ? (
-                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
-                  ) : (
-                    <YellowStarIcon
-                      containerClasses="puzzle-tab-yellow-star-icon-container"
-                      starFillColor="#ffffff5c"
-                      strokeWidth="0.75"
-                    />
-                  )}
-                </div>
-              </div>
-            </div>
-            <div
-              className={`puzzle-tab-container ${currentPuzzleIndex.value === 2 ? "active" : ""}`}
-              onClick={() => switchToPuzzle(2)}
-            >
-              <p className="puzzle-tab-target-number">{puzzleSet.difficult.target}</p>
-              <div className="puzzle-tab-earned-stars">
-                <div className="flex flex-row">
-                  {starsEarned.value[2] > 0 ? (
-                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
-                  ) : (
-                    <YellowStarIcon
-                      containerClasses="puzzle-tab-yellow-star-icon-container"
-                      starFillColor="#ffffff5c"
-                      strokeWidth="0.75"
-                    />
-                  )}
-
-                  {starsEarned.value[2] > 1 ? (
-                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
-                  ) : (
-                    <YellowStarIcon
-                      containerClasses="puzzle-tab-yellow-star-icon-container"
-                      starFillColor="#ffffff5c"
-                      strokeWidth="0.75"
-                    />
-                  )}
-                  {starsEarned.value[2] > 2 ? (
-                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
-                  ) : (
-                    <YellowStarIcon
-                      containerClasses="puzzle-tab-yellow-star-icon-container"
-                      starFillColor="#ffffff5c"
-                      strokeWidth="0.75"
-                    />
-                  )}
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
           <div className="puzzle-tab-container-filler"></div>
         </div>

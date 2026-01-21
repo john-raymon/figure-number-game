@@ -8,7 +8,7 @@
  */
 
 const STORAGE_KEY_PREFIX = "noomer_game";
-const STORAGE_VERSION = 1;
+const STORAGE_VERSION = 2;
 
 /**
  * Game state schema:
@@ -16,9 +16,9 @@ const STORAGE_VERSION = 1;
  *   version: number,
  *   puzzleSetIndex: number,
  *   currentPuzzleIndex: number,
- *   starsEarned: [number, number, number],
+ *   starsEarned: [number, number, number, number, number],
  *   gameCompleted: boolean,
- *   puzzleStates: [PuzzleState | null, PuzzleState | null, PuzzleState | null],
+ *   puzzleStates: [PuzzleState | null, PuzzleState | null, PuzzleState | null, PuzzleState | null, PuzzleState | null],
  *   lastUpdated: string (ISO date)
  * }
  *
@@ -116,9 +116,9 @@ export function loadGameState(puzzleSetIndex) {
  */
 function validateGameState(state) {
   if (typeof state.currentPuzzleIndex !== "number") return false;
-  if (!Array.isArray(state.starsEarned) || state.starsEarned.length !== 3) return false;
+  if (!Array.isArray(state.starsEarned) || state.starsEarned.length !== 5) return false;
   if (typeof state.gameCompleted !== "boolean") return false;
-  if (!Array.isArray(state.puzzleStates) || state.puzzleStates.length !== 3) return false;
+  if (!Array.isArray(state.puzzleStates) || state.puzzleStates.length !== 5) return false;
 
   // Validate each puzzle state (can be null or valid object)
   for (const puzzleState of state.puzzleStates) {
