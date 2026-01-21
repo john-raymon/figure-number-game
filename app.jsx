@@ -458,6 +458,7 @@ export function App() {
       allOperands: JSON.parse(JSON.stringify(allOperands.value)), // Deep clone
       operationHistory: JSON.parse(JSON.stringify(operationHistory.value)), // Deep clone
       submittedActiveId: activeId.value, // Track which number was selected when submitted
+      exactMatchPopupDismissed: exactMatchPopupDismissed.value, // Track if popup was dismissed
     };
     puzzleStates.value = newPuzzleStates;
   };
@@ -479,17 +480,19 @@ export function App() {
         activeId.value = null;
       }
       activeOperation.value = null;
+      // Restore popup dismissed state
+      exactMatchPopupDismissed.value = savedState.exactMatchPopupDismissed || false;
     } else {
       // Initialize fresh state for this puzzle
       allOperands.value = createOperandsFromNumbers(puzzle.numbers);
       operationHistory.value = [];
       activeId.value = null;
       activeOperation.value = null;
+      exactMatchPopupDismissed.value = false;
     }
 
-    // Clear popup state when switching puzzles
+    // Always hide popup when switching puzzles (will auto-show if needed based on dismissed state)
     showExactMatchPopup.value = false;
-    exactMatchPopupDismissed.value = false;
   };
 
   // Switch to a specific puzzle by index
@@ -518,6 +521,8 @@ export function App() {
     const newStarsEarned = [...starsEarned.value];
     newStarsEarned[currentPuzzleIndex.value] = 0;
     starsEarned.value = newStarsEarned;
+    // Reset popup dismissed state so popup can show again when 3 stars is re-achieved
+    exactMatchPopupDismissed.value = false;
   };
 
   // Load next puzzle
