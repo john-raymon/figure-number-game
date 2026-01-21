@@ -111,6 +111,118 @@ The game consists of **5 puzzles** (levels) per daily set. Each puzzle has:
 - `puzzleData`: Array of puzzle configs `{ target, operands, starsEarned }`
 - `starsEarned`: Tracks best star count achieved per puzzle
 
+## Puzzle Generation & Validation
+
+### Generation Scripts
+
+- `generate-puzzles.mjs`: Generates new puzzles from the backup file (`puzzles-backup.js`)
+- `verify-puzzles.mjs`: Validates all puzzles meet constraints
+
+### Puzzle Constraints
+
+When generating new puzzles, ensure:
+
+1. **Unique targets within each set**: All 5 puzzles in a set must have different target numbers
+2. **No identical puzzles across sets**: If two puzzles share the same target, they must have different number sets (when sorted)
+3. **Target ranges by puzzle position**:
+   - puzzle1: 10-99 (2-digit, easy)
+   - puzzle2: 10-99 (2-digit, easy+)
+   - puzzle3: 100-500 (3-digit, intermediate)
+   - puzzle4: 100-500 (3-digit, intermediate+)
+   - puzzle5: 200-999 (3-digit, difficult)
+4. **All puzzles must be solvable**: The target must be reachable using the 6 provided numbers with +, -, ×, ÷ operations
+
+### Generation Approach
+
+The `generate-puzzles.mjs` script uses the following strategy:
+
+1. **Read existing puzzles** from `puzzles-backup.js` (the original 3-puzzle structure with `easy`/`intermediate`/`difficult`)
+2. **Generate unique targets** for new puzzles (puzzle2 and puzzle4):
+   - Track used targets in a Set to ensure uniqueness across all sets
+   - Avoid conflicts with existing targets in the same set
+   - Use spreading formulas to distribute targets across the valid range
+3. **Generate solvable number sets**:
+   - Use seeded random for reproducibility: `seededRandom(target * 1000 + setIndex)`
+   - For 2-digit targets: Split target into two addends (a + b = target), fill with helper numbers
+   - For 3-digit targets: Try to find multiplication pairs first (d × q = target where q ≤ 100), fall back to addition
+   - Vary the split strategy based on `setIndex % 3` to create diversity
+   - Rotate through helper number sets based on setIndex
+4. **Shuffle numbers** to avoid predictable patterns
+5. **Map old structure to new**: `easy` → `puzzle1`, new → `puzzle2`, `intermediate` → `puzzle3`, new → `puzzle4`, `difficult` → `puzzle5`
+
+### Solvability Algorithm
+
+The verification script uses recursive backtracking to check if a target is reachable:
+
+```javascript
+function canReachTarget(numbers, target, depth = 0) {
+  if (numbers.some((n) => n === target)) return true;
+  if (numbers.length < 2 || depth > 5) return false;
+
+  for (let i = 0; i < numbers.length; i++) {
+    for (let j = 0; j < numbers.length; j++) {
+      if (i === j) continue;
+      const a = numbers[i],
+        b = numbers[j];
+      const remaining = numbers.filter((_, k) => k !== i && k !== j);
+
+      // Try all valid operations
+      const results = [a + b, a * b];
+      if (a > b) results.push(a - b); // Subtraction only if positive result
+      if (b !== 0 && a % b === 0) results.push(a / b); // Division only if integer result
+
+      for (const result of results) {
+        if (result === target) return true;
+        if (canReachTarget([...remaining, result], target, depth + 1)) return true;
+      }
+    }
+  }
+  return false;
+}
+```
+
+### Running Verification
+
+```bash
+# Verify all puzzles meet constraints
+node verify-puzzles.mjs
+
+# Expected output:
+# ✅ None found - all sets have 5 unique targets
+# ✅ All puzzles with same target have different numbers
+# ✅ All puzzle2 and puzzle4 puzzles are solvable
+```
+
+### Regenerating Puzzles
+
+If you need to regenerate puzzles:
+
+```bash
+# 1. Ensure puzzles-backup.js contains the original 3-puzzle structure
+# 2. Run the generation script
+node generate-puzzles.mjs
+
+# 3. Replace the current puzzles file
+mv puzzles-new.js puzzles.js
+
+# 4. Verify the new puzzles
+node verify-puzzles.mjs
+```
+
+### Data Structure
+
+Each puzzle set in `puzzles.js` follows this structure:
+
+```javascript
+{
+  puzzle1: { target: 24, numbers: [2, 3, 4, 6, 8, 12] },
+  puzzle2: { target: 15, numbers: [3, 7, 5, 2, 4, 6] },
+  puzzle3: { target: 220, numbers: [10, 100, 2, 7, 9, 6] },
+  puzzle4: { target: 150, numbers: [5, 3, 50, 2, 1, 4] },
+  puzzle5: { target: 756, numbers: [7, 9, 12, 25, 50, 100] },
+}
+```
+
 ## Testing Numbers
 
 Default test set: [10, 100, 2, 7, 9, 6] with target answer: 220
