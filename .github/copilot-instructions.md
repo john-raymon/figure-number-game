@@ -85,11 +85,26 @@ The game consists of **5 puzzles** (levels) per daily set. Each puzzle has:
 
 | Puzzle | Target Range | Description         |
 | ------ | ------------ | ------------------- |
-| 1      | 10-99        | Easy (2-digit)      |
-| 2      | 10-99        | Easy+ (2-digit)     |
+| 1      | 40-99        | Easy (2-digit)      |
+| 2      | 40-99        | Easy+ (2-digit)     |
 | 3      | 100-500      | Intermediate        |
 | 4      | 100-500      | Intermediate+       |
 | 5      | 200-999      | Difficult (3-digit) |
+
+### Difficulty Constraints
+
+To ensure puzzles remain challenging, the following constraints are enforced:
+
+| Constraint                   | Value | Applies To       |
+| ---------------------------- | ----- | ---------------- |
+| Minimum target               | 40    | puzzle1, puzzle2 |
+| Maximum single-digit numbers | 3     | puzzle1, puzzle2 |
+
+**Rationale:**
+
+- Targets below 40 are too easy to reach with basic operations
+- Too many single-digit numbers (4+) make puzzles trivially solvable
+- Double-digit helper numbers (10-25) create more interesting arithmetic challenges
 
 ### Progression Rules
 
@@ -125,12 +140,15 @@ When generating new puzzles, ensure:
 1. **Unique targets within each set**: All 5 puzzles in a set must have different target numbers
 2. **No identical puzzles across sets**: If two puzzles share the same target, they must have different number sets (when sorted)
 3. **Target ranges by puzzle position**:
-   - puzzle1: 10-99 (2-digit, easy)
-   - puzzle2: 10-99 (2-digit, easy+)
+   - puzzle1: 40-99 (2-digit, easy)
+   - puzzle2: 40-99 (2-digit, easy+)
    - puzzle3: 100-500 (3-digit, intermediate)
    - puzzle4: 100-500 (3-digit, intermediate+)
    - puzzle5: 200-999 (3-digit, difficult)
 4. **All puzzles must be solvable**: The target must be reachable using the 6 provided numbers with +, -, ×, ÷ operations
+5. **Difficulty constraints for puzzle1/puzzle2**:
+   - Minimum target is 40 (prevents trivially easy puzzles)
+   - Maximum 3 single-digit numbers per puzzle (forces use of double-digit helpers)
 
 ### Generation Approach
 
@@ -141,14 +159,23 @@ The `generate-puzzles.mjs` script uses the following strategy:
    - Track used targets in a Set to ensure uniqueness across all sets
    - Avoid conflicts with existing targets in the same set
    - Use spreading formulas to distribute targets across the valid range
-3. **Generate solvable number sets**:
+3. **Pre-register existing puzzles** to avoid duplicate number sets:
+   - Register puzzle3, puzzle5 numbers before generating new ones
+   - Register puzzle1 only if it will be kept as-is (meets difficulty constraints)
+4. **Generate numbers in phases**:
+   - Phase 1: Generate puzzle2 and puzzle4 numbers first (these have priority)
+   - Phase 2: Generate or regenerate puzzle1 numbers
+5. **Enforce difficulty constraints** for puzzle1/puzzle2:
+   - Regenerate puzzle1 if target < 40 or has > 3 single-digit numbers
+   - Use double-digit helpers (10-25) to limit single-digit count
+   - Check uniqueness before committing to a target
+6. **Generate solvable number sets**:
    - Use seeded random for reproducibility: `seededRandom(target * 1000 + setIndex)`
-   - For 2-digit targets: Split target into two addends (a + b = target), fill with helper numbers
+   - For 2-digit targets: Split target into two addends (a + b = target), fill with double-digit helpers
    - For 3-digit targets: Try to find multiplication pairs first (d × q = target where q ≤ 100), fall back to addition
    - Vary the split strategy based on `setIndex % 3` to create diversity
-   - Rotate through helper number sets based on setIndex
-4. **Shuffle numbers** to avoid predictable patterns
-5. **Map old structure to new**: `easy` → `puzzle1`, new → `puzzle2`, `intermediate` → `puzzle3`, new → `puzzle4`, `difficult` → `puzzle5`
+7. **Shuffle numbers** to avoid predictable patterns
+8. **Map old structure to new**: `easy` → `puzzle1`, new → `puzzle2`, `intermediate` → `puzzle3`, new → `puzzle4`, `difficult` → `puzzle5`
 
 ### Solvability Algorithm
 
