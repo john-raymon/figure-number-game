@@ -131,6 +131,7 @@ export function NumberContainer({
             secondOperandId: null,
             secondOperandPreviousValue: null,
             secondOperandCurrentValue: null,
+            operation: activeOperation.value,
           };
           // if we're here this means this is the second operand for the operation ...
           // if there's an active operation,
@@ -399,6 +400,21 @@ function createOperandsFromNumbers(numbers) {
 function getPuzzleKey(index) {
   const keys = ["puzzle1", "puzzle2", "puzzle3", "puzzle4", "puzzle5"];
   return keys[index];
+}
+
+function getOperationSymbol(operation) {
+  switch (operation) {
+    case "add":
+      return "+";
+    case "subtract":
+      return "−";
+    case "multiply":
+      return "×";
+    case "divide":
+      return "÷";
+    default:
+      return "";
+  }
 }
 
 // function to house star svg
@@ -739,7 +755,7 @@ export function App() {
       {/* <div className="custom_toast">Can't subtract this. Only positive results are allowed. 6-24=-18)</div> */}
       {blockedMessage.value ? <div className="custom_toast">{blockedMessage.value}</div> : null}
 
-      <div className="flex flex-col justify-end items-center grow">
+      <div className="flex flex-col justify-center items-center">
         <div className="puzzle-tabs-container">
           <div className="puzzle-tab-container-filler"></div>
           <div className="puzzle-tabs-inner-wrapper">
@@ -767,127 +783,171 @@ export function App() {
           </div>
           <div className="puzzle-tab-container-filler"></div>
         </div>
+        <div className="split-view-container">
+          <div className="split-view-left-container">
+            <div className="answer-display">
+              <p className="target-answer">{target.value}</p>
+            </div>
 
-        <div className="answer-display">
-          <p className="target-answer">{target.value}</p>
-        </div>
+            <div className="numbers-grid">
+              <div className="grid-item">
+                <NumberContainer
+                  id={0}
+                  activeId={activeId}
+                  operand={allOperands.value[0]}
+                  activeOperation={activeOperation}
+                  allOperands={allOperands}
+                  currentTotal={currentTotal}
+                  operationHistory={operationHistory}
+                  blockedMessage={blockedMessage}
+                  blockedShakeId={blockedShakeId}
+                  blockedShakeTarget={blockedShakeTarget}
+                  blockedShakeLastTime={blockedShakeLastTime}
+                  blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+                  onPuzzleModified={resetCurrentPuzzleStars}
+                />
+              </div>
+              <div className="grid-item">
+                <NumberContainer
+                  id={1}
+                  activeId={activeId}
+                  operand={allOperands.value[1]}
+                  activeOperation={activeOperation}
+                  allOperands={allOperands}
+                  currentTotal={currentTotal}
+                  operationHistory={operationHistory}
+                  blockedMessage={blockedMessage}
+                  blockedShakeId={blockedShakeId}
+                  blockedShakeTarget={blockedShakeTarget}
+                  blockedShakeLastTime={blockedShakeLastTime}
+                  blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+                  onPuzzleModified={resetCurrentPuzzleStars}
+                />
+              </div>
+              <div className="grid-item">
+                <NumberContainer
+                  id={2}
+                  activeId={activeId}
+                  operand={allOperands.value[2]}
+                  activeOperation={activeOperation}
+                  allOperands={allOperands}
+                  currentTotal={currentTotal}
+                  operationHistory={operationHistory}
+                  blockedMessage={blockedMessage}
+                  blockedShakeId={blockedShakeId}
+                  blockedShakeTarget={blockedShakeTarget}
+                  blockedShakeLastTime={blockedShakeLastTime}
+                  blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+                  onPuzzleModified={resetCurrentPuzzleStars}
+                />
+              </div>
+              <div className="grid-item">
+                <NumberContainer
+                  id={3}
+                  activeId={activeId}
+                  operand={allOperands.value[3]}
+                  activeOperation={activeOperation}
+                  allOperands={allOperands}
+                  currentTotal={currentTotal}
+                  operationHistory={operationHistory}
+                  blockedMessage={blockedMessage}
+                  blockedShakeId={blockedShakeId}
+                  blockedShakeTarget={blockedShakeTarget}
+                  blockedShakeLastTime={blockedShakeLastTime}
+                  blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+                  onPuzzleModified={resetCurrentPuzzleStars}
+                />
+              </div>
+              <div className="grid-item">
+                <NumberContainer
+                  id={4}
+                  activeId={activeId}
+                  operand={allOperands.value[4]}
+                  activeOperation={activeOperation}
+                  allOperands={allOperands}
+                  currentTotal={currentTotal}
+                  operationHistory={operationHistory}
+                  blockedMessage={blockedMessage}
+                  blockedShakeId={blockedShakeId}
+                  blockedShakeTarget={blockedShakeTarget}
+                  blockedShakeLastTime={blockedShakeLastTime}
+                  blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+                  onPuzzleModified={resetCurrentPuzzleStars}
+                />
+              </div>
+              <div className="grid-item">
+                <NumberContainer
+                  id={5}
+                  activeId={activeId}
+                  operand={allOperands.value[5]}
+                  activeOperation={activeOperation}
+                  allOperands={allOperands}
+                  currentTotal={currentTotal}
+                  operationHistory={operationHistory}
+                  blockedMessage={blockedMessage}
+                  blockedShakeId={blockedShakeId}
+                  blockedShakeTarget={blockedShakeTarget}
+                  blockedShakeLastTime={blockedShakeLastTime}
+                  blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+                  onPuzzleModified={resetCurrentPuzzleStars}
+                />
+              </div>
+            </div>
 
-        <div className="numbers-grid">
-          <div className="grid-item">
-            <NumberContainer
-              id={0}
-              activeId={activeId}
-              operand={allOperands.value[0]}
-              activeOperation={activeOperation}
-              allOperands={allOperands}
-              currentTotal={currentTotal}
-              operationHistory={operationHistory}
-              blockedMessage={blockedMessage}
-              blockedShakeId={blockedShakeId}
-              blockedShakeTarget={blockedShakeTarget}
-              blockedShakeLastTime={blockedShakeLastTime}
-              blockedShakeQueuedTarget={blockedShakeQueuedTarget}
-              onPuzzleModified={resetCurrentPuzzleStars}
-            />
+            <div className={`undo-button ${operationHistory.value.length ? "enabled" : "disabled"}`}>
+              <div
+                onClick={(e) => {
+                  if (operationHistory.value.length) {
+                    performUndo({ operationHistory, allOperands, activeOperation, activeId });
+                    resetCurrentPuzzleStars();
+                  }
+                }}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="undo-icon" viewBox="0 0 512 512" fill="currentColor">
+                  <path d="M212.333 224.333H12c-6.627 0-12-5.373-12-12V12C0 5.373 5.373 0 12 0h48c6.627 0 12 5.373 12 12v78.112C117.773 39.279 184.26 7.47 258.175 8.007c136.906.994 246.448 111.623 246.157 248.532C504.041 393.258 393.12 504 256.333 504c-64.089 0-122.496-24.313-166.51-64.215-5.099-4.622-5.334-12.554-.467-17.42l33.967-33.967c4.474-4.474 11.662-4.717 16.401-.525C170.76 415.336 211.58 432 256.333 432c97.268 0 176-78.716 176-176 0-97.267-78.716-176-176-176-58.496 0-110.28 28.476-142.274 72.333h98.274c6.627 0 12 5.373 12 12v48c0 6.627-5.373 12-12 12z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <div className="puzzle-status-container">
+              <div className="puzzle-status">
+                <button
+                  onClick={(e) =>
+                    hasExactMatch || (allNumbersUsed && finalStars > 0) || (!allNumbersUsed && canSubmitSelected)
+                      ? submitResult(hasExactMatch ? 3 : finalStars > 0 ? finalStars : selectedOperandStars)
+                      : null
+                  }
+                  className={`submit-button ${
+                    hasExactMatch || (allNumbersUsed && finalStars > 0) || (!allNumbersUsed && canSubmitSelected)
+                      ? "active"
+                      : "disabled"
+                  }`}
+                >
+                  Submit{" "}
+                  {hasExactMatch || (allNumbersUsed && finalStars > 0) || (!allNumbersUsed && canSubmitSelected) ? (
+                    <RepeatedStars
+                      hasExactMatch={hasExactMatch}
+                      finalStars={finalStars}
+                      selectedOperandStars={selectedOperandStars}
+                    />
+                  ) : null}
+                </button>
+              </div>
+            </div>
           </div>
-          <div className="grid-item">
-            <NumberContainer
-              id={1}
-              activeId={activeId}
-              operand={allOperands.value[1]}
-              activeOperation={activeOperation}
-              allOperands={allOperands}
-              currentTotal={currentTotal}
-              operationHistory={operationHistory}
-              blockedMessage={blockedMessage}
-              blockedShakeId={blockedShakeId}
-              blockedShakeTarget={blockedShakeTarget}
-              blockedShakeLastTime={blockedShakeLastTime}
-              blockedShakeQueuedTarget={blockedShakeQueuedTarget}
-              onPuzzleModified={resetCurrentPuzzleStars}
-            />
-          </div>
-          <div className="grid-item">
-            <NumberContainer
-              id={2}
-              activeId={activeId}
-              operand={allOperands.value[2]}
-              activeOperation={activeOperation}
-              allOperands={allOperands}
-              currentTotal={currentTotal}
-              operationHistory={operationHistory}
-              blockedMessage={blockedMessage}
-              blockedShakeId={blockedShakeId}
-              blockedShakeTarget={blockedShakeTarget}
-              blockedShakeLastTime={blockedShakeLastTime}
-              blockedShakeQueuedTarget={blockedShakeQueuedTarget}
-              onPuzzleModified={resetCurrentPuzzleStars}
-            />
-          </div>
-          <div className="grid-item">
-            <NumberContainer
-              id={3}
-              activeId={activeId}
-              operand={allOperands.value[3]}
-              activeOperation={activeOperation}
-              allOperands={allOperands}
-              currentTotal={currentTotal}
-              operationHistory={operationHistory}
-              blockedMessage={blockedMessage}
-              blockedShakeId={blockedShakeId}
-              blockedShakeTarget={blockedShakeTarget}
-              blockedShakeLastTime={blockedShakeLastTime}
-              blockedShakeQueuedTarget={blockedShakeQueuedTarget}
-              onPuzzleModified={resetCurrentPuzzleStars}
-            />
-          </div>
-          <div className="grid-item">
-            <NumberContainer
-              id={4}
-              activeId={activeId}
-              operand={allOperands.value[4]}
-              activeOperation={activeOperation}
-              allOperands={allOperands}
-              currentTotal={currentTotal}
-              operationHistory={operationHistory}
-              blockedMessage={blockedMessage}
-              blockedShakeId={blockedShakeId}
-              blockedShakeTarget={blockedShakeTarget}
-              blockedShakeLastTime={blockedShakeLastTime}
-              blockedShakeQueuedTarget={blockedShakeQueuedTarget}
-              onPuzzleModified={resetCurrentPuzzleStars}
-            />
-          </div>
-          <div className="grid-item">
-            <NumberContainer
-              id={5}
-              activeId={activeId}
-              operand={allOperands.value[5]}
-              activeOperation={activeOperation}
-              allOperands={allOperands}
-              currentTotal={currentTotal}
-              operationHistory={operationHistory}
-              blockedMessage={blockedMessage}
-              blockedShakeId={blockedShakeId}
-              blockedShakeTarget={blockedShakeTarget}
-              blockedShakeLastTime={blockedShakeLastTime}
-              blockedShakeQueuedTarget={blockedShakeQueuedTarget}
-              onPuzzleModified={resetCurrentPuzzleStars}
-            />
-          </div>
-        </div>
-        <div className={`undo-button ${operationHistory.value.length ? "enabled" : "disabled"}`}>
-          <div
-            onClick={(e) => {
-              if (operationHistory.value.length) {
-                performUndo({ operationHistory, allOperands, activeOperation, activeId });
-                resetCurrentPuzzleStars();
-              }
-            }}
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="undo-icon" viewBox="0 0 512 512" fill="currentColor">
-              <path d="M212.333 224.333H12c-6.627 0-12-5.373-12-12V12C0 5.373 5.373 0 12 0h48c6.627 0 12 5.373 12 12v78.112C117.773 39.279 184.26 7.47 258.175 8.007c136.906.994 246.448 111.623 246.157 248.532C504.041 393.258 393.12 504 256.333 504c-64.089 0-122.496-24.313-166.51-64.215-5.099-4.622-5.334-12.554-.467-17.42l33.967-33.967c4.474-4.474 11.662-4.717 16.401-.525C170.76 415.336 211.58 432 256.333 432c97.268 0 176-78.716 176-176 0-97.267-78.716-176-176-176-58.496 0-110.28 28.476-142.274 72.333h98.274c6.627 0 12 5.373 12 12v48c0 6.627-5.373 12-12 12z"></path>
-            </svg>
+          <div className="split-view-right-container">
+            <div className="your-operations-container">
+              <p>Completed operations will appear here.</p>
+
+              <div className="operations-sequence">
+                {operationHistory.value.map((entry, index) => (
+                  <p key={`${entry.firstOperandId}-${entry.secondOperandId}-${index}`}>
+                    {entry.firstOperandValue} {getOperationSymbol(entry.operation)} {entry.secondOperandPreviousValue} ={" "}
+                    {entry.secondOperandCurrentValue}
+                  </p>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -946,32 +1006,6 @@ export function App() {
           </div>
         </div>
       ) : null}
-
-      <div className="puzzle-status-container">
-        <div className="puzzle-status">
-          <button
-            onClick={(e) =>
-              hasExactMatch || (allNumbersUsed && finalStars > 0) || (!allNumbersUsed && canSubmitSelected)
-                ? submitResult(hasExactMatch ? 3 : finalStars > 0 ? finalStars : selectedOperandStars)
-                : null
-            }
-            className={`submit-button ${
-              hasExactMatch || (allNumbersUsed && finalStars > 0) || (!allNumbersUsed && canSubmitSelected)
-                ? "active"
-                : "disabled"
-            }`}
-          >
-            Submit{" "}
-            {hasExactMatch || (allNumbersUsed && finalStars > 0) || (!allNumbersUsed && canSubmitSelected) ? (
-              <RepeatedStars
-                hasExactMatch={hasExactMatch}
-                finalStars={finalStars}
-                selectedOperandStars={selectedOperandStars}
-              />
-            ) : null}
-          </button>
-        </div>
-      </div>
     </div>
   );
 }

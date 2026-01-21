@@ -38,11 +38,49 @@ body {
   --undo-icon-size: calc(1rem * var(--scale));
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 1280px) {
   :root {
     --scale: 1.5;
   }
 }
+
+.split-view-container {
+  @apply flex flex-col w-full md:flex-row justify-center items-center;
+}
+
+.split-view-left-container {
+  @apply flex flex-col sm:w-[50%];
+}
+
+.split-view-right-container {
+  @apply hidden md:flex h-full md:min-w-[50%];
+}
+
+.your-operations-container {
+  @apply border-[0.075rem] border-gray-300 rounded-2xl h-full sm:w-[90%] lg:w-[80%];
+  padding: calc(1.5em * var(--scale)) calc(2.5rem * var(--scale));
+  & p {
+    &:first-child {
+      margin-top: calc(0.5rem * var(--scale));
+    }
+    font-size: calc(0.75rem * var(--scale));
+    line-height: 1;
+    margin-bottom: calc(0.75rem * var(--scale));
+
+    /* p tags that has a parent with a class of operations-sequence */
+    .operations-sequence & {
+      @apply font-light inline-flex border-b-[0.075rem] border-gray-300 pb-2 w-auto pr-8;
+    }
+  }
+
+  .operations-sequence {
+    @apply inline-flex flex-col;
+  }
+}
+
+/* .split-view-right-container {
+    padding-left: calc(2rem * var(--scale));
+  } */
 
 .puzzle-tab-earned-stars {
   @apply flex items-center justify-center;
@@ -196,7 +234,7 @@ body {
 
 .puzzle-status-container {
   @apply flex justify-center w-full;
-  flex-grow: 1;
+  /* flex-grow: 1; */
 }
 
 .puzzle-status {
