@@ -7,7 +7,7 @@
  * - Graceful error handling for corrupted data
  */
 
-const STORAGE_KEY_PREFIX = "noomer_game";
+const STORAGE_KEY_PREFIX = "figure_game";
 const STORAGE_VERSION = 2;
 
 /**
