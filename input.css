@@ -75,7 +75,18 @@ body {
 }
 
 .puzzle-tab-container:not(.active) {
-  @apply inset-shadow-xs;
+  @apply relative inset-shadow-xs;
+
+  &:before {
+    @apply absolute;
+    content: "";
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    @apply bg-gray-100/50;
+    z-index: 10;
+  }
 }
 
 .puzzle-tab-container-filler {
