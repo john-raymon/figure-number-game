@@ -1,11 +1,6 @@
 import { useSignal } from "@preact/signals";
 import { getPuzzleSet } from "./puzzles.js";
 
-// Set to true to preview all puzzle status UI variants for design purposes
-const DEV_MODE = true;
-// Which variant to show in DEV_MODE (1-8)
-const VARIANT_TO_SHOW = 1;
-
 /** TODO:
  * - inactivate an operation that's blocked once the toast message disappears, this makes for a smoother ux
  * - whenever a number is greater than 4 digits, reduce the font size to fit within the container better
@@ -231,7 +226,7 @@ export function NumberContainer({
           >
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="operation-icon">
               <circle cx="12" cy="4" r="2.5" fill="currentColor" />
-              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
               <circle cx="12" cy="20" r="2.5" fill="currentColor" />
             </svg>
           </div>
@@ -242,8 +237,8 @@ export function NumberContainer({
             onClick={(e) => (activeOperation.value = activeOperation.value == "multiply" ? null : "multiply")}
           >
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="operation-icon">
-              <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-              <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+              <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
             </svg>
           </div>
         </div>
@@ -253,7 +248,7 @@ export function NumberContainer({
             onClick={(e) => (activeOperation.value = activeOperation.value == "subtract" ? null : "subtract")}
           >
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="operation-icon">
-              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
             </svg>
           </div>
         </div>
@@ -263,8 +258,8 @@ export function NumberContainer({
             onClick={(e) => (activeOperation.value = activeOperation.value == "add" ? null : "add")}
           >
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="operation-icon">
-              <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+              <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
             </svg>
           </div>
         </div>
@@ -362,18 +357,47 @@ function getPuzzleDifficultyKey(index) {
 // function to house star svg
 function StarIcon() {
   return (
-    <div className="w-10 h-10">
+    <div className="w-14 h-14">
       <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 -0.5 25 25" fill="none">
         <path
-          fillRule="evenodd"
-          clipRule="evenodd"
+          fill-rule="evenodd"
+          clip-rule="evenodd"
           d="M14.349 8.515L12.5 5L10.651 8.515C10.5204 8.77186 10.3313 8.99449 10.099 9.165C9.86556 9.33638 9.59543 9.45107 9.31 9.5L5.5 10.247L8.16 13.428C8.52377 13.8267 8.69542 14.3643 8.63 14.9L8.124 19L11.632 17.3C11.9026 17.1689 12.1993 17.1006 12.5 17.1C12.7821 17.1009 13.0599 17.1694 13.31 17.3L16.9 18.895L16.394 14.844C16.33 14.3095 16.502 13.7736 16.865 13.376L19.5 10.247L15.69 9.5C15.4042 9.45122 15.1337 9.33652 14.9 9.165C14.6681 8.99438 14.4793 8.77175 14.349 8.515Z"
           stroke="#000000"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
         />
       </svg>
+    </div>
+  );
+}
+
+function YellowStarIcon({ containerClasses, starFillColor = "#ffcb45", strokeColor = "#ffcb45", strokeWidth = "1.5" }) {
+  return (
+    <div className={containerClasses}>
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="4.5 4 16 16" fill={starFillColor}>
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M14.349 8.515L12.5 5L10.651 8.515C10.5204 8.77186 10.3313 8.99449 10.099 9.165C9.86556 9.33638 9.59543 9.45107 9.31 9.5L5.5 10.247L8.16 13.428C8.52377 13.8267 8.69542 14.3643 8.63 14.9L8.124 19L11.632 17.3C11.9026 17.1689 12.1993 17.1006 12.5 17.1C12.7821 17.1009 13.0599 17.1694 13.31 17.3L16.9 18.895L16.394 14.844C16.33 14.3095 16.502 13.7736 16.865 13.376L19.5 10.247L15.69 9.5C15.4042 9.45122 15.1337 9.33652 14.9 9.165C14.6681 8.99438 14.4793 8.77175 14.349 8.515Z"
+          stroke={strokeColor}
+          stroke-width={strokeWidth}
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
+function RepeatedStars({ hasExactMatch, finalStars, selectedOperandStars }) {
+  const starCount = hasExactMatch ? 3 : finalStars > 0 ? finalStars : selectedOperandStars;
+  return (
+    <div className="flex pl-2">
+      {Array.from({ length: starCount }, (_, i) => (
+        <StarIcon key={i} />
+      ))}
     </div>
   );
 }
@@ -386,10 +410,21 @@ export function App() {
   const currentPuzzleIndex = useSignal(0); // 0 = easy, 1 = intermediate, 2 = difficult
   const starsEarned = useSignal([0, 0, 0]); // Stars earned per puzzle
   const gameCompleted = useSignal(false); // True when all 3 puzzles are done
+  const showCompletedPopup = useSignal(false); // Controls visibility of game completed popup
+  const showExactMatchPopup = useSignal(false); // Controls visibility of exact match popup
+
+  // Per-puzzle state storage - stores { allOperands, operationHistory } for each puzzle
+  const puzzleStates = useSignal([null, null, null]);
 
   // Get current puzzle data
   const getCurrentPuzzle = () => {
     const difficultyKey = getPuzzleDifficultyKey(currentPuzzleIndex.value);
+    return puzzleSet[difficultyKey];
+  };
+
+  // Helper to get puzzle by index
+  const getPuzzleByIndex = (index) => {
+    const difficultyKey = getPuzzleDifficultyKey(index);
     return puzzleSet[difficultyKey];
   };
 
@@ -411,6 +446,50 @@ export function App() {
 
   const operationHistory = useSignal([]);
 
+  // Save current puzzle state to puzzleStates
+  const saveCurrentPuzzleState = () => {
+    const newPuzzleStates = [...puzzleStates.value];
+    newPuzzleStates[currentPuzzleIndex.value] = {
+      allOperands: JSON.parse(JSON.stringify(allOperands.value)), // Deep clone
+      operationHistory: JSON.parse(JSON.stringify(operationHistory.value)), // Deep clone
+    };
+    puzzleStates.value = newPuzzleStates;
+  };
+
+  // Load puzzle state from puzzleStates (or initialize fresh if none exists)
+  const loadPuzzleState = (index) => {
+    const savedState = puzzleStates.value[index];
+    const puzzle = getPuzzleByIndex(index);
+    target.value = puzzle.target;
+
+    if (savedState) {
+      // Restore saved state
+      allOperands.value = savedState.allOperands;
+      operationHistory.value = savedState.operationHistory;
+    } else {
+      // Initialize fresh state for this puzzle
+      allOperands.value = createOperandsFromNumbers(puzzle.numbers);
+      operationHistory.value = [];
+    }
+
+    // Clear UI state
+    activeId.value = null;
+    activeOperation.value = null;
+    showExactMatchPopup.value = false; // Hide popup when switching puzzles
+  };
+
+  // Switch to a specific puzzle by index
+  const switchToPuzzle = (index) => {
+    if (index === currentPuzzleIndex.value) return; // Already on this puzzle
+
+    // Save current puzzle state before switching
+    saveCurrentPuzzleState();
+
+    // Switch to new puzzle
+    currentPuzzleIndex.value = index;
+    loadPuzzleState(index);
+  };
+
   // Reset current puzzle (undo all moves)
   const resetCurrentPuzzle = () => {
     const puzzle = getCurrentPuzzle();
@@ -423,16 +502,14 @@ export function App() {
   // Load next puzzle
   const loadNextPuzzle = () => {
     if (currentPuzzleIndex.value < 2) {
+      // Save current puzzle state before moving to next
+      saveCurrentPuzzleState();
+
       currentPuzzleIndex.value += 1;
-      const difficultyKey = getPuzzleDifficultyKey(currentPuzzleIndex.value);
-      const puzzle = puzzleSet[difficultyKey];
-      target.value = puzzle.target;
-      allOperands.value = createOperandsFromNumbers(puzzle.numbers);
-      operationHistory.value = [];
-      activeId.value = null;
-      activeOperation.value = null;
+      loadPuzzleState(currentPuzzleIndex.value);
     } else {
       gameCompleted.value = true;
+      showCompletedPopup.value = true;
     }
   };
 
@@ -483,6 +560,10 @@ export function App() {
         if (calculateStars(value, target.value) === 3) {
           hasExactMatch = true;
           exactMatchValue = value;
+          // Auto-show popup when exact match is first achieved
+          if (!showExactMatchPopup.value && starsEarned.value[currentPuzzleIndex.value] < 3) {
+            showExactMatchPopup.value = true;
+          }
           break;
         }
       }
@@ -490,12 +571,104 @@ export function App() {
   }
 
   const isLastPuzzle = currentPuzzleIndex.value === 2;
+  // TODO: add solutions to popup model when exact match
+  // TODO: add popup modal for submitted results that are not exact matches
+  // TODO: add tabs selection for each puzzle in the set
+  // TODO: add logic to load in puzzle set by date
+  // TODO: extend puzzle set amount beyond 3 puzzles
+  // TODO: add ability to persist game state in local storage or cookies via account
 
   return (
     <div className="mx-auto w-full flex flex-col justify-center h-screen">
       {/* <div className="custom_toast">Can't subtract this. Only positive results are allowed. 6-24=-18)</div> */}
       {blockedMessage.value ? <div className="custom_toast">{blockedMessage.value}</div> : null}
+
       <div className="flex flex-col justify-end items-center grow">
+        <div className="puzzle-tabs-container">
+          <div className="puzzle-tab-container-filler"></div>
+          <div className="puzzle-tabs-inner-wrapper">
+            <div
+              className={`puzzle-tab-container ${currentPuzzleIndex.value === 0 ? "active" : ""}`}
+              onClick={() => switchToPuzzle(0)}
+            >
+              <p className="puzzle-tab-target-number">{puzzleSet.easy.target}</p>
+              <div className="puzzle-tab-earned-stars">
+                <div className="flex flex-row">
+                  {starsEarned.value[0] > 0 ? (
+                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                  ) : (
+                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                  )}
+
+                  {starsEarned.value[0] > 1 ? (
+                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                  ) : (
+                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                  )}
+                  {starsEarned.value[0] > 2 ? (
+                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                  ) : (
+                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                  )}
+                </div>
+              </div>
+            </div>
+            <div
+              className={`puzzle-tab-container ${currentPuzzleIndex.value === 1 ? "active" : ""}`}
+              onClick={() => switchToPuzzle(1)}
+            >
+              <p className="puzzle-tab-target-number">{puzzleSet.intermediate.target}</p>
+              <div className="puzzle-tab-earned-stars">
+                <div className="flex flex-row">
+                  {starsEarned.value[1] > 0 ? (
+                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                  ) : (
+                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                  )}
+
+                  {starsEarned.value[1] > 1 ? (
+                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                  ) : (
+                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                  )}
+                  {starsEarned.value[1] > 2 ? (
+                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                  ) : (
+                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                  )}
+                </div>
+              </div>
+            </div>
+            <div
+              className={`puzzle-tab-container ${currentPuzzleIndex.value === 2 ? "active" : ""}`}
+              onClick={() => switchToPuzzle(2)}
+            >
+              <p className="puzzle-tab-target-number">{puzzleSet.difficult.target}</p>
+              <div className="puzzle-tab-earned-stars">
+                <div className="flex flex-row">
+                  {starsEarned.value[2] > 0 ? (
+                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                  ) : (
+                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                  )}
+
+                  {starsEarned.value[2] > 1 ? (
+                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                  ) : (
+                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                  )}
+                  {starsEarned.value[2] > 2 ? (
+                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                  ) : (
+                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="puzzle-tab-container-filler"></div>
+        </div>
+
         <div className="answer-display">
           <p className="target-answer">{target.value}</p>
         </div>
@@ -612,74 +785,80 @@ export function App() {
           </div>
         </div>
       </div>
-      <div className="puzzle-status-container">
-        {DEV_MODE ? (
-          <div className="puzzle-status">
-            <button className="submit-button active">
-              Submit <StarIcon />
+
+      {showExactMatchPopup.value && hasExactMatch ? (
+        <div class="popup-overlay">
+          <div className="popup-inner-container">
+            <p>🎯 Great job! You reached an exact match!</p>
+            <div class="flex flex-row justify-center items-center space-x-4">
+              <YellowStarIcon containerClasses="w-[8rem] h-[8rem]" />
+              <YellowStarIcon containerClasses="w-[8rem] h-[8rem]" />
+              <YellowStarIcon containerClasses="w-[8rem] h-[8rem]" />
+            </div>
+            <div>
+              <p>Target: {target.value}</p>
+              <p>You got: {exactMatchValue}</p>
+              <p>Difference: {Math.abs(target.value - exactMatchValue)}</p>
+            </div>
+            <div className="flex flex-col space-y-4">
+              {!isLastPuzzle ? (
+                <button
+                  class="submit-button next-puzzle"
+                  onClick={() => {
+                    showExactMatchPopup.value = false;
+                    submitResult(3);
+                  }}
+                >
+                  Next Puzzle
+                </button>
+              ) : null}
+              <button class="submit-button next-puzzle" onClick={() => (showExactMatchPopup.value = false)}>
+                Back to Puzzles
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Game completed - show final summary */}
+      {showCompletedPopup.value ? (
+        <div class="popup-overlay">
+          <div className="popup-inner-container">
+            <p>
+              You completed today's puzzles and earned {starsEarned.value.reduce((a, b) => a + b, 0)} stars out of 9!
+            </p>
+            <p>Come back tomorrow for the next set of puzzles!</p>
+            <button class="submit-button next-puzzle" onClick={() => (showCompletedPopup.value = false)}>
+              Back to Puzzles
             </button>
           </div>
-        ) : (
-          <>
-            {/* Game completed - show final summary */}
-            {gameCompleted.value ? (
-              <div className="puzzle-status">
-                <p>🎉 Congratulations! You completed today's puzzles!</p>
-                <p>
-                  Results: {"⭐".repeat(starsEarned.value[0])}
-                  {starsEarned.value[0] === 0 ? "☆" : ""} |{"⭐".repeat(starsEarned.value[1])}
-                  {starsEarned.value[1] === 0 ? "☆" : ""} |{"⭐".repeat(starsEarned.value[2])}
-                  {starsEarned.value[2] === 0 ? "☆" : ""}
-                </p>
-                <p>Total: {"⭐".repeat(starsEarned.value.reduce((a, b) => a + b, 0))} / 9</p>
-                <p>Come back tomorrow for the next set of puzzles!</p>
-              </div>
+        </div>
+      ) : null}
+
+      <div className="puzzle-status-container">
+        <div className="puzzle-status">
+          <button
+            onClick={(e) =>
+              hasExactMatch || (allNumbersUsed && finalStars > 0) || (!allNumbersUsed && canSubmitSelected)
+                ? submitResult(hasExactMatch ? 3 : finalStars > 0 ? finalStars : selectedOperandStars)
+                : null
+            }
+            className={`submit-button ${
+              hasExactMatch || (allNumbersUsed && finalStars > 0) || (!allNumbersUsed && canSubmitSelected)
+                ? "active"
+                : "disabled"
+            }`}
+          >
+            Submit{" "}
+            {hasExactMatch || (allNumbersUsed && finalStars > 0) || (!allNumbersUsed && canSubmitSelected) ? (
+              <RepeatedStars
+                hasExactMatch={hasExactMatch}
+                finalStars={finalStars}
+                selectedOperandStars={selectedOperandStars}
+              />
             ) : null}
-            {/* Exact match achieved (3 stars) - show celebration and continue */}
-            {!gameCompleted.value && hasExactMatch ? (
-              <div className="puzzle-status">
-                <p>🎯 Great job! You reached an exact match!</p>
-                <p>{"⭐⭐⭐"}</p>
-                {!isLastPuzzle ? (
-                  <button onClick={() => submitResult(3)}>Continue to Next Puzzle</button>
-                ) : (
-                  <button onClick={() => submitResult(3)}>Complete</button>
-                )}
-              </div>
-            ) : null}
-            {/* All numbers used - show result based on stars */}
-            {!gameCompleted.value && !hasExactMatch && allNumbersUsed ? (
-              finalStars > 0 ? (
-                <div className="puzzle-status">
-                  <p>🎉 Puzzle complete!</p>
-                  <p>{"⭐".repeat(finalStars)}</p>
-                  {!isLastPuzzle ? (
-                    <button onClick={() => submitResult(finalStars)}>Continue to Next Puzzle</button>
-                  ) : (
-                    <button onClick={() => submitResult(finalStars)}>Complete</button>
-                  )}
-                </div>
-              ) : (
-                <div className="puzzle-status">
-                  <p>😅 Oops, not close enough. Try again!</p>
-                  <p>
-                    Your result: {finalValue} (Target: {target.value})
-                  </p>
-                  <button onClick={resetCurrentPuzzle}>Try Again</button>
-                </div>
-              )
-            ) : null}
-            {/* Selected number can be submitted for stars (not all numbers used, not exact match) */}
-            {!gameCompleted.value && !hasExactMatch && !allNumbersUsed && canSubmitSelected ? (
-              <div className="puzzle-status">
-                <p>
-                  Submit {selectedOperandValue} for {"⭐".repeat(selectedOperandStars)}?
-                </p>
-                <button onClick={() => submitResult(selectedOperandStars)}>Submit</button>
-              </div>
-            ) : null}
-          </>
-        )}
+          </button>
+        </div>
       </div>
     </div>
   );
