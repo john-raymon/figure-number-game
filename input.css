@@ -33,7 +33,7 @@ body {
   --target-text-size: calc(2rem * var(--scale));
   --number-text-size: calc(1.5rem * var(--scale));
   --number-padding: calc(0.25rem * var(--scale));
-  --answer-padding-y: calc(2.5rem * var(--scale));
+  --answer-padding-y: calc(1.25rem * var(--scale));
   --undo-margin-top: calc(3rem * var(--scale));
   --undo-icon-size: calc(1rem * var(--scale));
 }
@@ -57,7 +57,7 @@ body {
 .puzzle-tabs-container {
   @apply w-full flex items-end justify-center;
 
-  margin-bottom: calc(2rem * var(--scale));
+  margin-bottom: calc(2.5rem * var(--scale));
 }
 
 .puzzle-tabs-inner-wrapper {
@@ -204,7 +204,7 @@ body {
   height: var(--number-container-size);
   margin-left: var(--number-container-margin);
   margin-right: var(--number-container-margin);
-  border-width: calc(0.125rem * var(--scale));
+  border-width: calc(0.15rem * var(--scale));
   z-index: 20;
 }
 
@@ -280,7 +280,7 @@ body {
 }
 
 .target-answer {
-  @apply font-extrabold;
+  @apply font-black;
   font-size: var(--target-text-size);
 }
 
