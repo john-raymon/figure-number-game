@@ -1,5 +1,7 @@
 import { useSignal } from "@preact/signals";
+import { useEffect } from "preact/hooks";
 import { getPuzzleSet } from "./puzzles.js";
+import { saveGameState, loadGameState } from "./storage.js";
 
 /** TODO:
  * - inactivate an operation that's blocked once the toast message disappears, this makes for a smoother ux
@@ -407,19 +409,29 @@ function RepeatedStars({ hasExactMatch, finalStars, selectedOperandStars }) {
 }
 
 export function App() {
-  // Load the first puzzle set (index 0) - later will be date-based
-  const puzzleSet = getPuzzleSet(0);
+  // Puzzle set index (will be date-based in the future)
+  const puzzleSetIndex = 0;
+  const puzzleSet = getPuzzleSet(puzzleSetIndex);
 
-  // Puzzle progression state
-  const currentPuzzleIndex = useSignal(0); // 0 = easy, 1 = intermediate, 2 = difficult
-  const starsEarned = useSignal([0, 0, 0]); // Stars earned per puzzle
-  const gameCompleted = useSignal(false); // True when all 3 puzzles are done
+  // Load saved state from local storage (or null if none exists)
+  const savedState = loadGameState(puzzleSetIndex);
+
+  // Puzzle progression state (initialize from saved state if available)
+  const currentPuzzleIndex = useSignal(savedState?.currentPuzzleIndex ?? 0);
+  const starsEarned = useSignal(savedState?.starsEarned ?? [0, 0, 0]);
+  const gameCompleted = useSignal(savedState?.gameCompleted ?? false);
   const showCompletedPopup = useSignal(false); // Controls visibility of game completed popup
   const showExactMatchPopup = useSignal(false); // Controls visibility of exact match popup
-  const exactMatchPopupDismissed = useSignal(false); // Tracks if user dismissed the popup for current puzzle
 
-  // Per-puzzle state storage - stores { allOperands, operationHistory } for each puzzle
-  const puzzleStates = useSignal([null, null, null]);
+  // Per-puzzle state storage (initialize from saved state if available)
+  const puzzleStates = useSignal(savedState?.puzzleStates ?? [null, null, null]);
+
+  // Get initial exactMatchPopupDismissed from saved puzzle state
+  const getInitialPopupDismissed = () => {
+    const savedPuzzleState = savedState?.puzzleStates?.[savedState?.currentPuzzleIndex ?? 0];
+    return savedPuzzleState?.exactMatchPopupDismissed ?? false;
+  };
+  const exactMatchPopupDismissed = useSignal(getInitialPopupDismissed());
 
   // Get current puzzle data
   const getCurrentPuzzle = () => {
@@ -433,13 +445,37 @@ export function App() {
     return puzzleSet[difficultyKey];
   };
 
-  // Initialize with first puzzle
-  const initialPuzzle = getCurrentPuzzle();
-  const target = useSignal(initialPuzzle.target);
-  const allOperands = useSignal(createOperandsFromNumbers(initialPuzzle.numbers));
+  // Initialize current puzzle state
+  const getInitialPuzzleState = () => {
+    const savedPuzzleState = savedState?.puzzleStates?.[currentPuzzleIndex.value];
+    const puzzle = getCurrentPuzzle();
+
+    if (savedPuzzleState) {
+      return {
+        target: puzzle.target,
+        allOperands: savedPuzzleState.allOperands,
+        operationHistory: savedPuzzleState.operationHistory,
+        activeId: savedPuzzleState.submittedActiveId ?? null,
+        exactMatchPopupDismissed: savedPuzzleState.exactMatchPopupDismissed ?? false,
+      };
+    }
+
+    return {
+      target: puzzle.target,
+      allOperands: createOperandsFromNumbers(puzzle.numbers),
+      operationHistory: [],
+      activeId: null,
+      exactMatchPopupDismissed: false,
+    };
+  };
+
+  const initialState = getInitialPuzzleState();
+  const target = useSignal(initialState.target);
+  const allOperands = useSignal(initialState.allOperands);
+  const operationHistory = useSignal(initialState.operationHistory);
 
   const currentTotal = useSignal(0);
-  const activeId = useSignal(null);
+  const activeId = useSignal(initialState.activeId);
   const activeOperation = useSignal(null);
   const blockedMessage = useSignal(null);
   const blockedShakeId = useSignal(0);
@@ -449,7 +485,7 @@ export function App() {
   // single queued target id to rerun a shake once the current finishes
   const blockedShakeQueuedTarget = useSignal(null);
 
-  const operationHistory = useSignal([]);
+  // Note: exactMatchPopupDismissed is initialized from initialState in the useSignal declaration above
 
   // Save current puzzle state to puzzleStates
   const saveCurrentPuzzleState = () => {
@@ -463,25 +499,54 @@ export function App() {
     puzzleStates.value = newPuzzleStates;
   };
 
+  // Persist game state to local storage
+  const persistToStorage = () => {
+    // First save current puzzle state to puzzleStates
+    saveCurrentPuzzleState();
+
+    // Then persist to local storage
+    saveGameState(puzzleSetIndex, {
+      currentPuzzleIndex: currentPuzzleIndex.value,
+      starsEarned: starsEarned.value,
+      gameCompleted: gameCompleted.value,
+      puzzleStates: puzzleStates.value,
+    });
+  };
+
+  // Auto-save when key state changes
+  useEffect(() => {
+    persistToStorage();
+  }, [starsEarned.value, gameCompleted.value, currentPuzzleIndex.value]);
+
+  // Save on page unload (handles refresh and close)
+  useEffect(() => {
+    const handleBeforeUnload = () => {
+      persistToStorage();
+    };
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, []);
+
   // Load puzzle state from puzzleStates (or initialize fresh if none exists)
   const loadPuzzleState = (index) => {
-    const savedState = puzzleStates.value[index];
+    const savedPuzzleState = puzzleStates.value[index];
     const puzzle = getPuzzleByIndex(index);
     target.value = puzzle.target;
 
-    if (savedState) {
+    if (savedPuzzleState) {
       // Restore saved state
-      allOperands.value = savedState.allOperands;
-      operationHistory.value = savedState.operationHistory;
+      allOperands.value = savedPuzzleState.allOperands;
+      operationHistory.value = savedPuzzleState.operationHistory;
       // If puzzle has stars earned, restore the submitted number as selected
-      if (starsEarned.value[index] > 0 && savedState.submittedActiveId !== undefined) {
-        activeId.value = savedState.submittedActiveId;
+      if (starsEarned.value[index] > 0 && savedPuzzleState.submittedActiveId !== undefined) {
+        activeId.value = savedPuzzleState.submittedActiveId;
       } else {
         activeId.value = null;
       }
       activeOperation.value = null;
       // Restore popup dismissed state
-      exactMatchPopupDismissed.value = savedState.exactMatchPopupDismissed || false;
+      exactMatchPopupDismissed.value = savedPuzzleState.exactMatchPopupDismissed || false;
     } else {
       // Initialize fresh state for this puzzle
       allOperands.value = createOperandsFromNumbers(puzzle.numbers);
