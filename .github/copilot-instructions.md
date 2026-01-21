@@ -2,7 +2,12 @@
 
 ## Project Overview
 
-Figure is a game where 6 numbers are combined using basic arithmetic operations (addition, subtraction, multiplication, division) to reach a target number. The UI allows users to select numbers and operations interactively, with visual feedback and an operation history.
+Figure is a free daily number puzzle game inspired by:
+
+- **NYTimes Digits** - The cancelled New York Times math puzzle game (2023)
+- **Countdown** - The British TV game show's "numbers round" segment
+
+Players combine 6 numbers using basic arithmetic operations (addition, subtraction, multiplication, division) to reach a target number. The UI allows users to select numbers and operations interactively, with visual feedback and an operation history.
 
 ## Architecture
 
