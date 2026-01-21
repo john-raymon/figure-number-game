@@ -70,6 +70,7 @@ export function NumberContainer({
   blockedShakeTarget,
   blockedShakeLastTime,
   blockedShakeQueuedTarget,
+  onPuzzleModified,
 }) {
   const isOpen = activeId.value === id;
   const isVoid = allOperands.value[id].isVoid;
@@ -164,6 +165,9 @@ export function NumberContainer({
             activeId.value = id; // TODO: or maybe should I make the second operand group the new activeID, so that it's highlighted, as the most recent new value
 
             operationHistory.value = [...operationHistory.value, historyEntry];
+
+            // Reset stars when puzzle is modified
+            if (onPuzzleModified) onPuzzleModified();
           } else {
             // Operation was blocked: trigger shake without interrupting an active shake.
             const target = activeId.value;
@@ -412,6 +416,7 @@ export function App() {
   const gameCompleted = useSignal(false); // True when all 3 puzzles are done
   const showCompletedPopup = useSignal(false); // Controls visibility of game completed popup
   const showExactMatchPopup = useSignal(false); // Controls visibility of exact match popup
+  const exactMatchPopupDismissed = useSignal(false); // Tracks if user dismissed the popup for current puzzle
 
   // Per-puzzle state storage - stores { allOperands, operationHistory } for each puzzle
   const puzzleStates = useSignal([null, null, null]);
@@ -476,6 +481,7 @@ export function App() {
     activeId.value = null;
     activeOperation.value = null;
     showExactMatchPopup.value = false; // Hide popup when switching puzzles
+    exactMatchPopupDismissed.value = false; // Reset dismissed state for new puzzle
   };
 
   // Switch to a specific puzzle by index
@@ -499,6 +505,13 @@ export function App() {
     activeOperation.value = null;
   };
 
+  // Reset stars for current puzzle (called when puzzle state is modified)
+  const resetCurrentPuzzleStars = () => {
+    const newStarsEarned = [...starsEarned.value];
+    newStarsEarned[currentPuzzleIndex.value] = 0;
+    starsEarned.value = newStarsEarned;
+  };
+
   // Load next puzzle
   const loadNextPuzzle = () => {
     if (currentPuzzleIndex.value < 2) {
@@ -513,10 +526,10 @@ export function App() {
     }
   };
 
-  // Submit current result
+  // Submit current result (overwrites previous score for this puzzle)
   const submitResult = (stars) => {
     const newStarsEarned = [...starsEarned.value];
-    newStarsEarned[currentPuzzleIndex.value] = Math.max(newStarsEarned[currentPuzzleIndex.value], stars);
+    newStarsEarned[currentPuzzleIndex.value] = stars;
     starsEarned.value = newStarsEarned;
     loadNextPuzzle();
   };
@@ -560,8 +573,12 @@ export function App() {
         if (calculateStars(value, target.value) === 3) {
           hasExactMatch = true;
           exactMatchValue = value;
-          // Auto-show popup when exact match is first achieved
-          if (!showExactMatchPopup.value && starsEarned.value[currentPuzzleIndex.value] < 3) {
+          // Auto-show popup when exact match is first achieved (only if not already dismissed)
+          if (
+            !showExactMatchPopup.value &&
+            !exactMatchPopupDismissed.value &&
+            starsEarned.value[currentPuzzleIndex.value] < 3
+          ) {
             showExactMatchPopup.value = true;
           }
           break;
@@ -688,6 +705,7 @@ export function App() {
               blockedShakeTarget={blockedShakeTarget}
               blockedShakeLastTime={blockedShakeLastTime}
               blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+              onPuzzleModified={resetCurrentPuzzleStars}
             />
           </div>
           <div className="grid-item">
@@ -704,6 +722,7 @@ export function App() {
               blockedShakeTarget={blockedShakeTarget}
               blockedShakeLastTime={blockedShakeLastTime}
               blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+              onPuzzleModified={resetCurrentPuzzleStars}
             />
           </div>
           <div className="grid-item">
@@ -720,6 +739,7 @@ export function App() {
               blockedShakeTarget={blockedShakeTarget}
               blockedShakeLastTime={blockedShakeLastTime}
               blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+              onPuzzleModified={resetCurrentPuzzleStars}
             />
           </div>
           <div className="grid-item">
@@ -736,6 +756,7 @@ export function App() {
               blockedShakeTarget={blockedShakeTarget}
               blockedShakeLastTime={blockedShakeLastTime}
               blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+              onPuzzleModified={resetCurrentPuzzleStars}
             />
           </div>
           <div className="grid-item">
@@ -752,6 +773,7 @@ export function App() {
               blockedShakeTarget={blockedShakeTarget}
               blockedShakeLastTime={blockedShakeLastTime}
               blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+              onPuzzleModified={resetCurrentPuzzleStars}
             />
           </div>
           <div className="grid-item">
@@ -768,6 +790,7 @@ export function App() {
               blockedShakeTarget={blockedShakeTarget}
               blockedShakeLastTime={blockedShakeLastTime}
               blockedShakeQueuedTarget={blockedShakeQueuedTarget}
+              onPuzzleModified={resetCurrentPuzzleStars}
             />
           </div>
         </div>
@@ -776,6 +799,7 @@ export function App() {
             onClick={(e) => {
               if (operationHistory.value.length) {
                 performUndo({ operationHistory, allOperands, activeOperation, activeId });
+                resetCurrentPuzzleStars();
               }
             }}
           >
@@ -801,18 +825,23 @@ export function App() {
               <p>Difference: {Math.abs(target.value - exactMatchValue)}</p>
             </div>
             <div className="flex flex-col space-y-4">
-              {!isLastPuzzle ? (
-                <button
-                  class="submit-button next-puzzle"
-                  onClick={() => {
-                    showExactMatchPopup.value = false;
-                    submitResult(3);
-                  }}
-                >
-                  Next Puzzle
-                </button>
-              ) : null}
-              <button class="submit-button next-puzzle" onClick={() => (showExactMatchPopup.value = false)}>
+              <button
+                class="submit-button next-puzzle"
+                onClick={() => {
+                  showExactMatchPopup.value = false;
+                  submitResult(3);
+                }}
+              >
+                {!isLastPuzzle ? "Next Puzzle" : "Continue to Summary"}
+              </button>
+
+              <button
+                class="submit-button next-puzzle"
+                onClick={() => {
+                  showExactMatchPopup.value = false;
+                  exactMatchPopupDismissed.value = true;
+                }}
+              >
                 Back to Puzzles
               </button>
             </div>
