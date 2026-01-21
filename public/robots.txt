@@ -1,0 +1,9 @@
+# robots.txt for Figure
+# https://figure-number-game.fly.dev
+
+# Allow all search engines to crawl the site
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://figure-number-game.fly.dev/sitemap.xml

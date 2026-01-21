@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "generate-static": "node generate-static.mjs",
+    "build": "npm run generate-static && vite build",
     "preview": "vite preview",
     "start": "npx http-server dist -p ${PORT:-3000}"
   },

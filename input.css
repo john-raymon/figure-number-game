@@ -360,7 +360,6 @@ body {
   margin-top: 6rem;
   opacity: 0.9;
   max-width: 70rem;
-  min-width: 40rem;
 }
 
 @keyframes slideDown {
