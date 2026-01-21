@@ -118,7 +118,7 @@ body {
   color: black;
   text-align: center;
   font-size: calc(0.8620689655rem * var(--scale));
-  padding: calc(1.724137931rem * var(--scale));
+  padding: calc(2rem * var(--scale)) calc(3.75rem * var(--scale));
 
   .yellow-star-icon-container {
     /* @apply w-8 h-8; */
@@ -166,6 +166,12 @@ body {
 .submit-button.next-puzzle {
   background: black;
   color: white;
+}
+
+.submit-button.back-to-puzzles {
+  background: white;
+  color: black;
+  border: calc(0.125rem * var(--scale)) solid black;
 }
 
 .submit-button.active {

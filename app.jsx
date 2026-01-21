@@ -888,7 +888,7 @@ export function App() {
               </button>
 
               <button
-                class="submit-button next-puzzle"
+                class="submit-button back-to-puzzles"
                 onClick={() => {
                   showExactMatchPopup.value = false;
                   exactMatchPopupDismissed.value = true;
