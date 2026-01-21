@@ -361,7 +361,7 @@ function getPuzzleDifficultyKey(index) {
 // function to house star svg
 function StarIcon() {
   return (
-    <div className="w-14 h-14">
+    <div className="star-icon-svg">
       <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 -0.5 25 25" fill="none">
         <path
           fill-rule="evenodd"
@@ -379,7 +379,7 @@ function StarIcon() {
 
 function YellowStarIcon({ containerClasses, starFillColor = "#ffcb45", strokeColor = "#ffcb45", strokeWidth = "1.5" }) {
   return (
-    <div className={containerClasses}>
+    <div className={`yellow-star-icon-container ${containerClasses}`}>
       <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="4.5 4 16 16" fill={starFillColor}>
         <path
           fill-rule="evenodd"
@@ -398,7 +398,7 @@ function YellowStarIcon({ containerClasses, starFillColor = "#ffcb45", strokeCol
 function RepeatedStars({ hasExactMatch, finalStars, selectedOperandStars }) {
   const starCount = hasExactMatch ? 3 : finalStars > 0 ? finalStars : selectedOperandStars;
   return (
-    <div className="flex pl-2">
+    <div className="repeated-stars-container">
       {Array.from({ length: starCount }, (_, i) => (
         <StarIcon key={i} />
       ))}
@@ -627,20 +627,32 @@ export function App() {
               <div className="puzzle-tab-earned-stars">
                 <div className="flex flex-row">
                   {starsEarned.value[0] > 0 ? (
-                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
                   ) : (
-                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                    <YellowStarIcon
+                      containerClasses="puzzle-tab-yellow-star-icon-container"
+                      starFillColor="#ffffff5c"
+                      strokeWidth="0.75"
+                    />
                   )}
 
                   {starsEarned.value[0] > 1 ? (
-                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
                   ) : (
-                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                    <YellowStarIcon
+                      containerClasses="puzzle-tab-yellow-star-icon-container"
+                      starFillColor="#ffffff5c"
+                      strokeWidth="0.75"
+                    />
                   )}
                   {starsEarned.value[0] > 2 ? (
-                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
                   ) : (
-                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                    <YellowStarIcon
+                      containerClasses="puzzle-tab-yellow-star-icon-container"
+                      starFillColor="#ffffff5c"
+                      strokeWidth="0.75"
+                    />
                   )}
                 </div>
               </div>
@@ -653,20 +665,32 @@ export function App() {
               <div className="puzzle-tab-earned-stars">
                 <div className="flex flex-row">
                   {starsEarned.value[1] > 0 ? (
-                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
                   ) : (
-                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                    <YellowStarIcon
+                      containerClasses="puzzle-tab-yellow-star-icon-container"
+                      starFillColor="#ffffff5c"
+                      strokeWidth="0.75"
+                    />
                   )}
 
                   {starsEarned.value[1] > 1 ? (
-                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
                   ) : (
-                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                    <YellowStarIcon
+                      containerClasses="puzzle-tab-yellow-star-icon-container"
+                      starFillColor="#ffffff5c"
+                      strokeWidth="0.75"
+                    />
                   )}
                   {starsEarned.value[1] > 2 ? (
-                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
                   ) : (
-                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                    <YellowStarIcon
+                      containerClasses="puzzle-tab-yellow-star-icon-container"
+                      starFillColor="#ffffff5c"
+                      strokeWidth="0.75"
+                    />
                   )}
                 </div>
               </div>
@@ -679,20 +703,32 @@ export function App() {
               <div className="puzzle-tab-earned-stars">
                 <div className="flex flex-row">
                   {starsEarned.value[2] > 0 ? (
-                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
                   ) : (
-                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                    <YellowStarIcon
+                      containerClasses="puzzle-tab-yellow-star-icon-container"
+                      starFillColor="#ffffff5c"
+                      strokeWidth="0.75"
+                    />
                   )}
 
                   {starsEarned.value[2] > 1 ? (
-                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
                   ) : (
-                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                    <YellowStarIcon
+                      containerClasses="puzzle-tab-yellow-star-icon-container"
+                      starFillColor="#ffffff5c"
+                      strokeWidth="0.75"
+                    />
                   )}
                   {starsEarned.value[2] > 2 ? (
-                    <YellowStarIcon containerClasses="w-8 h-8" strokeWidth="0.75" />
+                    <YellowStarIcon containerClasses="puzzle-tab-yellow-star-icon-container" strokeWidth="0.75" />
                   ) : (
-                    <YellowStarIcon containerClasses="w-8 h-8" starFillColor="#ffffff5c" strokeWidth="0.75" />
+                    <YellowStarIcon
+                      containerClasses="puzzle-tab-yellow-star-icon-container"
+                      starFillColor="#ffffff5c"
+                      strokeWidth="0.75"
+                    />
                   )}
                 </div>
               </div>
@@ -830,9 +866,9 @@ export function App() {
           <div className="popup-inner-container">
             <p>🎯 Great job! You reached an exact match!</p>
             <div class="flex flex-row justify-center items-center space-x-4">
-              <YellowStarIcon containerClasses="w-[8rem] h-[8rem]" />
-              <YellowStarIcon containerClasses="w-[8rem] h-[8rem]" />
-              <YellowStarIcon containerClasses="w-[8rem] h-[8rem]" />
+              <YellowStarIcon />
+              <YellowStarIcon />
+              <YellowStarIcon />
             </div>
             <div>
               <p>Target: {target.value}</p>
@@ -844,6 +880,7 @@ export function App() {
                 class="submit-button next-puzzle"
                 onClick={() => {
                   showExactMatchPopup.value = false;
+                  exactMatchPopupDismissed.value = true;
                   submitResult(3);
                 }}
               >

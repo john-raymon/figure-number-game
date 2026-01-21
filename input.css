@@ -19,9 +19,10 @@ body {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+
 /* Custom CSS variables for scalable design */
 :root {
-  --scale: 2.9;
+  --scale: 1.1; /* Default for mobile phones */
   --number-container-size: calc(4.5rem * var(--scale));
   --number-container-margin: calc(0.75rem * var(--scale));
   --operations-popup-size: 210%;
@@ -37,6 +38,22 @@ body {
   --undo-icon-size: calc(1rem * var(--scale));
 }
 
+@media screen and (min-width: 1024px) {
+  :root {
+    --scale: 1.5;
+  }
+}
+
+.puzzle-tab-earned-stars {
+  @apply flex items-center justify-center;
+}
+
+.puzzle-tab-yellow-star-icon-container {
+  /* @apply w-8 h-8; */
+  height: calc(0.6896551724rem * var(--scale));
+  width: calc(0.6896551724rem * var(--scale));
+}
+
 .puzzle-tabs-container {
   @apply w-full flex items-end justify-center;
 
@@ -48,7 +65,9 @@ body {
 }
 
 .puzzle-tab-container {
-  @apply p-5 space-y-1 bg-gray-400/10 border-r-1 border-t-1 border-l-0 border-b-1 border-gray-600/20 min-w-[5rem] min-h-[3rem];
+  @apply flex flex-col items-center justify-center space-y-1 bg-gray-400/10 border-r-1 border-t-1 border-l-0 border-b-1 border-gray-600/20 min-w-[5rem] min-h-[3rem];
+  /* p-5 */
+  padding: calc(0.4310344828rem * var(--scale));
 }
 
 .puzzle-tab-container.active {
@@ -65,7 +84,7 @@ body {
 
 .puzzle-tab-target-number {
   @apply text-center font-bold;
-  font-size: calc(0.6rem * var(--scale));
+  font-size: calc(0.75rem * var(--scale));
   line-height: 1;
 }
 
@@ -91,23 +110,57 @@ body {
 }
 
 .popup-inner-container {
-  @apply rounded-xl shadow-2xl flex flex-col justify-center items-center space-y-10 py-[5rem] px-[5rem] font-light;
+  @apply rounded-xl shadow-2xl flex flex-col justify-center items-center font-light;
   width: auto;
   background: white;
   max-width: 80%;
-  margin: 0 2rem;
+  margin: 0 calc(0.6896551724rem * var(--scale));
   color: black;
   text-align: center;
-  font-size: 2.5rem;
+  font-size: calc(0.8620689655rem * var(--scale));
+  padding: calc(1.724137931rem * var(--scale));
+
+  .yellow-star-icon-container {
+    /* @apply w-8 h-8; */
+    width: calc(2rem * var(--scale));
+    height: calc(2rem * var(--scale));
+  }
+
+  & > :not(:last-child) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(0.8620689655rem * var(--scale)) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(0.8620689655rem * var(--scale)) * calc(1 - var(--tw-space-y-reverse)));
+  }
+}
+
+/* .popup-inner-container > :not(:last-child) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(calc(0.8620689655rem * var(--scale)) * var(--tw-space-y-reverse));
+  margin-block-end: calc(calc(0.8620689655rem * var(--scale)) * calc(1 - var(--tw-space-y-reverse)));
+} */
+
+.repeated-stars-container {
+  /* @apply flex pl-2; */
+  @apply flex;
+  padding-left: calc(0.1724137931rem * var(--scale));
+}
+
+.star-icon-svg {
+  /* @apply w-14 h-14; */
+  width: calc(1.2068965517rem * var(--scale));
+  height: calc(1.2068965517rem * var(--scale));
 }
 
 .submit-button {
   @apply flex px-12 py-4 rounded-full font-bold items-center justify-center;
-  font-size: 2rem;
+  /* font-size: 2rem; */
+  font-size: calc(0.6896551724rem * var(--scale));
+  padding: calc(0.3448275862rem * var(--scale)) calc(1.03448275862rem * var(--scale));
 }
 
 .puzzle-status > .submit-button {
-  min-height: 5.5rem;
+  /* min-height: 5.5rem; */
+  min-height: calc(1.8965517241rem * var(--scale));
 }
 
 .submit-button.next-puzzle {
@@ -219,10 +272,10 @@ body {
   font-size: var(--answer-text-size);
   padding-bottom: var(--answer-padding-y);
 }
-v .target-answer {
+
+.target-answer {
   @apply font-extrabold;
   font-size: var(--target-text-size);
-  color: black;
 }
 
 /* Grid layout */
