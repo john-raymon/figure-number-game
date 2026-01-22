@@ -79,7 +79,7 @@ body {
 }
 
 .mobile-operations-sequence-container {
-  @apply border-[0.075rem] border-gray-300/10 mt-1;
+  @apply flex items-center border-[0.075rem] border-gray-300/10 mt-1;
   background-color: var(--color-base-100);
 
   & p {
@@ -97,6 +97,11 @@ body {
   .mobile-operations-sequence {
     @apply inline-flex flex-col min-h-[4rem] justify-center;
   }
+}
+
+.empty-operations-text {
+  @apply font-light self-center text-center;
+  border: none;
 }
 
 /* .split-view-right-container {

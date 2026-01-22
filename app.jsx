@@ -678,6 +678,7 @@ export function App() {
         latestOperationEntry.secondOperandPreviousValue
       } = ${latestOperationEntry.secondOperandCurrentValue}`
     : "Your progress ...";
+  const isMobileOperationsOpen = useSignal(false);
 
   // Get selected operand info (if any is selected and has been calculated)
   let selectedOperandStars = 0;
@@ -791,7 +792,17 @@ export function App() {
             <div className="puzzle-tab-container-filler"></div>
           </div>
           <div className="relative w-full">
-            <div className="visible md:hidden w-full dropdown dropdown-center font-light">
+            <div
+              className={`visible md:hidden w-full dropdown dropdown-center font-light ${
+                isMobileOperationsOpen.value ? "dropdown-open" : ""
+              }`}
+              onFocusCapture={() => (isMobileOperationsOpen.value = true)}
+              onBlurCapture={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) {
+                  isMobileOperationsOpen.value = false;
+                }
+              }}
+            >
               <div
                 tabIndex={0}
                 role="button"
@@ -799,7 +810,7 @@ export function App() {
               >
                 <div className="flex flex-row items-center justify-between w-full">
                   <p className={`mobile-operations-initial-text ${hasOperations ? "" : "idle"}`}>
-                    {latestOperationText}
+                    {hasOperations && isMobileOperationsOpen.value ? "Your operations: " : latestOperationText}
                   </p>
                   <div className="dropdown-arrow-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
@@ -813,6 +824,9 @@ export function App() {
                 tabIndex="-1"
                 className="mobile-operations-sequence-container dropdown-content rounded-box z-99 w-full py-4 px-6 shadow-lg font-light"
               >
+                {operationHistory.value.length === 0 && (
+                  <p className="empty-operations-text">Completed operations will appear here.</p>
+                )}
                 <div className="mobile-operations-sequence">
                   {operationHistory.value.map((entry, index) => (
                     <p key={`${entry.firstOperandId}-${entry.secondOperandId}-${index}`}>
