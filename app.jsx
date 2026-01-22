@@ -820,20 +820,19 @@ export function App() {
                 </div>
               </div>
 
-              <div
-                tabIndex="-1"
-                className="mobile-operations-sequence-container dropdown-content rounded-box z-99 w-full py-4 px-6 shadow-lg font-light"
-              >
-                {operationHistory.value.length === 0 && (
-                  <p className="empty-operations-text">Completed operations will appear here.</p>
-                )}
-                <div className="mobile-operations-sequence">
-                  {operationHistory.value.map((entry, index) => (
-                    <p key={`${entry.firstOperandId}-${entry.secondOperandId}-${index}`}>
-                      {entry.firstOperandValue} {getOperationSymbol(entry.operation)} {entry.secondOperandPreviousValue}{" "}
-                      = {entry.secondOperandCurrentValue}
-                    </p>
-                  ))}
+              <div tabIndex="-1" className=" dropdown-content rounded-box z-99 w-full shadow-lg font-light">
+                <div className="mobile-operations-sequence-container">
+                  {operationHistory.value.length === 0 && (
+                    <p className="empty-operations-text">Completed operations will appear here.</p>
+                  )}
+                  <div className="mobile-operations-sequence">
+                    {operationHistory.value.map((entry, index) => (
+                      <p key={`${entry.firstOperandId}-${entry.secondOperandId}-${index}`}>
+                        {entry.firstOperandValue} {getOperationSymbol(entry.operation)}{" "}
+                        {entry.secondOperandPreviousValue} = {entry.secondOperandCurrentValue}
+                      </p>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>

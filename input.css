@@ -79,7 +79,7 @@ body {
 }
 
 .mobile-operations-sequence-container {
-  @apply flex items-center border-[0.075rem] border-gray-300/10 mt-1;
+  @apply flex items-center border-[0.075rem] border-gray-300/10 mt-1 w-full h-full py-4 px-6 rounded-box;
   background-color: var(--color-base-100);
 
   & p {
