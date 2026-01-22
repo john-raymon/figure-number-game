@@ -961,11 +961,21 @@ export function App() {
               <YellowStarIcon />
               <YellowStarIcon />
             </div>
+            <div className="operations-sequence">
+              <p className="font-bold mb-1">Your solution:</p>
+              {operationHistory.value.map((entry, index) => (
+                <p key={`popup-${entry.firstOperandId}-${entry.secondOperandId}-${index}`}>
+                  {entry.firstOperandValue} {getOperationSymbol(entry.operation)} {entry.secondOperandPreviousValue} ={" "}
+                  {entry.secondOperandCurrentValue}
+                </p>
+              ))}
+            </div>
             <div>
               <p>Target: {target.value}</p>
               <p>You got: {exactMatchValue}</p>
               <p>Difference: {Math.abs(target.value - exactMatchValue)}</p>
             </div>
+
             <div className="flex flex-col space-y-4">
               <button
                 class="submit-button next-puzzle"

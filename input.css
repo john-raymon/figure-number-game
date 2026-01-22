@@ -215,6 +215,7 @@ body {
 .submit-button.next-puzzle {
   background: black;
   color: white;
+  border: calc(0.125rem * var(--scale)) solid black;
 }
 
 .submit-button.back-to-puzzles {
