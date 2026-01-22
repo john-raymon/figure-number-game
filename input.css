@@ -53,7 +53,7 @@ body {
 }
 
 .split-view-right-container {
-  @apply hidden md:flex h-full md:min-w-[50%];
+  @apply hidden md:flex h-full md:min-w-[45%];
 }
 
 .your-operations-container {
