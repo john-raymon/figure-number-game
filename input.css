@@ -78,9 +78,46 @@ body {
   }
 }
 
+.mobile-operations-sequence-container {
+  @apply border-[0.075rem] border-gray-300/10 mt-1;
+  background-color: var(--color-base-100);
+
+  & p {
+    &:first-child {
+      margin-top: calc(0.5rem * var(--scale));
+    }
+    line-height: 1;
+    margin-bottom: calc(0.75rem * var(--scale));
+
+    /* p tags that has a parent with a class of operations-sequence */
+    .mobile-operations-sequence & {
+      @apply font-light inline-flex border-b-[0.075rem] border-gray-300 pb-2 w-auto pr-8;
+    }
+  }
+  .mobile-operations-sequence {
+    @apply inline-flex flex-col min-h-[4rem] justify-center;
+  }
+}
+
 /* .split-view-right-container {
     padding-left: calc(2rem * var(--scale));
   } */
+
+.dropdown-arrow-icon {
+  @apply w-8 h-8;
+  color: currentColor;
+  stroke: currentColor;
+}
+
+.upper-section-container {
+  margin-bottom: calc(2.5rem * var(--scale));
+}
+
+.mobile-operations-initial-text {
+  &.idle {
+    opacity: 0.5;
+  }
+}
 
 .puzzle-tab-earned-stars {
   @apply flex items-center justify-center;
@@ -94,8 +131,6 @@ body {
 
 .puzzle-tabs-container {
   @apply w-full flex items-end justify-center;
-
-  margin-bottom: calc(2.5rem * var(--scale));
 }
 
 .puzzle-tabs-inner-wrapper {
@@ -103,7 +138,7 @@ body {
 }
 
 .puzzle-tab-container {
-  @apply flex flex-col items-center justify-center space-y-1 bg-gray-400/10 border-r-1 border-t-1 border-l-0 border-b-1 border-gray-600/20 min-w-[5rem] min-h-[3rem];
+  @apply flex flex-col items-center justify-center space-y-1 bg-gray-400/10 border-r-1 border-t-1 border-l-0 border-b-1 border-gray-600/20 min-w-[4.5rem] min-h-[3rem];
   /* p-5 */
   padding: calc(0.4310344828rem * var(--scale));
 }

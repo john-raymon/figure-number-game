@@ -672,6 +672,12 @@ export function App() {
   // Compute scoring state
   const allNumbersUsed = isAllNumbersUsed(allOperands.value);
   const hasOperations = operationHistory.value.length > 0;
+  const latestOperationEntry = operationHistory.value.at(-1) ?? null;
+  const latestOperationText = latestOperationEntry
+    ? `${latestOperationEntry.firstOperandValue} ${getOperationSymbol(latestOperationEntry.operation)} ${
+        latestOperationEntry.secondOperandPreviousValue
+      } = ${latestOperationEntry.secondOperandCurrentValue}`
+    : "Your progress ...";
 
   // Get selected operand info (if any is selected and has been calculated)
   let selectedOperandStars = 0;
@@ -756,33 +762,70 @@ export function App() {
       {blockedMessage.value ? <div className="custom_toast">{blockedMessage.value}</div> : null}
 
       <div className="flex flex-col justify-center items-center">
-        <div className="puzzle-tabs-container">
-          <div className="puzzle-tab-container-filler"></div>
-          <div className="puzzle-tabs-inner-wrapper">
-            {[0, 1, 2, 3, 4].map((puzzleIdx) => (
+        <div className="upper-section-container space-y-4 md:w-full">
+          <div className="puzzle-tabs-container">
+            <div className="puzzle-tab-container-filler"></div>
+            <div className="puzzle-tabs-inner-wrapper">
+              {[0, 1, 2, 3, 4].map((puzzleIdx) => (
+                <div
+                  key={puzzleIdx}
+                  className={`puzzle-tab-container ${currentPuzzleIndex.value === puzzleIdx ? "active" : ""}`}
+                  onClick={() => switchToPuzzle(puzzleIdx)}
+                >
+                  <p className="puzzle-tab-target-number">{getPuzzleByIndex(puzzleIdx).target}</p>
+                  <div className="puzzle-tab-earned-stars">
+                    <div className="flex flex-row">
+                      {[0, 1, 2].map((starIdx) => (
+                        <YellowStarIcon
+                          key={starIdx}
+                          containerClasses="puzzle-tab-yellow-star-icon-container"
+                          starFillColor={starsEarned.value[puzzleIdx] > starIdx ? undefined : "#ffffff5c"}
+                          strokeWidth="0.75"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="puzzle-tab-container-filler"></div>
+          </div>
+          <div className="relative w-full">
+            <div className="visible md:hidden w-full dropdown dropdown-center font-light">
               <div
-                key={puzzleIdx}
-                className={`puzzle-tab-container ${currentPuzzleIndex.value === puzzleIdx ? "active" : ""}`}
-                onClick={() => switchToPuzzle(puzzleIdx)}
+                tabIndex={0}
+                role="button"
+                className="text-center w-full border-[0.075rem] border-gray-300/60 rounded-md py-2 pr-4 pl-6"
               >
-                <p className="puzzle-tab-target-number">{getPuzzleByIndex(puzzleIdx).target}</p>
-                <div className="puzzle-tab-earned-stars">
-                  <div className="flex flex-row">
-                    {[0, 1, 2].map((starIdx) => (
-                      <YellowStarIcon
-                        key={starIdx}
-                        containerClasses="puzzle-tab-yellow-star-icon-container"
-                        starFillColor={starsEarned.value[puzzleIdx] > starIdx ? undefined : "#ffffff5c"}
-                        strokeWidth="0.75"
-                      />
-                    ))}
+                <div className="flex flex-row items-center justify-between w-full">
+                  <p className={`mobile-operations-initial-text ${hasOperations ? "" : "idle"}`}>
+                    {latestOperationText}
+                  </p>
+                  <div className="dropdown-arrow-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+                      <path d="M7 10L12 15L17 10" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
                   </div>
                 </div>
               </div>
-            ))}
+
+              <div
+                tabIndex="-1"
+                className="mobile-operations-sequence-container dropdown-content rounded-box z-99 w-full py-4 px-6 shadow-lg font-light"
+              >
+                <div className="mobile-operations-sequence">
+                  {operationHistory.value.map((entry, index) => (
+                    <p key={`${entry.firstOperandId}-${entry.secondOperandId}-${index}`}>
+                      {entry.firstOperandValue} {getOperationSymbol(entry.operation)} {entry.secondOperandPreviousValue}{" "}
+                      = {entry.secondOperandCurrentValue}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="puzzle-tab-container-filler"></div>
         </div>
+
         <div className="split-view-container">
           <div className="split-view-left-container">
             <div className="answer-display">
