@@ -994,7 +994,7 @@ export function App() {
           </div>
           <div className="split-view-right-container">
             <div className="your-operations-container">
-              <p>Completed operations will appear here.</p>
+              <p>{hasOperations ? "Your operations:" : "Completed operations will appear here."}</p>
 
               <div className="operations-sequence">
                 {operationHistory.value.map((entry, index) => (
