@@ -65,7 +65,7 @@ body {
   @apply flex flex-row items-center justify-center mb-8;
 
   .segment {
-    @apply h-[0.35rem] w-22 bg-green-700 -ml-2 -mr-2;
+    @apply h-[0.35rem] w-22 -ml-2 -mr-2 bg-gray-400;
   }
   & :nth-child(10) {
     @apply w-15;
@@ -76,7 +76,7 @@ body {
   }
 
   .endpoint {
-    @apply relative flex justify-center items-center z-2 rounded-full bg-green-700 w-4 h-4;
+    @apply relative flex justify-center items-center z-2 rounded-full bg-gray-400 w-4 h-4;
 
     > div {
       @apply absolute inset-0 w-full h-full flex justify-center items-center;
@@ -92,16 +92,143 @@ body {
       }
     }
   }
-
+  /**
+   * beginner 0 - 2 stars
+   * moving up - 3-5 stars
+   * solid - 6 - 8 stars
+   * nice 9 - 11 stars
+   * great 12
+   * amazing 13-14 stars
+   * genius 15 stars
+   */
   &.beginner {
-    .segment {
-      @apply bg-gray-400;
+    .endpoint-1 > div {
+      @apply visible;
+      p::before {
+        content: var(--star-count);
+      }
     }
-    .endpoint {
-      @apply bg-gray-400;
+  }
+
+  &.moving-up {
+    .segment-1-2 {
+      @apply bg-green-700;
+    }
+    .endpoint-1 {
+      @apply bg-green-700;
     }
 
-    .endpoint-1 > div {
+    .endpoint-2 > div {
+      @apply visible;
+      p::before {
+        content: var(--star-count);
+      }
+    }
+  }
+
+  &.solid {
+    .segment-1-2,
+    .segment-2-3 {
+      @apply bg-green-700;
+    }
+    .endpoint-1,
+    .endpoint-2 {
+      @apply bg-green-700;
+    }
+
+    .endpoint-3 > div {
+      @apply visible;
+      p::before {
+        content: var(--star-count);
+      }
+    }
+  }
+
+  &.nice {
+    .segment-1-2,
+    .segment-2-3,
+    .segment-3-4 {
+      @apply bg-green-700;
+    }
+    .endpoint-1,
+    .endpoint-2,
+    .endpoint-3 {
+      @apply bg-green-700;
+    }
+
+    .endpoint-4 > div {
+      @apply visible;
+      p::before {
+        content: var(--star-count);
+      }
+    }
+  }
+
+  &.great {
+    .segment-1-2,
+    .segment-2-3,
+    .segment-3-4,
+    .segment-4-5 {
+      @apply bg-green-700;
+    }
+    .endpoint-1,
+    .endpoint-2,
+    .endpoint-3,
+    .endpoint-4 {
+      @apply bg-green-700;
+    }
+
+    .endpoint-5 > div {
+      @apply visible;
+      p::before {
+        content: var(--star-count);
+      }
+    }
+  }
+
+  &.amazing {
+    .segment-1-2,
+    .segment-2-3,
+    .segment-3-4,
+    .segment-4-5,
+    .segment-5-6 {
+      @apply bg-green-700;
+    }
+    .endpoint-1,
+    .endpoint-2,
+    .endpoint-3,
+    .endpoint-4,
+    .endpoint-5 {
+      @apply bg-green-700;
+    }
+
+    .endpoint-6 > div {
+      @apply visible;
+      p::before {
+        content: var(--star-count);
+      }
+    }
+  }
+
+  &.genius {
+    .segment-1-2,
+    .segment-2-3,
+    .segment-3-4,
+    .segment-4-5,
+    .segment-5-6,
+    .segment-6-7 {
+      @apply bg-green-700;
+    }
+    .endpoint-1,
+    .endpoint-2,
+    .endpoint-3,
+    .endpoint-4,
+    .endpoint-5,
+    .endpoint-6 {
+      @apply bg-green-700;
+    }
+
+    .endpoint-7 > div {
       @apply visible;
       p::before {
         content: var(--star-count);

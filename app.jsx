@@ -681,7 +681,7 @@ export function App() {
   // state to track total stars earned across all puzzles
   const totalStarsEarned = `${starsEarned.value.reduce((acc, val) => acc + val, 0)}`;
 
-  let starProgress = "beginner";
+  let starProgress = "beginner"; // default value
   const progressPoints = [1, 2, 3, 4, 5, 6, 7];
 
   /**
