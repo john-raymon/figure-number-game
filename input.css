@@ -36,6 +36,7 @@ body {
   --answer-padding-y: calc(1.25rem * var(--scale));
   --undo-margin-top: calc(3rem * var(--scale));
   --undo-icon-size: calc(1rem * var(--scale));
+  --star-count: attr(data-star-count);
 }
 
 @media screen and (min-width: 1280px) {
@@ -53,7 +54,55 @@ body {
 }
 
 .split-view-right-container {
-  @apply hidden md:flex h-full md:min-w-[45%];
+  @apply flex flex-col hidden md:flex h-full md:min-w-[45%];
+}
+
+/* star count progress bar below */
+
+.star-count-progress-bar {
+  @apply flex flex-row items-center justify-center mb-8;
+
+  .segment {
+    @apply h-[0.35rem] w-22 bg-green-700 -ml-2 -mr-2;
+  }
+  & :nth-child(10) {
+    @apply w-15;
+  }
+
+  & :nth-child(12) {
+    @apply w-12;
+  }
+
+  .endpoint {
+    @apply relative flex justify-center items-center z-2 rounded-full bg-green-700 w-4 h-4;
+
+    > div {
+      @apply absolute inset-0 w-full h-full flex justify-center items-center;
+
+      p {
+        @apply z-1 absolute text-black font-bold text-center;
+        line-height: 1;
+        font-size: calc(0.5rem * var(--scale));
+      }
+
+      .yellow-star-icon-container {
+        @apply absolute w-[200%] h-[200%];
+      }
+    }
+  }
+
+  &.beginner {
+    .segment {
+      @apply bg-gray-400;
+    }
+    .endpoint {
+      @apply bg-gray-400;
+    }
+
+    .endpoint-1 > div {
+      @apply visible;
+    }
+  }
 }
 
 .your-operations-container {

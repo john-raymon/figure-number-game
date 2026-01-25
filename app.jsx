@@ -60,6 +60,15 @@ function performOperation(firstOperand, secondOperand, operation) {
   }
 }
 
+function ProgressBarStar({ starCount = 0, className = "" }) {
+  return (
+    <div className={`invisible ${className}`.trim()}>
+      <p>0</p>
+      <YellowStarIcon />
+    </div>
+  );
+}
+
 export function NumberContainer({
   id,
   activeId,
@@ -669,6 +678,56 @@ export function App() {
     loadNextPuzzle();
   };
 
+  // state to track total stars earned across all puzzles
+  const totalStarsEarned = `${starsEarned.value.reduce((acc, val) => acc + val, 0)}`;
+
+  let starProgress = beginner;
+  const progressPoints = [1, 2, 3, 4, 5, 6, 7];
+
+  /**
+   * beginner 0 - 2 stars
+   * moving up - 3-5 stars
+   * solid - 6 - 8 stars
+   * nice 9 - 11 stars
+   * great 12
+   * amazing 13-14 stars
+   * genius 15 stars
+   */
+  switch (totalStarsEarned) {
+    case "0":
+    case "1":
+    case "2":
+      starProgress = "beginner";
+      break;
+    case "3":
+    case "4":
+    case "5":
+      starProgress = "moving-up";
+      break;
+    case "6":
+    case "7":
+    case "8":
+      starProgress = "solid";
+      break;
+    case "9":
+    case "10":
+    case "11":
+      starProgress = "nice";
+      break;
+    case "12":
+      starProgress = "great";
+      break;
+    case "13":
+    case "14":
+      starProgress = "amazing";
+      break;
+    case "15":
+      starProgress = "genius";
+      break;
+    default:
+      starProgress = "beginner";
+  }
+
   // Compute scoring state
   const allNumbersUsed = isAllNumbersUsed(allOperands.value);
   const hasOperations = operationHistory.value.length > 0;
@@ -992,6 +1051,22 @@ export function App() {
             </div>
           </div>
           <div className="split-view-right-container">
+            {/* Progress bar and star count */}
+            <div className="flex w-full">
+              <div data-star-count={`${totalStarsEarned}`} className={`star-count-progress-bar ${starProgress}`}>
+                {progressPoints.flatMap((point, index) => [
+                  <div key={`endpoint-${point}`} className={`endpoint endpoint-${point}`}>
+                    <ProgressBarStar className="invisible" />
+                  </div>,
+                  index < progressPoints.length - 1 ? ( // only add segment if not the last point
+                    <div key={`segment-${point}-${point + 1}`} className={`segment segment-${point}-${point + 1}`}>
+                      <ProgressBarStar className="invisible" />
+                    </div>
+                  ) : null,
+                ])}
+              </div>
+            </div>
+
             <div className="your-operations-container">
               <p>{hasOperations ? "Your operations:" : "Completed operations will appear here."}</p>
 
