@@ -63,7 +63,7 @@ function performOperation(firstOperand, secondOperand, operation) {
 function ProgressBarStar({ starCount = 0, className = "" }) {
   return (
     <div className={`invisible ${className}`.trim()}>
-      <p>0</p>
+      <p></p>
       <YellowStarIcon />
     </div>
   );
@@ -681,7 +681,7 @@ export function App() {
   // state to track total stars earned across all puzzles
   const totalStarsEarned = `${starsEarned.value.reduce((acc, val) => acc + val, 0)}`;
 
-  let starProgress = beginner;
+  let starProgress = "beginner";
   const progressPoints = [1, 2, 3, 4, 5, 6, 7];
 
   /**

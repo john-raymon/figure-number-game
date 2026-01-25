@@ -60,6 +60,8 @@ body {
 /* star count progress bar below */
 
 .star-count-progress-bar {
+  --star-count: attr(data-star-count);
+
   @apply flex flex-row items-center justify-center mb-8;
 
   .segment {
@@ -101,6 +103,9 @@ body {
 
     .endpoint-1 > div {
       @apply visible;
+      p::before {
+        content: var(--star-count);
+      }
     }
   }
 }
