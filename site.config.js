@@ -5,7 +5,7 @@
  * Run `npm run generate-static` to regenerate robots.txt and sitemap.xml
  */
 
-export const SITE_URL = "https://figure-number-game.fly.dev";
+export const SITE_URL = "https://figuresgame.com";
 
 // Additional site metadata (can be expanded as needed)
 export const SITE_NAME = "Figure";
