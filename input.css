@@ -54,29 +54,43 @@ body {
 }
 
 .split-view-right-container {
-  @apply flex flex-col hidden md:flex h-full md:min-w-[45%];
+  @apply flex flex-col hidden md:flex h-full md:w-[50%];
 }
 
 /* star count progress bar below */
+.star-progress-rank-container {
+  @apply pr-4 flex justify-center;
+}
+
+.star-progress-rank-text {
+  @apply font-bold text-center w-full;
+  font-size: calc(0.75rem * var(--scale));
+  text-transform: capitalize;
+  white-space: nowrap;
+}
 
 .star-count-progress-bar {
   --star-count: attr(data-star-count);
 
-  @apply flex flex-row items-center justify-center mb-8;
+  @apply relative flex flex-row items-center;
 
   .segment {
-    @apply h-[0.35rem] w-22 -ml-2 -mr-2 bg-gray-400;
+    @apply flex h-[0.35rem] w-[20%] -ml-[1%] -mr-[1%] bg-gray-400;
   }
+
   & :nth-child(10) {
-    @apply w-15;
+    @apply w-[13%];
   }
 
   & :nth-child(12) {
-    @apply w-12;
+    @apply w-[7%];
   }
 
   .endpoint {
-    @apply relative flex justify-center items-center z-2 rounded-full bg-gray-400 w-4 h-4;
+    @apply relative flex justify-center items-center z-2 rounded-[100%] bg-gray-400 shrink-0;
+
+    width: calc(0.65rem * var(--scale));
+    height: calc(0.65rem * var(--scale));
 
     > div {
       @apply absolute inset-0 w-full h-full flex justify-center items-center;

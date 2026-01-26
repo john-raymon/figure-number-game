@@ -60,6 +60,37 @@ function performOperation(firstOperand, secondOperand, operation) {
   }
 }
 
+function StarCountProgressBar({
+  starProgressUIVersion,
+  totalStarsEarned,
+  starProgress,
+  progressPoints,
+  className = "",
+}) {
+  return (
+    <div className="relative flex flex-row w-full items-center justify-center sm:w-[90%] lg:w-[80%] py-4">
+      <div className="star-progress-rank-container">
+        <p className="star-progress-rank-text">{starProgressUIVersion}</p>
+      </div>
+
+      <div className="relative flex w-auto grow">
+        <div data-star-count={`${totalStarsEarned}`} className={`star-count-progress-bar ${starProgress}`}>
+          {progressPoints.flatMap((point, index) => [
+            <div key={`endpoint-${point}`} className={`endpoint endpoint-${point}`}>
+              <ProgressBarStar className="invisible" />
+            </div>,
+            index < progressPoints.length - 1 ? ( // only add segment if not the last point
+              <div key={`segment-${point}-${point + 1}`} className={`segment segment-${point}-${point + 1}`}>
+                <ProgressBarStar className="invisible" />
+              </div>
+            ) : null,
+          ])}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ProgressBarStar({ starCount = 0, className = "" }) {
   return (
     <div className={`invisible ${className}`.trim()}>
@@ -682,6 +713,7 @@ export function App() {
   const totalStarsEarned = `${starsEarned.value.reduce((acc, val) => acc + val, 0)}`;
 
   let starProgress = "beginner"; // default value
+  let starProgressUIVersion = starProgress;
   const progressPoints = [1, 2, 3, 4, 5, 6, 7];
 
   /**
@@ -693,39 +725,48 @@ export function App() {
    * amazing 13-14 stars
    * genius 15 stars
    */
+
   switch (totalStarsEarned) {
     case "0":
     case "1":
     case "2":
       starProgress = "beginner";
+      starProgressUIVersion = starProgress;
       break;
     case "3":
     case "4":
     case "5":
       starProgress = "moving-up";
+      starProgressUIVersion = "moving up";
       break;
     case "6":
     case "7":
     case "8":
       starProgress = "solid";
+      starProgressUIVersion = starProgress;
       break;
     case "9":
     case "10":
     case "11":
       starProgress = "nice";
+      starProgressUIVersion = starProgress;
       break;
     case "12":
       starProgress = "great";
+      starProgressUIVersion = starProgress;
       break;
     case "13":
     case "14":
       starProgress = "amazing";
+      starProgressUIVersion = starProgress;
       break;
     case "15":
       starProgress = "genius";
+      starProgressUIVersion = starProgress;
       break;
     default:
       starProgress = "beginner";
+      starProgressUIVersion = starProgress;
   }
 
   // Compute scoring state
@@ -822,7 +863,16 @@ export function App() {
       {blockedMessage.value ? <div className="custom_toast">{blockedMessage.value}</div> : null}
 
       <div className="flex flex-col justify-center items-center">
-        <div className="upper-section-container space-y-4 md:w-full">
+        <div className="upper-section-container space-y-4 md:w-full px-4">
+          <div className="md:hidden flex flex-row items-center justify-center w-full">
+            <StarCountProgressBar
+              className="md:hidden relative flex flex-row w-full items-center justify-center w-full"
+              starProgressUIVersion={starProgressUIVersion}
+              totalStarsEarned={totalStarsEarned}
+              starProgress={starProgress}
+              progressPoints={progressPoints}
+            />
+          </div>
           <div className="puzzle-tabs-container">
             <div className="puzzle-tab-container-filler"></div>
             <div className="puzzle-tabs-inner-wrapper">
@@ -1051,21 +1101,34 @@ export function App() {
             </div>
           </div>
           <div className="split-view-right-container">
-            {/* Progress bar and star count */}
-            <div className="flex w-full">
-              <div data-star-count={`${totalStarsEarned}`} className={`star-count-progress-bar ${starProgress}`}>
-                {progressPoints.flatMap((point, index) => [
-                  <div key={`endpoint-${point}`} className={`endpoint endpoint-${point}`}>
-                    <ProgressBarStar className="invisible" />
-                  </div>,
-                  index < progressPoints.length - 1 ? ( // only add segment if not the last point
-                    <div key={`segment-${point}-${point + 1}`} className={`segment segment-${point}-${point + 1}`}>
-                      <ProgressBarStar className="invisible" />
-                    </div>
-                  ) : null,
-                ])}
+            {/* star count progress bar */}
+            <StarCountProgressBar
+              className="relative flex flex-row w-full items-center justify-center sm:w-[90%] lg:w-[80%] py-4"
+              starProgressUIVersion={starProgressUIVersion}
+              totalStarsEarned={totalStarsEarned}
+              starProgress={starProgress}
+              progressPoints={progressPoints}
+            />
+            {/* <div className="relative flex flex-row w-full items-center justify-center sm:w-[90%] lg:w-[80%] py-4">
+              <div className="star-progress-rank-container">
+                <p className="star-progress-rank-text">{starProgressUIVersion}</p>
               </div>
-            </div>
+
+              <div className="relative flex w-auto grow">
+                <div data-star-count={`${totalStarsEarned}`} className={`star-count-progress-bar ${starProgress}`}>
+                  {progressPoints.flatMap((point, index) => [
+                    <div key={`endpoint-${point}`} className={`endpoint endpoint-${point}`}>
+                      <ProgressBarStar className="invisible" />
+                    </div>,
+                    index < progressPoints.length - 1 ? ( // only add segment if not the last point
+                      <div key={`segment-${point}-${point + 1}`} className={`segment segment-${point}-${point + 1}`}>
+                        <ProgressBarStar className="invisible" />
+                      </div>
+                    ) : null,
+                  ])}
+                </div>
+              </div>
+            </div> */}
 
             <div className="your-operations-container">
               <p>{hasOperations ? "Your operations:" : "Completed operations will appear here."}</p>
