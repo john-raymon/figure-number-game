@@ -68,7 +68,7 @@ function StarCountProgressBar({
   className = "",
 }) {
   return (
-    <div className="relative flex flex-row w-full items-center justify-center sm:w-[90%] lg:w-[80%] py-4">
+    <div className={className}>
       <div className="star-progress-rank-container">
         <p className="star-progress-rank-text">{starProgressUIVersion}</p>
       </div>
@@ -1103,7 +1103,7 @@ export function App() {
           <div className="split-view-right-container">
             {/* star count progress bar */}
             <StarCountProgressBar
-              className="relative flex flex-row w-full items-center justify-center sm:w-[90%] lg:w-[80%] py-4"
+              className="relative flex flex-row w-full items-center justify-center sm:w-[90%] lg:w-[80%] py-6"
               starProgressUIVersion={starProgressUIVersion}
               totalStarsEarned={totalStarsEarned}
               starProgress={starProgress}

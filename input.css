@@ -50,11 +50,11 @@ body {
 }
 
 .split-view-left-container {
-  @apply flex flex-col sm:w-[50%];
+  @apply flex flex-col md:w-[50%] lg:w-[55%];
 }
 
 .split-view-right-container {
-  @apply flex flex-col hidden md:flex h-full md:w-[50%];
+  @apply flex flex-col hidden md:flex h-full md:w-[50%] lg:w-[45%];
 }
 
 /* star count progress bar below */
