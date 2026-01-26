@@ -63,7 +63,7 @@ body {
 }
 
 .star-progress-rank-text {
-  @apply font-bold text-center w-full;
+  @apply font-bold text-center w-full z-99;
   font-size: calc(0.75rem * var(--scale));
   text-transform: capitalize;
   white-space: nowrap;
@@ -119,7 +119,7 @@ body {
     .endpoint-1 > div {
       @apply visible;
       p::before {
-        content: var(--star-count);
+        content: attr(data-star-count);
       }
     }
   }
@@ -135,7 +135,7 @@ body {
     .endpoint-2 > div {
       @apply visible;
       p::before {
-        content: var(--star-count);
+        content: attr(data-star-count);
       }
     }
   }
@@ -153,7 +153,7 @@ body {
     .endpoint-3 > div {
       @apply visible;
       p::before {
-        content: var(--star-count);
+        content: attr(data-star-count);
       }
     }
   }
@@ -173,7 +173,7 @@ body {
     .endpoint-4 > div {
       @apply visible;
       p::before {
-        content: var(--star-count);
+        content: attr(data-star-count);
       }
     }
   }
@@ -195,7 +195,7 @@ body {
     .endpoint-5 > div {
       @apply visible;
       p::before {
-        content: var(--star-count);
+        content: attr(data-star-count);
       }
     }
   }
@@ -219,7 +219,7 @@ body {
     .endpoint-6 > div {
       @apply visible;
       p::before {
-        content: var(--star-count);
+        content: attr(data-star-count);
       }
     }
   }
@@ -245,7 +245,7 @@ body {
     .endpoint-7 > div {
       @apply visible;
       p::before {
-        content: var(--star-count);
+        content: attr(data-star-count);
       }
     }
   }

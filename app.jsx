@@ -77,11 +77,11 @@ function StarCountProgressBar({
         <div data-star-count={`${totalStarsEarned}`} className={`star-count-progress-bar ${starProgress}`}>
           {progressPoints.flatMap((point, index) => [
             <div key={`endpoint-${point}`} className={`endpoint endpoint-${point}`}>
-              <ProgressBarStar className="invisible" />
+              <ProgressBarStar className="invisible" starCount={totalStarsEarned} />
             </div>,
             index < progressPoints.length - 1 ? ( // only add segment if not the last point
               <div key={`segment-${point}-${point + 1}`} className={`segment segment-${point}-${point + 1}`}>
-                <ProgressBarStar className="invisible" />
+                <ProgressBarStar className="invisible" starCount={totalStarsEarned} />
               </div>
             ) : null,
           ])}
@@ -94,7 +94,7 @@ function StarCountProgressBar({
 function ProgressBarStar({ starCount = 0, className = "" }) {
   return (
     <div className={`invisible ${className}`.trim()}>
-      <p></p>
+      <p data-star-count={starCount}></p>
       <YellowStarIcon />
     </div>
   );
@@ -1118,11 +1118,11 @@ export function App() {
                 <div data-star-count={`${totalStarsEarned}`} className={`star-count-progress-bar ${starProgress}`}>
                   {progressPoints.flatMap((point, index) => [
                     <div key={`endpoint-${point}`} className={`endpoint endpoint-${point}`}>
-                      <ProgressBarStar className="invisible" />
+                      <ProgressBarStar className="invisible" starCount={totalStarsEarned} />
                     </div>,
                     index < progressPoints.length - 1 ? ( // only add segment if not the last point
                       <div key={`segment-${point}-${point + 1}`} className={`segment segment-${point}-${point + 1}`}>
-                        <ProgressBarStar className="invisible" />
+                        <ProgressBarStar className="invisible" starCount={totalStarsEarned} />
                       </div>
                     ) : null,
                   ])}
