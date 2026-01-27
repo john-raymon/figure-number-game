@@ -82,9 +82,9 @@ export function loadGameState(puzzleSetIndex) {
 
     const parsed = JSON.parse(data);
 
-    // Validate version and migrate if needed
-    if (!parsed.version || parsed.version > STORAGE_VERSION) {
-      console.warn("Invalid or future storage version, ignoring saved state");
+    // Validate version - reject if missing, older, or newer than current
+    if (!parsed.version || parsed.version !== STORAGE_VERSION) {
+      console.warn("Storage version mismatch, ignoring saved state");
       return null;
     }
 
