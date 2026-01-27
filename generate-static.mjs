@@ -37,6 +37,7 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 `;
 
 // Write static files
+fs.mkdirSync("./public", { recursive: true });
 fs.writeFileSync("./public/robots.txt", robotsTxt);
 fs.writeFileSync("./public/sitemap.xml", sitemapXml);
 
