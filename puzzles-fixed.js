@@ -196,12 +196,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 256,
       "numbers": [
-        2,
-        4,
-        8,
-        16,
-        32,
-        64
+        5,
+        47,
+        6,
+        15,
+        19,
+        19
       ]
     },
     "puzzle4": {
@@ -218,12 +218,12 @@ export const puzzleSets = [
     "puzzle5": {
       "target": 512,
       "numbers": [
+        11,
+        45,
         2,
-        4,
-        8,
-        64,
-        128,
-        256
+        15,
+        7,
+        19
       ]
     }
   },
@@ -253,12 +253,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 180,
       "numbers": [
-        4,
         5,
-        9,
-        20,
-        36,
-        45
+        31,
+        10,
+        15,
+        19,
+        13
       ]
     },
     "puzzle4": {
@@ -310,12 +310,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 196,
       "numbers": [
-        2,
-        7,
-        14,
-        28,
-        49,
-        98
+        5,
+        35,
+        6,
+        15,
+        23,
+        17
       ]
     },
     "puzzle4": {
@@ -367,12 +367,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 250,
       "numbers": [
-        2,
         5,
+        45,
         10,
-        25,
-        50,
-        100
+        15,
+        13,
+        23
       ]
     },
     "puzzle4": {
@@ -1051,12 +1051,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 128,
       "numbers": [
-        2,
-        4,
-        8,
-        16,
-        32,
-        64
+        3,
+        33,
+        14,
+        15,
+        13,
+        7
       ]
     },
     "puzzle4": {
@@ -1165,12 +1165,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 176,
       "numbers": [
-        2,
-        4,
-        8,
-        11,
-        22,
-        44
+        3,
+        49,
+        14,
+        15,
+        17,
+        23
       ]
     },
     "puzzle4": {
@@ -1393,12 +1393,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 264,
       "numbers": [
-        3,
-        4,
-        8,
+        5,
+        47,
+        14,
+        15,
         11,
-        24,
-        88
+        11
       ]
     },
     "puzzle4": {
@@ -1906,12 +1906,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 112,
       "numbers": [
-        2,
-        4,
-        7,
-        8,
-        14,
-        28
+        3,
+        29,
+        10,
+        15,
+        11,
+        17
       ]
     },
     "puzzle4": {
@@ -1963,12 +1963,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 154,
       "numbers": [
-        2,
+        3,
+        43,
+        10,
+        15,
         7,
-        11,
-        14,
-        22,
-        77
+        23
       ]
     },
     "puzzle4": {
@@ -2020,12 +2020,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 182,
       "numbers": [
-        2,
-        7,
-        13,
-        14,
-        26,
-        91
+        5,
+        31,
+        12,
+        15,
+        19,
+        13
       ]
     },
     "puzzle4": {
@@ -2077,12 +2077,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 132,
       "numbers": [
-        2,
         3,
-        4,
-        11,
+        35,
         12,
-        44
+        15,
+        13,
+        13
       ]
     },
     "puzzle4": {
@@ -2134,12 +2134,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 190,
       "numbers": [
-        2,
         5,
+        33,
         10,
-        19,
-        38,
-        95
+        15,
+        7,
+        13
       ]
     },
     "puzzle4": {
@@ -2191,12 +2191,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 156,
       "numbers": [
-        2,
         3,
-        4,
-        12,
+        43,
         13,
-        52
+        14,
+        23,
+        17
       ]
     },
     "puzzle4": {
@@ -2248,12 +2248,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 184,
       "numbers": [
-        2,
-        4,
-        8,
-        23,
-        46,
-        92
+        5,
+        31,
+        14,
+        15,
+        7,
+        11
       ]
     },
     "puzzle4": {
@@ -2363,11 +2363,11 @@ export const puzzleSets = [
       "target": 156,
       "numbers": [
         3,
-        4,
-        6,
+        43,
         13,
-        26,
-        39
+        14,
+        7,
+        7
       ]
     },
     "puzzle4": {
@@ -2476,12 +2476,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 174,
       "numbers": [
-        2,
         3,
-        6,
-        29,
-        58,
-        87
+        49,
+        12,
+        15,
+        23,
+        23
       ]
     },
     "puzzle4": {
@@ -2533,12 +2533,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 186,
       "numbers": [
-        2,
-        3,
+        5,
+        33,
         6,
-        31,
-        62,
-        93
+        15,
+        23,
+        19
       ]
     },
     "puzzle4": {
@@ -2647,12 +2647,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 204,
       "numbers": [
-        2,
-        3,
-        4,
-        12,
-        17,
-        68
+        5,
+        35,
+        14,
+        15,
+        7,
+        19
       ]
     },
     "puzzle4": {
@@ -2761,12 +2761,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 222,
       "numbers": [
-        2,
-        3,
-        6,
-        37,
-        74,
-        111
+        5,
+        39,
+        12,
+        15,
+        11,
+        17
       ]
     },
     "puzzle4": {
@@ -2875,12 +2875,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 228,
       "numbers": [
-        2,
-        3,
-        4,
-        12,
-        19,
-        76
+        5,
+        41,
+        8,
+        15,
+        23,
+        7
       ]
     },
     "puzzle4": {
@@ -3046,12 +3046,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 246,
       "numbers": [
-        2,
-        3,
+        5,
+        45,
         6,
-        41,
-        82,
-        123
+        15,
+        17,
+        11
       ]
     },
     "puzzle4": {
@@ -3217,12 +3217,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 258,
       "numbers": [
-        2,
-        3,
-        6,
-        43,
-        86,
-        129
+        5,
+        47,
+        8,
+        15,
+        13,
+        19
       ]
     },
     "puzzle4": {
@@ -3445,12 +3445,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 276,
       "numbers": [
+        7,
+        37,
         2,
-        3,
-        4,
-        12,
-        23,
-        92
+        15,
+        17,
+        13
       ]
     },
     "puzzle4": {
@@ -3559,12 +3559,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 282,
       "numbers": [
-        2,
-        3,
-        6,
-        47,
-        94,
-        141
+        7,
+        37,
+        8,
+        15,
+        11,
+        17
       ]
     },
     "puzzle4": {
@@ -3787,12 +3787,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 170,
       "numbers": [
-        2,
-        5,
-        10,
-        17,
-        34,
-        85
+        3,
+        47,
+        14,
+        15,
+        19,
+        23
       ]
     },
     "puzzle4": {
@@ -4072,12 +4072,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 212,
       "numbers": [
-        2,
-        4,
-        8,
-        53,
-        106,
-        159
+        5,
+        37,
+        12,
+        15,
+        11,
+        11
       ]
     },
     "puzzle4": {
@@ -4094,12 +4094,12 @@ export const puzzleSets = [
     "puzzle5": {
       "target": 636,
       "numbers": [
-        2,
-        3,
-        4,
-        12,
-        53,
-        212
+        13,
+        47,
+        10,
+        15,
+        11,
+        11
       ]
     }
   },
@@ -4129,12 +4129,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 236,
       "numbers": [
-        2,
-        4,
-        8,
-        59,
-        118,
-        177
+        5,
+        43,
+        6,
+        15,
+        19,
+        19
       ]
     },
     "puzzle4": {
@@ -4151,12 +4151,12 @@ export const puzzleSets = [
     "puzzle5": {
       "target": 708,
       "numbers": [
-        2,
         3,
-        4,
-        12,
-        59,
-        236
+        238,
+        6,
+        9,
+        11,
+        13
       ]
     }
   },
@@ -4186,12 +4186,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 244,
       "numbers": [
-        2,
-        4,
-        8,
-        61,
-        122,
-        183
+        5,
+        43,
+        14,
+        15,
+        17,
+        13
       ]
     },
     "puzzle4": {
@@ -4208,12 +4208,12 @@ export const puzzleSets = [
     "puzzle5": {
       "target": 732,
       "numbers": [
-        2,
-        3,
-        4,
-        12,
-        61,
-        244
+        15,
+        47,
+        13,
+        14,
+        17,
+        17
       ]
     }
   },
@@ -4243,12 +4243,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 268,
       "numbers": [
-        2,
-        4,
+        5,
+        49,
         8,
-        67,
-        134,
-        201
+        15,
+        7,
+        23
       ]
     },
     "puzzle4": {
@@ -4265,12 +4265,12 @@ export const puzzleSets = [
     "puzzle5": {
       "target": 804,
       "numbers": [
-        2,
         3,
-        4,
-        12,
-        67,
-        268
+        270,
+        6,
+        13,
+        11,
+        17
       ]
     }
   },
@@ -4300,12 +4300,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 284,
       "numbers": [
-        2,
-        4,
-        8,
-        71,
-        142,
-        213
+        7,
+        37,
+        10,
+        15,
+        13,
+        23
       ]
     },
     "puzzle4": {
@@ -4322,12 +4322,12 @@ export const puzzleSets = [
     "puzzle5": {
       "target": 852,
       "numbers": [
-        2,
         3,
-        4,
-        12,
-        71,
-        284
+        286,
+        6,
+        9,
+        13,
+        11
       ]
     }
   },
@@ -4357,34 +4357,34 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 292,
       "numbers": [
-        2,
+        7,
+        39,
         4,
-        8,
-        73,
-        146,
-        219
+        15,
+        11,
+        19
       ]
     },
     "puzzle4": {
       "target": 404,
       "numbers": [
-        4,
+        9,
+        43,
         2,
-        3,
-        202,
-        202,
-        1
+        15,
+        7,
+        11
       ]
     },
     "puzzle5": {
       "target": 876,
       "numbers": [
-        2,
         3,
-        4,
-        12,
-        73,
-        292
+        294,
+        6,
+        17,
+        11,
+        7
       ]
     }
   },
@@ -4414,12 +4414,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 316,
       "numbers": [
-        2,
-        4,
-        8,
-        79,
-        158,
-        237
+        7,
+        41,
+        14,
+        15,
+        17,
+        11
       ]
     },
     "puzzle4": {
@@ -4436,12 +4436,12 @@ export const puzzleSets = [
     "puzzle5": {
       "target": 948,
       "numbers": [
-        2,
         3,
-        4,
-        12,
-        79,
-        316
+        318,
+        6,
+        11,
+        9,
+        5
       ]
     }
   },
@@ -4471,34 +4471,34 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 332,
       "numbers": [
+        7,
+        45,
         2,
-        4,
-        8,
-        83,
-        166,
-        249
+        15,
+        19,
+        11
       ]
     },
     "puzzle4": {
       "target": 412,
       "numbers": [
-        4,
-        206,
-        3,
-        2,
-        1,
-        206
+        9,
+        43,
+        10,
+        15,
+        11,
+        11
       ]
     },
     "puzzle5": {
       "target": 996,
       "numbers": [
-        2,
         3,
-        4,
-        12,
-        83,
-        332
+        334,
+        6,
+        7,
+        17,
+        5
       ]
     }
   },
@@ -4528,12 +4528,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 356,
       "numbers": [
-        2,
-        4,
-        8,
-        89,
-        178,
-        267
+        7,
+        47,
+        12,
+        15,
+        13,
+        17
       ]
     },
     "puzzle4": {
@@ -4550,12 +4550,12 @@ export const puzzleSets = [
     "puzzle5": {
       "target": 890,
       "numbers": [
-        2,
-        5,
-        10,
-        89,
-        178,
-        445
+        3,
+        297,
+        1,
+        7,
+        13,
+        11
       ]
     }
   },
@@ -4585,12 +4585,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 388,
       "numbers": [
-        2,
+        9,
+        41,
         4,
-        8,
-        97,
-        194,
-        291
+        15,
+        7,
+        11
       ]
     },
     "puzzle4": {
@@ -4607,12 +4607,12 @@ export const puzzleSets = [
     "puzzle5": {
       "target": 970,
       "numbers": [
+        3,
+        324,
         2,
-        5,
-        10,
-        97,
-        194,
-        485
+        9,
+        13,
+        5
       ]
     }
   },
@@ -4642,12 +4642,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 100,
       "numbers": [
-        2,
+        3,
+        27,
         4,
-        5,
-        10,
-        20,
-        25
+        15,
+        13,
+        19
       ]
     },
     "puzzle4": {
@@ -4699,23 +4699,23 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 110,
       "numbers": [
-        2,
-        5,
-        10,
-        11,
-        22,
-        55
+        3,
+        27,
+        14,
+        15,
+        23,
+        17
       ]
     },
     "puzzle4": {
       "target": 428,
       "numbers": [
-        3,
-        2,
-        4,
-        214,
-        214,
-        1
+        9,
+        45,
+        8,
+        15,
+        19,
+        7
       ]
     },
     "puzzle5": {
@@ -4756,12 +4756,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 130,
       "numbers": [
-        2,
-        5,
+        3,
+        35,
         10,
-        13,
-        26,
-        65
+        15,
+        11,
+        19
       ]
     },
     "puzzle4": {
@@ -4813,23 +4813,23 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 136,
       "numbers": [
-        2,
-        4,
-        8,
-        17,
-        34,
-        68
+        3,
+        37,
+        10,
+        15,
+        13,
+        13
       ]
     },
     "puzzle4": {
       "target": 436,
       "numbers": [
-        218,
-        3,
-        1,
-        4,
-        218,
-        2
+        9,
+        47,
+        2,
+        11,
+        23,
+        7
       ]
     },
     "puzzle5": {
@@ -4870,12 +4870,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 152,
       "numbers": [
-        2,
-        4,
-        8,
-        19,
-        38,
-        76
+        3,
+        41,
+        14,
+        15,
+        17,
+        13
       ]
     },
     "puzzle4": {
@@ -4927,12 +4927,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 184,
       "numbers": [
-        4,
-        8,
-        23,
-        46,
-        69,
-        115
+        5,
+        31,
+        14,
+        15,
+        13,
+        19
       ]
     },
     "puzzle4": {
@@ -4949,12 +4949,12 @@ export const puzzleSets = [
     "puzzle5": {
       "target": 552,
       "numbers": [
+        11,
+        49,
         3,
-        6,
-        8,
+        10,
         23,
-        69,
-        92
+        17
       ]
     }
   },
@@ -4984,12 +4984,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 232,
       "numbers": [
-        2,
-        4,
-        8,
-        29,
-        58,
-        116
+        5,
+        41,
+        12,
+        15,
+        7,
+        19
       ]
     },
     "puzzle4": {
@@ -5041,23 +5041,23 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 248,
       "numbers": [
-        2,
-        4,
+        5,
+        45,
         8,
-        31,
-        62,
-        124
+        15,
+        11,
+        23
       ]
     },
     "puzzle4": {
       "target": 452,
       "numbers": [
-        226,
-        1,
-        226,
-        2,
-        4,
-        3
+        9,
+        47,
+        14,
+        15,
+        13,
+        23
       ]
     },
     "puzzle5": {
@@ -5155,12 +5155,12 @@ export const puzzleSets = [
     "puzzle3": {
       "target": 300,
       "numbers": [
-        3,
-        4,
-        5,
+        7,
+        39,
         12,
-        25,
-        75
+        15,
+        17,
+        11
       ]
     },
     "puzzle4": {

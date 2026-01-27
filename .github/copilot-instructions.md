@@ -158,7 +158,13 @@ To ensure puzzles remain challenging, the following constraints are enforced:
 - Targets below 40 are too easy to reach with basic operations
 - Too many single-digit numbers (4+) make puzzles trivially solvable
 - Double-digit helper numbers (10-25) create more interesting arithmetic challenges
-- **One-step solutions** (where two initial numbers can be combined with a single operation to reach the target) are only allowed for puzzle1. For puzzle2-5, no pair of starting numbers should produce the target via +, −, ×, or ÷ in a single step. This ensures players must think multiple steps ahead.
+- **One-step solutions** are restricted for puzzle2-5, with some exceptions:
+  - **Blocked**: Addition, subtraction, division one-steps (too obvious)
+  - **Blocked**: Multiplication involving factor ≤ 2 (doubling is too easy)
+  - **Blocked**: Multiplication with even products (easier to spot)
+  - **Allowed**: Odd × odd = odd multiplication (e.g., `3 × 77 = 231` is harder to spot mentally)
+
+This relaxed rule means `3 × 77 = 231` is acceptable but `2 × 116 = 232` is not.
 
 ### Progression Rules
 

@@ -18,26 +18,55 @@ const NO_ONE_STEP_PUZZLES = ["puzzle2", "puzzle3", "puzzle4", "puzzle5"];
 const SINGLE_DIGIT_CONSTRAINT_PUZZLES = ["puzzle1", "puzzle2"];
 
 /**
- * Check if two numbers can produce the target in one operation
+ * Check if two numbers can produce the target in one operation.
+ * Returns an object with details about the operation, or null if no one-step solution.
  */
 function canSolveInOneStep(a, b, target) {
-  if (a + b === target) return `${a} + ${b} = ${target}`;
-  if (a * b === target) return `${a} × ${b} = ${target}`;
-  if (a - b === target && a > b) return `${a} - ${b} = ${target}`;
-  if (b - a === target && b > a) return `${b} - ${a} = ${target}`;
-  if (b !== 0 && a % b === 0 && a / b === target) return `${a} ÷ ${b} = ${target}`;
-  if (a !== 0 && b % a === 0 && b / a === target) return `${b} ÷ ${a} = ${target}`;
+  if (a + b === target) return { op: "add", a, b, target, str: `${a} + ${b} = ${target}` };
+  if (a * b === target) return { op: "mul", a, b, target, str: `${a} × ${b} = ${target}` };
+  if (a - b === target && a > b) return { op: "sub", a, b, target, str: `${a} - ${b} = ${target}` };
+  if (b - a === target && b > a) return { op: "sub", a: b, b: a, target, str: `${b} - ${a} = ${target}` };
+  if (b !== 0 && a % b === 0 && a / b === target) return { op: "div", a, b, target, str: `${a} ÷ ${b} = ${target}` };
+  if (a !== 0 && b % a === 0 && b / a === target)
+    return { op: "div", a: b, b: a, target, str: `${b} ÷ ${a} = ${target}` };
   return null;
 }
 
 /**
- * Check if any pair of numbers can produce the target in one step
+ * Check if a one-step solution is "acceptable" (hard enough to keep).
+ *
+ * Acceptable: Multiplication where both factors >= 2 AND product is odd.
+ * This means something like 3 × 77 = 231 is okay (harder to spot),
+ * but 2 × 116 = 232 is NOT okay (doubling is too easy).
+ */
+function isAcceptableOneStep(result) {
+  if (!result) return true; // No one-step solution is always acceptable
+
+  if (result.op === "mul") {
+    const bothFactorsAtLeast2 = result.a >= 2 && result.b >= 2;
+    const productIsOdd = result.target % 2 !== 0;
+
+    // Acceptable if: both factors >= 2 AND product is odd (implies both factors are odd)
+    if (bothFactorsAtLeast2 && productIsOdd) {
+      return true;
+    }
+  }
+
+  // All other one-step solutions (add, sub, div, or mul with factor < 2 or even product) are NOT acceptable
+  return false;
+}
+
+/**
+ * Check if any pair of numbers can produce the target in one step.
+ * Returns the first unacceptable one-step solution found, or null if none.
  */
 function hasOneStepSolution(numbers, target) {
   for (let i = 0; i < numbers.length; i++) {
     for (let j = i + 1; j < numbers.length; j++) {
       const result = canSolveInOneStep(numbers[i], numbers[j], target);
-      if (result) return result;
+      if (result && !isAcceptableOneStep(result)) {
+        return result.str;
+      }
     }
   }
   return null;
