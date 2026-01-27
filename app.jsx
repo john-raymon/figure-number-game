@@ -122,6 +122,7 @@ export function NumberContainer({
   blockedShakeLastTime,
   blockedShakeQueuedTarget,
   onPuzzleModified,
+  currentPuzzleIndex,
 }) {
   const isOpen = activeId.value === id;
   const isVoid = allOperands.value[id].isVoid;
@@ -243,19 +244,23 @@ export function NumberContainer({
                 const result = firstOperand / secondOperand;
                 if (result === 0) {
                   blockedMessage.value = `Can't divide this. Zero is not allowed. (${firstOperand} ÷ ${secondOperand} = 0)`;
+                  trackBlockedOperation("divide", "zero_result", currentPuzzleIndex);
                 } else {
                   blockedMessage.value = `Can't divide this. No decimals are allowed. (${firstOperand} ÷ ${secondOperand} = ${fmtNumber(
                     result,
                   )})`;
+                  trackBlockedOperation("divide", "decimal_result", currentPuzzleIndex);
                 }
               } else if (activeOperation.value === "subtract") {
                 const result = firstOperand - secondOperand;
                 if (result === 0) {
                   blockedMessage.value = `Can't subtract this. Zero is not allowed. (${firstOperand} − ${secondOperand} = 0)`;
+                  trackBlockedOperation("subtract", "zero_result", currentPuzzleIndex);
                 } else {
                   blockedMessage.value = `Can't subtract this. Only positive results are allowed. (${firstOperand} − ${secondOperand} = ${fmtNumber(
                     result,
                   )})`;
+                  trackBlockedOperation("subtract", "negative_result", currentPuzzleIndex);
                 }
               }
 
@@ -1008,6 +1013,7 @@ export function App() {
                   blockedShakeLastTime={blockedShakeLastTime}
                   blockedShakeQueuedTarget={blockedShakeQueuedTarget}
                   onPuzzleModified={resetCurrentPuzzleStars}
+                  currentPuzzleIndex={currentPuzzleIndex.value}
                 />
               </div>
               <div className="grid-item">
@@ -1025,6 +1031,7 @@ export function App() {
                   blockedShakeLastTime={blockedShakeLastTime}
                   blockedShakeQueuedTarget={blockedShakeQueuedTarget}
                   onPuzzleModified={resetCurrentPuzzleStars}
+                  currentPuzzleIndex={currentPuzzleIndex.value}
                 />
               </div>
               <div className="grid-item">
@@ -1042,6 +1049,7 @@ export function App() {
                   blockedShakeLastTime={blockedShakeLastTime}
                   blockedShakeQueuedTarget={blockedShakeQueuedTarget}
                   onPuzzleModified={resetCurrentPuzzleStars}
+                  currentPuzzleIndex={currentPuzzleIndex.value}
                 />
               </div>
               <div className="grid-item">
@@ -1059,6 +1067,7 @@ export function App() {
                   blockedShakeLastTime={blockedShakeLastTime}
                   blockedShakeQueuedTarget={blockedShakeQueuedTarget}
                   onPuzzleModified={resetCurrentPuzzleStars}
+                  currentPuzzleIndex={currentPuzzleIndex.value}
                 />
               </div>
               <div className="grid-item">
@@ -1076,6 +1085,7 @@ export function App() {
                   blockedShakeLastTime={blockedShakeLastTime}
                   blockedShakeQueuedTarget={blockedShakeQueuedTarget}
                   onPuzzleModified={resetCurrentPuzzleStars}
+                  currentPuzzleIndex={currentPuzzleIndex.value}
                 />
               </div>
               <div className="grid-item">
@@ -1093,6 +1103,7 @@ export function App() {
                   blockedShakeLastTime={blockedShakeLastTime}
                   blockedShakeQueuedTarget={blockedShakeQueuedTarget}
                   onPuzzleModified={resetCurrentPuzzleStars}
+                  currentPuzzleIndex={currentPuzzleIndex.value}
                 />
               </div>
             </div>
