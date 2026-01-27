@@ -127,8 +127,14 @@ Game state is persisted to localStorage per puzzle set with automatic invalidati
 ### Cache Invalidation
 
 - **Version mismatch**: If `STORAGE_VERSION` in code differs from saved state, state is rejected
-- **Puzzle content change**: A hash of all puzzle targets and numbers is stored; if puzzle data changes, the hash won't match and state is rejected
+- **Puzzle content change**: A hash of the **current day's puzzle set** is stored; if that specific set's data changes, the hash won't match and state is rejected
 - **No migration needed for puzzle changes**: Just modify `puzzles.js` and deploy — users automatically get fresh state
+
+**Important**: The hash is computed **per puzzle set**, not for the entire `puzzles.js` file. This means:
+
+- Modifying a future set (e.g., Set 50) will NOT reset today's users' progress (e.g., Set 7)
+- Only users who load the modified set will have their state invalidated
+- Safe to fix/update future puzzle sets without affecting current players
 
 ### When to Bump STORAGE_VERSION
 
