@@ -20,4 +20,4 @@ COPY --from=build /app/package.json /app/package.json
 
 # We use npx to run http-server so we don't even need to install it permanently
 EXPOSE 3000
-CMD [ "npx", "http-server", "dist", "-p", "3000" ]
+CMD [ "npx", "http-server", "dist", "-p", "3000", "-c-1" ]
