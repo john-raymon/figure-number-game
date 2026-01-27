@@ -72,7 +72,7 @@ npm run preview  # Preview production build locally
 ## File Structure
 
 - `app.jsx`: Main application logic and components
-- `puzzles.js`: 92 puzzle sets with 5 puzzles each, helper functions (`getPuzzleSet`, `getTodaysPuzzleSet`, `getTotalSets`), one set per day (Eastern Time),
+- `puzzles.js`: 92 puzzle sets with 5 puzzles each, helper functions (`getPuzzleSet`, `getTodaysPuzzleSetIndex`, `getTotalSets`), one set per day (Eastern Time),
   so we have 92 days worth of puzzles. Will loop back to start after that.
 - `storage.js`: Local storage persistence with versioning and puzzle content hashing
 - `index.html`: Entry point (Vite handles module loading)
@@ -80,6 +80,22 @@ npm run preview  # Preview production build locally
 - `vite.config.js`: Vite configuration (if present)
 - `serve.json`: Cache header configuration for production static file serving
 - `Dockerfile`: Production Docker build using `serve` for static hosting
+
+## Critical Constants
+
+### BASE_DATE (puzzles.js)
+
+```javascript
+const BASE_DATE = new Date("2026-01-20T00:00:00-05:00"); // Eastern Time
+```
+
+**DO NOT CHANGE THIS DATE.** This is the launch date used to calculate which puzzle set to show each day. Changing it will:
+
+- Break users' saved progress (localStorage keys include set index)
+- Show the wrong puzzle for the day
+- Confuse returning players
+
+When running scripts that regenerate `puzzles.js` (like `fix-puzzles.mjs`), ensure the output preserves this exact `BASE_DATE` constant and the `getTodaysPuzzleSetIndex()` function that uses it.
 
 ## State Management
 

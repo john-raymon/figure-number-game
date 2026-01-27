@@ -2046,19 +2046,20 @@ export function getTotalSets() {
  * Get today's puzzle set index based on Eastern Time
  * @returns {number} The puzzle set index for today
  */
+const BASE_DATE = new Date("2026-01-20T00:00:00-05:00"); // Eastern Time
+
 export function getTodaysPuzzleSetIndex() {
-  // Create a date in Eastern Time
+  // Get current time in Eastern Time
   const now = new Date();
   const eastern = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
 
-  // Create a reference date (Jan 1, 2025) in Eastern Time
-  const referenceDate = new Date("2025-01-01T00:00:00");
-  const referenceEastern = new Date(referenceDate.toLocaleString("en-US", { timeZone: "America/New_York" }));
-
-  // Calculate days since reference date
+  // Calculate days since base date
   const msPerDay = 24 * 60 * 60 * 1000;
-  const daysSinceReference = Math.floor((eastern - referenceEastern) / msPerDay);
+  const daysSinceBase = Math.floor((eastern - BASE_DATE) / msPerDay);
 
-  // Return the puzzle set index (wrapping around if we've gone past the last set)
-  return daysSinceReference % puzzleSets.length;
+  // Handle negative days (before launch) by returning 0
+  if (daysSinceBase < 0) return 0;
+
+  // Cycle through puzzle sets
+  return daysSinceBase % puzzleSets.length;
 }
