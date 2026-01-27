@@ -11,6 +11,29 @@ const STORAGE_KEY_PREFIX = "figure_game";
 const STORAGE_VERSION = 3;
 
 /**
+ * Generate a simple hash of the puzzle set content for cache invalidation.
+ * This ensures saved state is invalidated when puzzle numbers change.
+ * @param {Object} puzzleSet - The puzzle set object with puzzle1-5
+ * @returns {string} A hash string representing the puzzle content
+ */
+export function generatePuzzleSetHash(puzzleSet) {
+  // Create a string from all puzzle targets and numbers
+  const content = ["puzzle1", "puzzle2", "puzzle3", "puzzle4", "puzzle5"]
+    .map((key) => {
+      const puzzle = puzzleSet[key];
+      return `${puzzle.target}:${puzzle.numbers.join(",")}`;
+    })
+    .join("|");
+
+  // Simple hash function (djb2)
+  let hash = 5381;
+  for (let i = 0; i < content.length; i++) {
+    hash = (hash * 33) ^ content.charCodeAt(i);
+  }
+  return (hash >>> 0).toString(36);
+}
+
+/**
  * Game state schema:
  * {
  *   version: number,
@@ -43,13 +66,15 @@ function getStorageKey(puzzleSetIndex) {
  * Save game state to local storage
  * @param {number} puzzleSetIndex - The puzzle set index
  * @param {Object} state - The game state to save
+ * @param {string} puzzleSetHash - Hash of the current puzzle set content
  * @returns {boolean} Success status
  */
-export function saveGameState(puzzleSetIndex, state) {
+export function saveGameState(puzzleSetIndex, state, puzzleSetHash) {
   try {
     const storageData = {
       version: STORAGE_VERSION,
       puzzleSetIndex,
+      puzzleSetHash,
       currentPuzzleIndex: state.currentPuzzleIndex,
       starsEarned: state.starsEarned,
       gameCompleted: state.gameCompleted,
@@ -69,9 +94,10 @@ export function saveGameState(puzzleSetIndex, state) {
 /**
  * Load game state from local storage
  * @param {number} puzzleSetIndex - The puzzle set index
+ * @param {string} expectedHash - The expected hash of the current puzzle set content
  * @returns {Object|null} The saved state or null if not found/invalid
  */
-export function loadGameState(puzzleSetIndex) {
+export function loadGameState(puzzleSetIndex, expectedHash) {
   try {
     const key = getStorageKey(puzzleSetIndex);
     const data = localStorage.getItem(key);
@@ -85,6 +111,12 @@ export function loadGameState(puzzleSetIndex) {
     // Validate version - reject if missing, older, or newer than current
     if (!parsed.version || parsed.version !== STORAGE_VERSION) {
       console.warn("Storage version mismatch, ignoring saved state");
+      return null;
+    }
+
+    // Validate puzzle content hash - reject if puzzle data has changed
+    if (parsed.puzzleSetHash !== expectedHash) {
+      console.warn("Puzzle content changed, ignoring saved state");
       return null;
     }
 

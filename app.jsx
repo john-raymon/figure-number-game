@@ -1,7 +1,7 @@
 import { useSignal } from "@preact/signals";
 import { useEffect } from "preact/hooks";
 import { getPuzzleSet, getTodaysPuzzleSetIndex } from "./puzzles.js";
-import { saveGameState, loadGameState } from "./storage.js";
+import { saveGameState, loadGameState, generatePuzzleSetHash } from "./storage.js";
 
 /** TODO:
  * - inactivate an operation that's blocked once the toast message disappears, this makes for a smoother ux
@@ -510,8 +510,11 @@ export function App() {
   const puzzleSetIndex = getTodaysPuzzleSetIndex();
   const puzzleSet = getPuzzleSet(puzzleSetIndex);
 
-  // Load saved state from local storage (or null if none exists)
-  const savedState = loadGameState(puzzleSetIndex);
+  // Generate hash of puzzle content for cache invalidation
+  const puzzleSetHash = generatePuzzleSetHash(puzzleSet);
+
+  // Load saved state from local storage (or null if none exists or content changed)
+  const savedState = loadGameState(puzzleSetIndex, puzzleSetHash);
 
   // Puzzle progression state (initialize from saved state if available)
   const currentPuzzleIndex = useSignal(savedState?.currentPuzzleIndex ?? 0);
@@ -601,13 +604,17 @@ export function App() {
     // First save current puzzle state to puzzleStates
     saveCurrentPuzzleState();
 
-    // Then persist to local storage
-    saveGameState(puzzleSetIndex, {
-      currentPuzzleIndex: currentPuzzleIndex.value,
-      starsEarned: starsEarned.value,
-      gameCompleted: gameCompleted.value,
-      puzzleStates: puzzleStates.value,
-    });
+    // Then persist to local storage with puzzle content hash
+    saveGameState(
+      puzzleSetIndex,
+      {
+        currentPuzzleIndex: currentPuzzleIndex.value,
+        starsEarned: starsEarned.value,
+        gameCompleted: gameCompleted.value,
+        puzzleStates: puzzleStates.value,
+      },
+      puzzleSetHash
+    );
   };
 
   // Auto-save when key state changes
