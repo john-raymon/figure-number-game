@@ -63,10 +63,10 @@ export const puzzleSets = [
   },
   {
     puzzle1: { target: 54, numbers: [25, 26, 22, 23, 28, 24] },
-    puzzle2: { target: 48, numbers: [26, 18, 20, 22, 21, 19] },
-    puzzle3: { target: 162, numbers: [2, 3, 6, 9, 27, 81] },
-    puzzle4: { target: 132, numbers: [5, 66, 4, 3, 2, 1] },
-    puzzle5: { target: 486, numbers: [2, 3, 6, 9, 27, 81] },
+    puzzle2: { target: 48, numbers: [17, 18, 20, 23, 21, 19] },
+    puzzle3: { target: 162, numbers: [2, 3, 6, 9, 27, 80] },
+    puzzle4: { target: 132, numbers: [5, 65, 4, 3, 2, 1] },
+    puzzle5: { target: 486, numbers: [2, 3, 5, 9, 27, 81] },
   },
   {
     puzzle1: { target: 60, numbers: [10, 20, 24, 40, 25, 23] },

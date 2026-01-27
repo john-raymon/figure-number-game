@@ -17,7 +17,8 @@ FROM base
 # Only copy the built assets and package files
 COPY --from=build /app/dist /app/dist
 COPY --from=build /app/package.json /app/package.json
+COPY --from=build /app/serve.json /app/serve.json
 
-# We use npx to run http-server so we don't even need to install it permanently
+# We use npx to run serve with config for proper cache headers
 EXPOSE 3000
-CMD [ "npx", "http-server", "dist", "-p", "3000", "-c-1" ]
+CMD [ "npx", "serve", "dist", "-p", "3000", "-c", "../serve.json" ]
