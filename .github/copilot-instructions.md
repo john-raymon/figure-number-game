@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Figure is a free daily number puzzle game inspired by:
+Figures is a free daily number puzzle game inspired by:
 
 - **NYTimes Digits** - The cancelled New York Times math puzzle game (2023)
 - **Countdown** - The British TV game show's "numbers round" segment
