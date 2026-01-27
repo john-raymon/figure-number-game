@@ -50,8 +50,16 @@ When an operation is invalid (division results in decimal, subtraction results i
 npm run dev      # Start Vite dev server with HMR
 npm run build    # Production build to dist/
 npm run preview  # Preview production build locally
-npm run start    # Serve dist/ via http-server (for deployment)
 ```
+
+## Deployment
+
+- **Platform**: Fly.io with Docker-based builds
+- **Static Server**: `serve` (not `http-server`) for proper cache header support
+- **Cache Strategy**:
+  - `index.html`: `no-cache, no-store, must-revalidate` (always fetch fresh)
+  - `assets/*`: `max-age=31536000, immutable` (cached forever, content-hashed filenames)
+- **Config**: `serve.json` defines cache headers, copied into Docker image
 
 ## Code Patterns
 
@@ -66,9 +74,12 @@ npm run start    # Serve dist/ via http-server (for deployment)
 - `app.jsx`: Main application logic and components
 - `puzzles.js`: 92 puzzle sets with 5 puzzles each, helper functions (`getPuzzleSet`, `getTodaysPuzzleSet`, `getTotalSets`), one set per day (Eastern Time),
   so we have 92 days worth of puzzles. Will loop back to start after that.
+- `storage.js`: Local storage persistence with versioning and puzzle content hashing
 - `index.html`: Entry point (Vite handles module loading)
 - `input.css`: Tailwind CSS entry file (imported directly in JS)
 - `vite.config.js`: Vite configuration (if present)
+- `serve.json`: Cache header configuration for production static file serving
+- `Dockerfile`: Production Docker build using `serve` for static hosting
 
 ## State Management
 
@@ -77,6 +88,42 @@ Each operand has: `{ initial: number, current: number|null, isVoid: boolean }`
 - `initial`: Starting value
 - `current`: Result of operations (null means use initial)
 - `isVoid`: Hide container after being consumed in operation
+
+## Local Storage Persistence
+
+Game state is persisted to localStorage per puzzle set with automatic invalidation.
+
+### Storage Schema
+
+```javascript
+{
+  version: 3,                    // Schema version (bump for breaking changes)
+  puzzleSetIndex: number,        // Which daily puzzle set
+  puzzleSetHash: string,         // Hash of puzzle content (auto-invalidates on content change)
+  currentPuzzleIndex: number,
+  starsEarned: [0, 0, 0, 0, 0],
+  gameCompleted: boolean,
+  puzzleStates: [...],           // Per-puzzle state (operands, history, etc.)
+  lastUpdated: string            // ISO date
+}
+```
+
+### Cache Invalidation
+
+- **Version mismatch**: If `STORAGE_VERSION` in code differs from saved state, state is rejected
+- **Puzzle content change**: A hash of all puzzle targets and numbers is stored; if puzzle data changes, the hash won't match and state is rejected
+- **No migration needed for puzzle changes**: Just modify `puzzles.js` and deploy — users automatically get fresh state
+
+### When to Bump STORAGE_VERSION
+
+- Schema changes (adding/removing fields)
+- NOT needed for puzzle content changes (handled by hash)
+
+### Key Functions (storage.js)
+
+- `generatePuzzleSetHash(puzzleSet)`: Creates a hash from puzzle targets and numbers
+- `saveGameState(puzzleSetIndex, state, puzzleSetHash)`: Saves state with hash
+- `loadGameState(puzzleSetIndex, expectedHash)`: Loads and validates state against hash
 
 ## Puzzle System
 
