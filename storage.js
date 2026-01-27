@@ -8,7 +8,7 @@
  */
 
 const STORAGE_KEY_PREFIX = "figure_game";
-const STORAGE_VERSION = 2;
+const STORAGE_VERSION = 3;
 
 /**
  * Game state schema:

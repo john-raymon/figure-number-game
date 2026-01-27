@@ -104,12 +104,14 @@ To ensure puzzles remain challenging, the following constraints are enforced:
 | ---------------------------- | ----- | ---------------- |
 | Minimum target               | 40    | puzzle1, puzzle2 |
 | Maximum single-digit numbers | 3     | puzzle1, puzzle2 |
+| No one-step solutions        | N/A   | puzzle2, 3, 4, 5 |
 
 **Rationale:**
 
 - Targets below 40 are too easy to reach with basic operations
 - Too many single-digit numbers (4+) make puzzles trivially solvable
 - Double-digit helper numbers (10-25) create more interesting arithmetic challenges
+- **One-step solutions** (where two initial numbers can be combined with a single operation to reach the target) are only allowed for puzzle1. For puzzle2-5, no pair of starting numbers should produce the target via +, −, ×, or ÷ in a single step. This ensures players must think multiple steps ahead.
 
 ### Progression Rules
 
