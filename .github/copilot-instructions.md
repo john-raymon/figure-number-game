@@ -61,6 +61,18 @@ npm run preview  # Preview production build locally
   - `assets/*`: `max-age=31536000, immutable` (cached forever, content-hashed filenames)
 - **Config**: `serve.json` defines cache headers, copied into Docker image
 
+### Domain Redirect (www → non-www)
+
+`www.figuresgame.com` and `figuresgame.com` are **different browser origins** with separate localStorage. To ensure all users share the same game state, we redirect www to non-www in `main.jsx`:
+
+```javascript
+if (window.location.hostname === "www.figuresgame.com") {
+  window.location.replace(window.location.href.replace("www.figuresgame.com", "figuresgame.com"));
+}
+```
+
+**Caveat**: This is a client-side redirect, so there's a tiny visual flash before redirect. A server-side redirect (faster, better for SEO) would require switching from `serve` to a Node.js server or configuring at DNS/CDN level. For a game, the JS redirect is acceptable.
+
 ## Code Patterns
 
 - Use HTM template literals: `` html`<div>${value}</div>` ``
