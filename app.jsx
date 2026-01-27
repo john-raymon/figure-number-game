@@ -2,6 +2,15 @@ import { useSignal } from "@preact/signals";
 import { useEffect } from "preact/hooks";
 import { getPuzzleSet, getTodaysPuzzleSetIndex } from "./puzzles.js";
 import { saveGameState, loadGameState, generatePuzzleSetHash } from "./storage.js";
+import {
+  trackPuzzleComplete,
+  trackGameComplete,
+  trackExactMatch,
+  trackGameStart,
+  trackBlockedOperation,
+  trackUndo,
+  trackPuzzleSwitch,
+} from "./analytics.js";
 
 /** TODO:
  * - inactivate an operation that's blocked once the toast message disappears, this makes for a smoother ux
@@ -236,7 +245,7 @@ export function NumberContainer({
                   blockedMessage.value = `Can't divide this. Zero is not allowed. (${firstOperand} ÷ ${secondOperand} = 0)`;
                 } else {
                   blockedMessage.value = `Can't divide this. No decimals are allowed. (${firstOperand} ÷ ${secondOperand} = ${fmtNumber(
-                    result
+                    result,
                   )})`;
                 }
               } else if (activeOperation.value === "subtract") {
@@ -245,7 +254,7 @@ export function NumberContainer({
                   blockedMessage.value = `Can't subtract this. Zero is not allowed. (${firstOperand} − ${secondOperand} = 0)`;
                 } else {
                   blockedMessage.value = `Can't subtract this. Only positive results are allowed. (${firstOperand} − ${secondOperand} = ${fmtNumber(
-                    result
+                    result,
                   )})`;
                 }
               }
@@ -585,6 +594,17 @@ export function App() {
   // single queued target id to rerun a shake once the current finishes
   const blockedShakeQueuedTarget = useSignal(null);
 
+  // Track if game_start event has been fired this session
+  const hasTrackedGameStart = useSignal(false);
+
+  // Track first engagement (when user performs first operation)
+  useEffect(() => {
+    if (operationHistory.value.length > 0 && !hasTrackedGameStart.value) {
+      trackGameStart(puzzleSetIndex);
+      hasTrackedGameStart.value = true;
+    }
+  }, [operationHistory.value.length]);
+
   // Note: exactMatchPopupDismissed is initialized from initialState in the useSignal declaration above
 
   // Save current puzzle state to puzzleStates
@@ -613,7 +633,7 @@ export function App() {
         gameCompleted: gameCompleted.value,
         puzzleStates: puzzleStates.value,
       },
-      puzzleSetHash
+      puzzleSetHash,
     );
   };
 
@@ -668,6 +688,9 @@ export function App() {
   const switchToPuzzle = (index) => {
     if (index === currentPuzzleIndex.value) return; // Already on this puzzle
 
+    // Track puzzle switch
+    trackPuzzleSwitch(currentPuzzleIndex.value, index);
+
     // Save current puzzle state before switching
     saveCurrentPuzzleState();
 
@@ -705,11 +728,17 @@ export function App() {
     } else {
       gameCompleted.value = true;
       showCompletedPopup.value = true;
+      // Track game completion
+      trackGameComplete(starsEarned.value, puzzleSetIndex);
     }
   };
 
   // Submit current result (overwrites previous score for this puzzle)
   const submitResult = (stars) => {
+    const puzzle = getCurrentPuzzle();
+    // Track puzzle completion
+    trackPuzzleComplete(currentPuzzleIndex.value, stars, puzzleSetIndex, puzzle.target);
+
     const newStarsEarned = [...starsEarned.value];
     newStarsEarned[currentPuzzleIndex.value] = stars;
     starsEarned.value = newStarsEarned;
@@ -827,6 +856,8 @@ export function App() {
             const newStarsEarned = [...starsEarned.value];
             newStarsEarned[currentPuzzleIndex.value] = 3;
             starsEarned.value = newStarsEarned;
+            // Track exact match achievement
+            trackExactMatch(currentPuzzleIndex.value, puzzleSetIndex, operationHistory.value.length);
           }
           // Auto-show popup when exact match is first achieved (only if not already dismissed)
           if (!showExactMatchPopup.value && !exactMatchPopupDismissed.value) {
@@ -1070,6 +1101,8 @@ export function App() {
               <div
                 onClick={(e) => {
                   if (operationHistory.value.length) {
+                    // Track undo action
+                    trackUndo(currentPuzzleIndex.value, operationHistory.value.length);
                     performUndo({ operationHistory, allOperands, activeOperation, activeId });
                     resetCurrentPuzzleStars();
                   }
