@@ -8,5 +8,5 @@
 export const SITE_URL = "https://figuresgame.com";
 
 // Additional site metadata (can be expanded as needed)
-export const SITE_NAME = "Figures";
+export const SITE_NAME = "Figures Game";
 export const SITE_DESCRIPTION = "A free daily number puzzle game inspired by NYTimes Digits and Countdown.";
