@@ -39,12 +39,12 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZG4QQK5BVN"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
+      window.gtag = function gtag() {
+        window.dataLayer.push(arguments);
       }
-      gtag("js", new Date());
+      window.gtag("js", new Date());
 
-      gtag("config", "G-ZG4QQK5BVN");
+      window.gtag("config", "G-ZG4QQK5BVN");
     </script>
 
     <!-- Structured Data for Search Engines -->
