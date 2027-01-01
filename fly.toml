@@ -1,17 +1,16 @@
-# fly.toml app configuration file generated for figure-number-game on 2026-01-11T02:52:20Z
+# fly.toml app configuration file generated for figure-number-game on 2027-01-01T10:37:50Z
 #
-# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
 app = 'figure-number-game'
-primary_region = 'dfw'
 
 [build]
 
 [http_service]
   internal_port = 3000
   force_https = true
-  auto_stop_machines = 'stop'
+  auto_stop_machines = true
   auto_start_machines = true
   min_machines_running = 1
   processes = ['app']
